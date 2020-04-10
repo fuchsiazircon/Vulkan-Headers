@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7885c311_88f6207a",
+        "filename": "include/vulkan/vulkan.hpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59678,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-04-10T04:00:58Z",
+      "side": 1,
+      "message": "These formatting changes (I think) make reviewing difficult, for each I\u0027m staring at it wondering \"is this just formatting or....\"  :) \n\nWould you mind splitting formatting and non-formatting changes?",
+      "revId": "eec96cd2dec02af434c5658b0dbbac89da8c569a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
