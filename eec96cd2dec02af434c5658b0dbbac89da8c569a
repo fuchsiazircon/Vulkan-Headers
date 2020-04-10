@@ -16,6 +16,24 @@
       "revId": "eec96cd2dec02af434c5658b0dbbac89da8c569a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b297af26_b4740203",
+        "filename": "include/vulkan/vulkan.hpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59678,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-04-10T15:56:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7885c311_88f6207a",
+      "revId": "eec96cd2dec02af434c5658b0dbbac89da8c569a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
