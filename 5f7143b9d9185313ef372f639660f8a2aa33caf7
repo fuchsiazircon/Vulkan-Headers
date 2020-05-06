@@ -52,6 +52,24 @@
       "revId": "5f7143b9d9185313ef372f639660f8a2aa33caf7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cf5d76a_9a56021e",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-05-06T22:07:37Z",
+      "side": 0,
+      "message": "done:  https://fuchsia-review.googlesource.com/c/fuchsia/+/387415",
+      "parentUuid": "dc6eba58_2161c0e0",
+      "revId": "5f7143b9d9185313ef372f639660f8a2aa33caf7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
