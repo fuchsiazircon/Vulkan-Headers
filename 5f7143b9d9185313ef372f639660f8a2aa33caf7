@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fa3bae6_9f07bf13",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-05-06T18:11:11Z",
+      "side": 0,
+      "message": "I doubt this will be acceptable upstream.  Maybe if (!is_fuchsia) or should we add this to our build_overrides?",
+      "revId": "5f7143b9d9185313ef372f639660f8a2aa33caf7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
