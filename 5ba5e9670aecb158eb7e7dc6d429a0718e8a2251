@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50b908f0_fc000404",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-05-06T16:38:00Z",
+      "side": 1,
+      "message": "Missing closing } after this line",
+      "revId": "5ba5e9670aecb158eb7e7dc6d429a0718e8a2251",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
