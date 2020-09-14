@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21a2ed55_b01c70ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-09-14T20:03:40Z",
+      "side": 1,
+      "message": "I\u0027ve got a design doc for this at https://docs.google.com/document/d/1SeHcUDCRiNMYdFUbVetozwq7fbCElB_OTGWE5S2y8Fw",
+      "revId": "1ed940ff812999616df7379d991b67f197e2e726",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
