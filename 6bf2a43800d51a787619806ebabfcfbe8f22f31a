@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec322c53_9410ddcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-09-16T22:33:09Z",
+      "side": 1,
+      "message": "LGTM w/ resolution of items in design doc.",
+      "revId": "6bf2a43800d51a787619806ebabfcfbe8f22f31a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
