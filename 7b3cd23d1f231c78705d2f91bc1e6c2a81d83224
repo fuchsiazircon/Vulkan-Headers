@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fd4fac2_281b123f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-09-16T15:51:21Z",
+      "side": 1,
+      "message": "I\u0027d like to discuss this change in the design document further before code review.",
+      "revId": "7b3cd23d1f231c78705d2f91bc1e6c2a81d83224",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
