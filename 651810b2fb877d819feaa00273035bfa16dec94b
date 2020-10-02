@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91f9d1dc_18321a7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-02T19:27:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a commit hash if its coming from the LunarG SDK?",
+      "range": {
+        "startLine": 8,
+        "startChar": 33,
+        "endLine": 8,
+        "endChar": 68
+      },
+      "revId": "651810b2fb877d819feaa00273035bfa16dec94b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b7f7b04_44e2c687",
+        "filename": "registry/vk.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 13992,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-10-02T19:27:13Z",
+      "side": 1,
+      "message": "I think its preferable to keep the high numbered (100x) Fuchsia extensions at the end",
+      "revId": "651810b2fb877d819feaa00273035bfa16dec94b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
