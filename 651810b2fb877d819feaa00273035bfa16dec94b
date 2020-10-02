@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d1c845f5_507ca6ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-02T21:05:33Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right, it should be a tag.  I verified that the commit hash is correct for this merge:  fc87182aab33a63b43db41d7a424eed27283aebf",
+      "parentUuid": "91f9d1dc_18321a7f",
+      "range": {
+        "startLine": 8,
+        "startChar": 33,
+        "endLine": 8,
+        "endChar": 68
+      },
+      "revId": "651810b2fb877d819feaa00273035bfa16dec94b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b7f7b04_44e2c687",
         "filename": "registry/vk.xml",
         "patchSetId": 2
