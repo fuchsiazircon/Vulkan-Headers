@@ -39,6 +39,24 @@
       "revId": "651810b2fb877d819feaa00273035bfa16dec94b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "549b8503_57d0586d",
+        "filename": "registry/vk.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 13992,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-02T20:59:28Z",
+      "side": 1,
+      "message": "Noted for future ecosystem updates.  If I make that change in this update, though, it would require regenerating the vulkan_* headers and vulkan.hpp.  I don\u0027t think that\u0027s worth doing in this change.",
+      "parentUuid": "2b7f7b04_44e2c687",
+      "revId": "651810b2fb877d819feaa00273035bfa16dec94b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
