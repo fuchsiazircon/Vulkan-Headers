@@ -49,6 +49,47 @@
     },
     {
       "key": {
+        "uuid": "4deee722_371a40e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-05T17:46:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d1c845f5_507ca6ba",
+      "range": {
+        "startLine": 8,
+        "startChar": 33,
+        "endLine": 8,
+        "endChar": 68
+      },
+      "revId": "651810b2fb877d819feaa00273035bfa16dec94b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37d42523_cc8eb0f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-05T17:46:38Z",
+      "side": 1,
+      "message": "Hi Craig, I reached out on Friday to confirm these responses.  Going to proceed as is.",
+      "revId": "651810b2fb877d819feaa00273035bfa16dec94b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b7f7b04_44e2c687",
         "filename": "registry/vk.xml",
         "patchSetId": 2
@@ -81,6 +122,24 @@
       "revId": "651810b2fb877d819feaa00273035bfa16dec94b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e1d1a6f_de8c4be6",
+        "filename": "registry/vk.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 13992,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-10-05T17:46:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "549b8503_57d0586d",
+      "revId": "651810b2fb877d819feaa00273035bfa16dec94b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
