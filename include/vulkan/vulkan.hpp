@@ -9893,7 +9893,6 @@ namespace VULKAN_HPP_NAMESPACE
     ePhysicalDeviceDiagnosticsConfigFeaturesNV  = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV,
     eDeviceDiagnosticsConfigCreateInfoNV        = VK_STRUCTURE_TYPE_DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV,
     eBufferCollectionCreateInfoFUCHSIA          = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_CREATE_INFO_FUCHSIA,
-    eFuchsiaImageFormatFUCHSIA                  = VK_STRUCTURE_TYPE_FUCHSIA_IMAGE_FORMAT_FUCHSIA,
     eImportMemoryBufferCollectionFUCHSIA        = VK_STRUCTURE_TYPE_IMPORT_MEMORY_BUFFER_COLLECTION_FUCHSIA,
     eBufferCollectionImageCreateInfoFUCHSIA     = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_IMAGE_CREATE_INFO_FUCHSIA,
     eBufferCollectionPropertiesFUCHSIA          = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_PROPERTIES_FUCHSIA,
@@ -10596,7 +10595,6 @@ namespace VULKAN_HPP_NAMESPACE
         return "PhysicalDeviceDiagnosticsConfigFeaturesNV";
       case StructureType::eDeviceDiagnosticsConfigCreateInfoNV: return "DeviceDiagnosticsConfigCreateInfoNV";
       case StructureType::eBufferCollectionCreateInfoFUCHSIA: return "BufferCollectionCreateInfoFUCHSIA";
-      case StructureType::eFuchsiaImageFormatFUCHSIA: return "FuchsiaImageFormatFUCHSIA";
       case StructureType::eImportMemoryBufferCollectionFUCHSIA: return "ImportMemoryBufferCollectionFUCHSIA";
       case StructureType::eBufferCollectionImageCreateInfoFUCHSIA: return "BufferCollectionImageCreateInfoFUCHSIA";
       case StructureType::eBufferCollectionPropertiesFUCHSIA: return "BufferCollectionPropertiesFUCHSIA";
@@ -17005,9 +17003,6 @@ namespace VULKAN_HPP_NAMESPACE
   using FramebufferAttachmentsCreateInfoKHR = FramebufferAttachmentsCreateInfo;
   struct FramebufferCreateInfo;
   struct FramebufferMixedSamplesCombinationNV;
-#ifdef VK_USE_PLATFORM_FUCHSIA
-  struct FuchsiaImageFormatFUCHSIA;
-#endif /*VK_USE_PLATFORM_FUCHSIA*/
   struct GeneratedCommandsInfoNV;
   struct GeneratedCommandsMemoryRequirementsInfoNV;
   struct GeometryAABBNV;
@@ -48718,101 +48713,6 @@ namespace VULKAN_HPP_NAMESPACE
   {
     using Type = FramebufferMixedSamplesCombinationNV;
   };
-
-#ifdef VK_USE_PLATFORM_FUCHSIA
-  struct FuchsiaImageFormatFUCHSIA
-  {
-    static const bool                                  allowDuplicate = false;
-    static VULKAN_HPP_CONST_OR_CONSTEXPR StructureType structureType  = StructureType::eFuchsiaImageFormatFUCHSIA;
-
-#  if !defined( VULKAN_HPP_NO_STRUCT_CONSTRUCTORS )
-    VULKAN_HPP_CONSTEXPR FuchsiaImageFormatFUCHSIA( const void * imageFormat_     = {},
-                                                    uint32_t     imageFormatSize_ = {} ) VULKAN_HPP_NOEXCEPT
-      : imageFormat( imageFormat_ )
-      , imageFormatSize( imageFormatSize_ )
-    {}
-
-    FuchsiaImageFormatFUCHSIA( VkFuchsiaImageFormatFUCHSIA const & rhs ) VULKAN_HPP_NOEXCEPT
-    {
-      *this = rhs;
-    }
-#  endif  // !defined( VULKAN_HPP_NO_STRUCT_CONSTRUCTORS )
-
-    FuchsiaImageFormatFUCHSIA & operator=( VkFuchsiaImageFormatFUCHSIA const & rhs ) VULKAN_HPP_NOEXCEPT
-    {
-      *this = *reinterpret_cast<VULKAN_HPP_NAMESPACE::FuchsiaImageFormatFUCHSIA const *>( &rhs );
-      return *this;
-    }
-
-    FuchsiaImageFormatFUCHSIA & operator=( FuchsiaImageFormatFUCHSIA const & rhs ) VULKAN_HPP_NOEXCEPT
-    {
-      pNext           = rhs.pNext;
-      imageFormat     = rhs.imageFormat;
-      imageFormatSize = rhs.imageFormatSize;
-
-      return *this;
-    }
-
-    FuchsiaImageFormatFUCHSIA & setPNext( const void * pNext_ ) VULKAN_HPP_NOEXCEPT
-    {
-      pNext = pNext_;
-      return *this;
-    }
-
-    FuchsiaImageFormatFUCHSIA & setImageFormat( const void * imageFormat_ ) VULKAN_HPP_NOEXCEPT
-    {
-      imageFormat = imageFormat_;
-      return *this;
-    }
-
-    FuchsiaImageFormatFUCHSIA & setImageFormatSize( uint32_t imageFormatSize_ ) VULKAN_HPP_NOEXCEPT
-    {
-      imageFormatSize = imageFormatSize_;
-      return *this;
-    }
-
-    operator VkFuchsiaImageFormatFUCHSIA const &() const VULKAN_HPP_NOEXCEPT
-    {
-      return *reinterpret_cast<const VkFuchsiaImageFormatFUCHSIA *>( this );
-    }
-
-    operator VkFuchsiaImageFormatFUCHSIA &() VULKAN_HPP_NOEXCEPT
-    {
-      return *reinterpret_cast<VkFuchsiaImageFormatFUCHSIA *>( this );
-    }
-
-#  if defined( VULKAN_HPP_HAS_SPACESHIP_OPERATOR )
-    auto operator<=>( FuchsiaImageFormatFUCHSIA const & ) const = default;
-#  else
-    bool operator==( FuchsiaImageFormatFUCHSIA const & rhs ) const VULKAN_HPP_NOEXCEPT
-    {
-      return ( sType == rhs.sType ) && ( pNext == rhs.pNext ) && ( imageFormat == rhs.imageFormat ) &&
-             ( imageFormatSize == rhs.imageFormatSize );
-    }
-
-    bool operator!=( FuchsiaImageFormatFUCHSIA const & rhs ) const VULKAN_HPP_NOEXCEPT
-    {
-      return !operator==( rhs );
-    }
-#  endif
-
-  public:
-    const VULKAN_HPP_NAMESPACE::StructureType sType           = StructureType::eFuchsiaImageFormatFUCHSIA;
-    const void *                              pNext           = {};
-    const void *                              imageFormat     = {};
-    uint32_t                                  imageFormatSize = {};
-  };
-  static_assert( sizeof( FuchsiaImageFormatFUCHSIA ) == sizeof( VkFuchsiaImageFormatFUCHSIA ),
-                 "struct and wrapper have different size!" );
-  static_assert( std::is_standard_layout<FuchsiaImageFormatFUCHSIA>::value,
-                 "struct wrapper is not a standard layout!" );
-
-  template <>
-  struct CppType<StructureType, StructureType::eFuchsiaImageFormatFUCHSIA>
-  {
-    using Type = FuchsiaImageFormatFUCHSIA;
-  };
-#endif /*VK_USE_PLATFORM_FUCHSIA*/
 
   struct IndirectCommandsStreamNV
   {
@@ -104744,16 +104644,6 @@ namespace VULKAN_HPP_NAMESPACE
       value = true
     };
   };
-#ifdef VK_USE_PLATFORM_FUCHSIA
-  template <>
-  struct StructExtends<FuchsiaImageFormatFUCHSIA, ImageCreateInfo>
-  {
-    enum
-    {
-      value = true
-    };
-  };
-#endif /*VK_USE_PLATFORM_FUCHSIA*/
   template <>
   struct StructExtends<GraphicsPipelineShaderGroupsCreateInfoNV, GraphicsPipelineCreateInfo>
   {
