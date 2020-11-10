@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06b2864_26cc67c9",
+        "filename": "registry/vk.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 13997,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-11-10T20:49:21Z",
+      "side": 1,
+      "message": "Could you make this value even larger? Might as well play it safe if a lot more image create flag bits are added.",
+      "range": {
+        "startLine": 13997,
+        "startChar": 30,
+        "endLine": 13997,
+        "endChar": 32
+      },
+      "revId": "b49b4912ad0efabbeff3b827c671cc0230e643fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
