@@ -7557,6 +7557,15 @@ typedef void <name>CAMetalLayer</name>;
             <param><type>VkBufferCollectionFUCHSIA</type> <name>collection</name></param>
             <param><type>VkBufferCollectionProperties2FUCHSIA</type>* <name>pProperties</name></param>
         </command>
+        <command queues="transfer,graphics,compute" renderpass="both" cmdbufferlevel="primary,secondary" pipeline="transfer">
+            <proto><type>void</type> <name>vkCmdWriteCompactImageMemorySizeFUCHSIA</name></proto>
+            <param externsync="true"><type>VkCommandBuffer</type> <name>commandBuffer</name></param>
+            <param><type>VkImage</type> <name>image</name></param>
+            <param><type>VkImageLayout</type> <name>imageLayout</name></param>
+            <param><type>VkBuffer</type> <name>buffer</name></param>
+            <param><type>VkDeviceSize</type> <name>bufferOffset</name></param>
+            <param>const <type>VkImageSubresourceLayers</type>* <name>pSubresourceLayers</name></param>
+        </command>
         <command successcodes="VK_SUCCESS" errorcodes="VK_ERROR_OUT_OF_HOST_MEMORY,VK_ERROR_OUT_OF_DEVICE_MEMORY,VK_ERROR_NATIVE_WINDOW_IN_USE_KHR">
             <proto><type>VkResult</type> <name>vkCreateStreamDescriptorSurfaceGGP</name></proto>
             <param><type>VkInstance</type> <name>instance</name></param>
@@ -13980,6 +13989,14 @@ typedef void <name>CAMetalLayer</name>;
                 <command name="vkImportSemaphoreZirconHandleFUCHSIA"/>
                 <command name="vkGetSemaphoreZirconHandleFUCHSIA"/>
              </require>
+        </extension>
+        <extension name="VK_FUCHSIA_compact_image" number="1008" type="device" author="FUCHSIA" contact="David Reveman @reveman" supported="vulkan">
+            <require>
+                <enum value="1"                                             name="VK_FUCHSIA_COMPACT_IMAGE_SPEC_VERSION"/>
+                <enum value="&quot;VK_FUCHSIA_compact_image&quot;"          name="VK_FUCHSIA_COMPACT_IMAGE_EXTENSION_NAME"/>
+                <enum bitpos="20" extends="VkImageCreateFlagBits"           name="VK_IMAGE_CREATE_COMPACT_BIT_FUCHSIA"/>
+                <command name="vkCmdWriteCompactImageMemorySizeFUCHSIA"/>
+            </require>
         </extension>
         <extension name="VK_KHR_extension_324" number="324" author="KHR" contact="Alan Baker @alan-baker" supported="disabled">
             <require>
