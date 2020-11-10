@@ -1572,6 +1572,7 @@ typedef enum VkImageCreateFlagBits {
     VK_IMAGE_CREATE_CORNER_SAMPLED_BIT_NV = 0x00002000,
     VK_IMAGE_CREATE_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT = 0x00001000,
     VK_IMAGE_CREATE_SUBSAMPLED_BIT_EXT = 0x00004000,
+    VK_IMAGE_CREATE_COMPACT_BIT_FUCHSIA = 0x40000000,
     VK_IMAGE_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR = VK_IMAGE_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT,
     VK_IMAGE_CREATE_2D_ARRAY_COMPATIBLE_BIT_KHR = VK_IMAGE_CREATE_2D_ARRAY_COMPATIBLE_BIT,
     VK_IMAGE_CREATE_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT_KHR = VK_IMAGE_CREATE_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT,
@@ -10981,6 +10982,22 @@ typedef struct VkPhysicalDeviceImageRobustnessFeaturesEXT {
     VkBool32           robustImageAccess;
 } VkPhysicalDeviceImageRobustnessFeaturesEXT;
 
+
+
+#define VK_FUCHSIA_compact_image 1
+#define VK_FUCHSIA_COMPACT_IMAGE_SPEC_VERSION 1
+#define VK_FUCHSIA_COMPACT_IMAGE_EXTENSION_NAME "VK_FUCHSIA_compact_image"
+typedef void (VKAPI_PTR *PFN_vkCmdWriteCompactImageMemorySizeFUCHSIA)(VkCommandBuffer commandBuffer, VkImage image, VkImageLayout imageLayout, VkBuffer buffer, VkDeviceSize bufferOffset, const VkImageSubresourceLayers* pSubresourceLayers);
+
+#ifndef VK_NO_PROTOTYPES
+VKAPI_ATTR void VKAPI_CALL vkCmdWriteCompactImageMemorySizeFUCHSIA(
+    VkCommandBuffer                             commandBuffer,
+    VkImage                                     image,
+    VkImageLayout                               imageLayout,
+    VkBuffer                                    buffer,
+    VkDeviceSize                                bufferOffset,
+    const VkImageSubresourceLayers*             pSubresourceLayers);
+#endif
 
 #ifdef __cplusplus
 }
