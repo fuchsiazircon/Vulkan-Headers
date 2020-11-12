@@ -332,6 +332,7 @@ typedef void <name>CAMetalLayer</name>;
         <type requires="VkSwapchainImageUsageFlagBitsANDROID" category="bitmask">typedef <type>VkFlags</type> <name>VkSwapchainImageUsageFlagsANDROID</name>;</type>
         <type requires="VkToolPurposeFlagBitsEXT"         category="bitmask">typedef <type>VkFlags</type> <name>VkToolPurposeFlagsEXT</name>;</type>
         <type requires="VkImageFormatConstraintsFlagBitsFUCHSIA"     category="bitmask">typedef <type>VkFlags</type> <name>VkImageFormatConstraintsFlagsFUCHSIA</name>;</type>
+        <type requires="VkMemoryOpFlagBitsFUCHSIA"     category="bitmask">typedef <type>VkFlags</type> <name>VkMemoryOpFlagsFUCHSIA</name>;</type>
 
             <comment>Types which can be void pointers or class pointers, selected at compile time</comment>
         <type category="handle"><type>VK_DEFINE_HANDLE</type>(<name>VkInstance</name>)</type>
@@ -525,6 +526,7 @@ typedef void <name>CAMetalLayer</name>;
         <type name="VkShaderCorePropertiesFlagBitsAMD" category="enum"/>
         <type name="VkToolPurposeFlagBitsEXT" category="enum"/>
         <type name="VkImageFormatConstraintsFlagBitsFUCHSIA" category="enum"/>
+        <type name="VkMemoryOpFlagBitsFUCHSIA" category="enum"/>
 
             <comment>WSI extensions</comment>
         <type name="VkColorSpaceKHR" category="enum"/>
@@ -1880,6 +1882,11 @@ typedef void <name>CAMetalLayer</name>;
             <member>const <type>void</type>*                      <name>pNext</name></member>
             <member optional="true">const <type>SECURITY_ATTRIBUTES</type>*       <name>pAttributes</name></member>
             <member optional="true"><type>DWORD</type>                            <name>dwAccess</name></member>
+        </type>
+        <type category="struct" name="VkControlOpsMemoryAllocateInfoFUCHSIA" structextends="VkMemoryAllocateInfo">
+            <member values="VK_STRUCTURE_TYPE_CONTROL_OPS_MEMORY_ALLOCATE_INFO_FUCHSIA"><type>VkStructureType</type> <name>sType</name></member>
+            <member>const <type>void</type>*                      <name>pNext</name></member>
+            <member><type>VkMemoryOpFlagBitsFUCHSIA</type> <name>supportedOperations</name></member>
         </type>
         <type category="struct" name="VkWin32KeyedMutexAcquireReleaseInfoNV" structextends="VkSubmitInfo">
             <member values="VK_STRUCTURE_TYPE_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV"><type>VkStructureType</type> <name>sType</name></member>
@@ -4966,6 +4973,27 @@ typedef void <name>CAMetalLayer</name>;
             <member noautovalidity="true"><type>void</type>*        <name>pNext</name></member>
             <member><type>VkBool32</type>                           <name>robustImageAccess</name></member>
         </type>
+        <type category="struct" name="VkPhysicalDeviceMemoryControlPropertiesFUCHSIA" structextends="VkPhysicalDeviceProperties2" returnedonly="true">
+            <member values="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_CONTROL_PROPERTIES_FUCHSIA"><type>VkStructureType</type> <name>sType</name></member>
+            <member noautovalidity="true"><type>void</type>*    <name>pNext</name></member>
+            <member><type>VkMemoryOpFlagsFUCHSIA</type>              <name>wholeMemoryOperations</name><comment>Operations that can act on entire memory</comment></member>
+            <member><type>VkMemoryOpFlagsFUCHSIA</type>              <name>endMemoryOperations</name><comment>Operations that can act on end of memory</comment></member>
+            <member><type>VkMemoryOpFlagsFUCHSIA</type>              <name>arbitraryMemoryOperations</name><comment>Operations that can act on arbitrary ranges, subject to the granularity</comment></member>
+            <member><type>VkDeviceSize</type>                   <name>memoryOperationGranularity</name></member>
+        </type>
+        <type category="struct" name="VkMemoryRangeFUCHSIA">
+            <member values="VK_STRUCTURE_TYPE_MEMORY_RANGE_FUCHSIA"><type>VkStructureType</type> <name>sType</name></member>
+            <member><type>void</type>*    <name>pNext</name></member>
+            <member><type>VkDeviceMemory</type>         <name>memory</name><comment>memory object</comment></member>
+            <member><type>VkDeviceSize</type>           <name>offset</name><comment>Offset within the memory object where the range starts</comment></member>
+            <member><type>VkDeviceSize</type>           <name>size</name><comment>Size of the range within the memory object</comment></member>
+        </type>
+        <type category="struct" name="VkMemoryOpResultFUCHSIA" returnedonly="true">
+            <member values="VK_STRUCTURE_TYPE_MEMORY_OP_RESULT_FUCHSIA"><type>VkStructureType</type> <name>sType</name></member>
+            <member><type>void</type>*    <name>pNext</name></member>
+            <member><type>VkDeviceSize</type>                   <name>discardedOffset</name></member>
+            <member><type>VkDeviceSize</type>                   <name>discardedSize</name></member>
+        </type>
     </types>
 
     <comment>Vulkan enumerant (token) definitions</comment>
@@ -6329,6 +6357,15 @@ typedef void <name>CAMetalLayer</name>;
         <enum bitpos="3"    name="VK_IMAGE_FORMAT_CONSTRAINTS_CPU_WRITE_OFTEN_FUCHSIA"/>
         <enum bitpos="4"    name="VK_IMAGE_FORMAT_CONSTRAINTS_PROTECTED_OPTIONAL_FUCHSIA"/>
     </enums>
+    <enums name="VkMemoryOpFlagBitsFUCHSIA" type="bitmask">
+        <enum bitpos="0"    name="VK_MEMORY_OP_UNPIN_BIT_FUCHSIA"/>
+        <enum bitpos="1"    name="VK_MEMORY_OP_DECOMMIT_BIT_FUCHSIA"/>
+        <enum bitpos="2"    name="VK_MEMORY_OP_PIN_BIT_FUCHSIA"/>
+        <enum bitpos="3"    name="VK_MEMORY_OP_COMMIT_BIT_FUCHSIA"/>
+        <enum bitpos="4"    name="VK_MEMORY_OP_LOCK_BIT_FUCHSIA"/>
+        <enum bitpos="5"    name="VK_MEMORY_OP_UNLOCK_BIT_FUCHSIA"/>
+    </enums>
+
 
     <commands comment="Vulkan command definitions">
         <command successcodes="VK_SUCCESS" errorcodes="VK_ERROR_OUT_OF_HOST_MEMORY,VK_ERROR_OUT_OF_DEVICE_MEMORY,VK_ERROR_INITIALIZATION_FAILED,VK_ERROR_LAYER_NOT_PRESENT,VK_ERROR_EXTENSION_NOT_PRESENT,VK_ERROR_INCOMPATIBLE_DRIVER">
@@ -9060,6 +9097,14 @@ typedef void <name>CAMetalLayer</name>;
             <param><type>uint64_t</type> <name>objectHandle</name></param>
             <param><type>VkPrivateDataSlotEXT</type> <name>privateDataSlot</name></param>
             <param><type>uint64_t</type>* <name>pData</name></param>
+        </command>
+        <command successcodes="VK_SUCCESS" errorcodes="VK_ERROR_OUT_OF_HOST_MEMORY">
+            <proto><type>VkResult</type> <name>vkModifyMemoryRangesFUCHSIA</name></proto>
+            <param><type>VkDevice</type> <name>device</name></param>
+            <param><type>VkMemoryOpFlagsFUCHSIA</type> <name>op</name></param>
+            <param><type>uint32_t</type> <name>memoryRangeCount</name></param>
+            <param len="memoryRangeCount">const <type>VkMemoryRangeFUCHSIA</type>* <name>pMemoryRanges</name></param>
+            <param len="memoryRangeCount"><type>VkMemoryOpResultFUCHSIA</type>* <name>pOpResults</name></param>
         </command>
     </commands>
 
@@ -13996,6 +14041,23 @@ typedef void <name>CAMetalLayer</name>;
                 <enum value="&quot;VK_FUCHSIA_compact_image&quot;"          name="VK_FUCHSIA_COMPACT_IMAGE_EXTENSION_NAME"/>
                 <enum bitpos="30" extends="VkImageCreateFlagBits"           name="VK_IMAGE_CREATE_COMPACT_BIT_FUCHSIA"/>
                 <command name="vkCmdWriteCompactImageMemorySizeFUCHSIA"/>
+            </require>
+        </extension>
+        <extension name="VK_FUCHSIA_memory_control" number="1009" type="device" author="FUCHSIA" contact="John Bauman @jbauuman42" supported="vulkan">
+            <require>
+                <enum value="1"                                             name="VK_FUCHSIA_MEMORY_CONTROL_SPEC_VERSION"/>
+                <enum value="&quot;VK_FUCHSIA_memory_control&quot;"          name="VK_FUCHSIA_MEMORY_CONTROL_EXTENSION_NAME"/>
+                <enum offset="0" extends="VkStructureType"              name="VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_CONTROL_PROPERTIES_FUCHSIA"/>
+                <enum offset="1" extends="VkStructureType"              name="VK_STRUCTURE_TYPE_MEMORY_RANGE_FUCHSIA"/>
+                <enum offset="2" extends="VkStructureType"              name="VK_STRUCTURE_TYPE_MEMORY_OP_RESULT_FUCHSIA"/>
+                <enum offset="3" extends="VkStructureType"              name="VK_STRUCTURE_TYPE_CONTROL_OPS_MEMORY_ALLOCATE_INFO_FUCHSIA"/>
+                <type name="VkMemoryOpFlagBitsFUCHSIA"/>
+                <type name="VkMemoryOpFlagsFUCHSIA"/>
+                <type name="VkPhysicalDeviceMemoryControlPropertiesFUCHSIA"/>
+                <type name="VkMemoryRangeFUCHSIA"/>
+                <type name="VkMemoryOpResultFUCHSIA"/>
+                <type name="VkControlOpsMemoryAllocateInfoFUCHSIA"/>
+                <command name="vkModifyMemoryRangesFUCHSIA"/>
             </require>
         </extension>
         <extension name="VK_KHR_extension_324" number="324" author="KHR" contact="Alan Baker @alan-baker" supported="disabled">
