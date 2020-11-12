@@ -603,6 +603,10 @@ typedef enum VkStructureType {
     VK_STRUCTURE_TYPE_TEMP_MEMORY_GET_ZIRCON_HANDLE_INFO_FUCHSIA = 1001005002,
     VK_STRUCTURE_TYPE_TEMP_IMPORT_SEMAPHORE_ZIRCON_HANDLE_INFO_FUCHSIA = 1001006000,
     VK_STRUCTURE_TYPE_TEMP_SEMAPHORE_GET_ZIRCON_HANDLE_INFO_FUCHSIA = 1001006001,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_CONTROL_PROPERTIES_FUCHSIA = 1001008000,
+    VK_STRUCTURE_TYPE_MEMORY_RANGE_FUCHSIA = 1001008001,
+    VK_STRUCTURE_TYPE_MEMORY_OP_RESULT_FUCHSIA = 1001008002,
+    VK_STRUCTURE_TYPE_CONTROL_OPS_MEMORY_ALLOCATE_INFO_FUCHSIA = 1001008003,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_FEATURES_EXT = 1000332000,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_PROPERTIES_EXT = 1000332001,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES_EXT = 1000335000,
@@ -10997,6 +11001,62 @@ VKAPI_ATTR void VKAPI_CALL vkCmdWriteCompactImageMemorySizeFUCHSIA(
     VkBuffer                                    buffer,
     VkDeviceSize                                bufferOffset,
     const VkImageSubresourceLayers*             pSubresourceLayers);
+#endif
+
+
+#define VK_FUCHSIA_memory_control 1
+#define VK_FUCHSIA_MEMORY_CONTROL_SPEC_VERSION 1
+#define VK_FUCHSIA_MEMORY_CONTROL_EXTENSION_NAME "VK_FUCHSIA_memory_control"
+
+typedef enum VkMemoryOpFlagBitsFUCHSIA {
+    VK_MEMORY_OP_UNPIN_BIT_FUCHSIA = 0x00000001,
+    VK_MEMORY_OP_DECOMMIT_BIT_FUCHSIA = 0x00000002,
+    VK_MEMORY_OP_PIN_BIT_FUCHSIA = 0x00000004,
+    VK_MEMORY_OP_COMMIT_BIT_FUCHSIA = 0x00000008,
+    VK_MEMORY_OP_LOCK_BIT_FUCHSIA = 0x00000010,
+    VK_MEMORY_OP_UNLOCK_BIT_FUCHSIA = 0x00000020,
+    VK_MEMORY_OP_FLAG_BITS_MAX_ENUM_FUCHSIA = 0x7FFFFFFF
+} VkMemoryOpFlagBitsFUCHSIA;
+typedef VkFlags VkMemoryOpFlagsFUCHSIA;
+typedef struct VkPhysicalDeviceMemoryControlPropertiesFUCHSIA {
+    VkStructureType           sType;
+    void*                     pNext;
+    VkMemoryOpFlagsFUCHSIA    wholeMemoryOperations;
+    VkMemoryOpFlagsFUCHSIA    endMemoryOperations;
+    VkMemoryOpFlagsFUCHSIA    arbitraryMemoryOperations;
+    VkDeviceSize              memoryOperationGranularity;
+} VkPhysicalDeviceMemoryControlPropertiesFUCHSIA;
+
+typedef struct VkMemoryRangeFUCHSIA {
+    VkStructureType    sType;
+    void*              pNext;
+    VkDeviceMemory     memory;
+    VkDeviceSize       offset;
+    VkDeviceSize       size;
+} VkMemoryRangeFUCHSIA;
+
+typedef struct VkMemoryOpResultFUCHSIA {
+    VkStructureType    sType;
+    void*              pNext;
+    VkDeviceSize       discardedOffset;
+    VkDeviceSize       discardedSize;
+} VkMemoryOpResultFUCHSIA;
+
+typedef struct VkControlOpsMemoryAllocateInfoFUCHSIA {
+    VkStructureType           sType;
+    const void*               pNext;
+    VkMemoryOpFlagsFUCHSIA    supportedOperations;
+} VkControlOpsMemoryAllocateInfoFUCHSIA;
+
+typedef VkResult (VKAPI_PTR *PFN_vkModifyMemoryRangesFUCHSIA)(VkDevice device, VkMemoryOpFlagsFUCHSIA op, uint32_t memoryRangeCount, const VkMemoryRangeFUCHSIA* pMemoryRanges, VkMemoryOpResultFUCHSIA* pOpResults);
+
+#ifndef VK_NO_PROTOTYPES
+VKAPI_ATTR VkResult VKAPI_CALL vkModifyMemoryRangesFUCHSIA(
+    VkDevice                                    device,
+    VkMemoryOpFlagsFUCHSIA                      op,
+    uint32_t                                    memoryRangeCount,
+    const VkMemoryRangeFUCHSIA*                 pMemoryRanges,
+    VkMemoryOpResultFUCHSIA*                    pOpResults);
 #endif
 
 #ifdef __cplusplus
