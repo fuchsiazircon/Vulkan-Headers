@@ -140,6 +140,7 @@ typedef enum VkResult {
     VK_OPERATION_DEFERRED_KHR = 1000268002,
     VK_OPERATION_NOT_DEFERRED_KHR = 1000268003,
     VK_PIPELINE_COMPILE_REQUIRED_EXT = 1000297000,
+    VK_ERROR_MEMORY_PINNED_FUCHSIA = -1000363000,
     VK_ERROR_OUT_OF_POOL_MEMORY_KHR = VK_ERROR_OUT_OF_POOL_MEMORY,
     VK_ERROR_INVALID_EXTERNAL_HANDLE_KHR = VK_ERROR_INVALID_EXTERNAL_HANDLE,
     VK_ERROR_FRAGMENTATION_EXT = VK_ERROR_FRAGMENTATION,
@@ -607,6 +608,10 @@ typedef enum VkStructureType {
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_2_PROPERTIES_EXT = 1000332001,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES_EXT = 1000335000,
     VK_STRUCTURE_TYPE_DIRECTFB_SURFACE_CREATE_INFO_EXT = 1000346000,
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_CONTROL_PROPERTIES_FUCHSIA = 1000363000,
+    VK_STRUCTURE_TYPE_MEMORY_RANGE_FUCHSIA = 1000363001,
+    VK_STRUCTURE_TYPE_MEMORY_OP_RESULT_FUCHSIA = 1000363002,
+    VK_STRUCTURE_TYPE_CONTROL_OPS_MEMORY_ALLOCATE_INFO_FUCHSIA = 1000363003,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTER_FEATURES = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES,
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETER_FEATURES = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES,
     VK_STRUCTURE_TYPE_DEBUG_REPORT_CREATE_INFO_EXT = VK_STRUCTURE_TYPE_DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT,
@@ -10982,6 +10987,66 @@ typedef struct VkPhysicalDeviceImageRobustnessFeaturesEXT {
     VkBool32           robustImageAccess;
 } VkPhysicalDeviceImageRobustnessFeaturesEXT;
 
+
+
+#define VK_FUCHSIA_memory_control 1
+#define VK_FUCHSIA_MEMORY_CONTROL_SPEC_VERSION 1
+#define VK_FUCHSIA_MEMORY_CONTROL_EXTENSION_NAME "VK_FUCHSIA_memory_control"
+
+typedef enum VkMemoryOpFlagBitsFUCHSIA {
+    VK_MEMORY_OP_UNPIN_BIT_FUCHSIA = 0x00000001,
+    VK_MEMORY_OP_DECOMMIT_BIT_FUCHSIA = 0x00000002,
+    VK_MEMORY_OP_PIN_BIT_FUCHSIA = 0x00000004,
+    VK_MEMORY_OP_COMMIT_BIT_FUCHSIA = 0x00000008,
+    VK_MEMORY_OP_LOCK_BIT_FUCHSIA = 0x00000010,
+    VK_MEMORY_OP_UNLOCK_BIT_FUCHSIA = 0x00000020,
+    VK_MEMORY_OP_FLAG_BITS_MAX_ENUM_FUCHSIA = 0x7FFFFFFF
+} VkMemoryOpFlagBitsFUCHSIA;
+typedef VkFlags VkMemoryOpFlagsFUCHSIA;
+typedef struct VkPhysicalDeviceMemoryControlPropertiesFUCHSIA {
+    VkStructureType           sType;
+    void*                     pNext;
+    VkMemoryOpFlagsFUCHSIA    wholeMemoryOperations;
+    VkMemoryOpFlagsFUCHSIA    endMemoryOperations;
+    VkMemoryOpFlagsFUCHSIA    startMemoryOperations;
+    VkMemoryOpFlagsFUCHSIA    arbitraryMemoryOperations;
+    VkMemoryOpFlagsFUCHSIA    initialMemoryOperations;
+    VkDeviceSize              memoryOperationGranularity;
+    uint32_t                  memoryTypeBits;
+} VkPhysicalDeviceMemoryControlPropertiesFUCHSIA;
+
+typedef struct VkMemoryRangeFUCHSIA {
+    VkStructureType    sType;
+    void*              pNext;
+    VkDeviceMemory     memory;
+    VkDeviceSize       offset;
+    VkDeviceSize       size;
+} VkMemoryRangeFUCHSIA;
+
+typedef struct VkMemoryOpResultFUCHSIA {
+    VkStructureType    sType;
+    void*              pNext;
+    VkDeviceSize       discardedOffset;
+    VkDeviceSize       discardedSize;
+} VkMemoryOpResultFUCHSIA;
+
+typedef struct VkControlOpsMemoryAllocateInfoFUCHSIA {
+    VkStructureType           sType;
+    const void*               pNext;
+    VkMemoryOpFlagsFUCHSIA    supportedOperations;
+    VkMemoryOpFlagsFUCHSIA    initialOperations;
+} VkControlOpsMemoryAllocateInfoFUCHSIA;
+
+typedef VkResult (VKAPI_PTR *PFN_vkModifyMemoryRangesFUCHSIA)(VkDevice device, VkMemoryOpFlagsFUCHSIA op, uint32_t memoryRangeCount, const VkMemoryRangeFUCHSIA* pMemoryRanges, VkMemoryOpResultFUCHSIA* pOpResults);
+
+#ifndef VK_NO_PROTOTYPES
+VKAPI_ATTR VkResult VKAPI_CALL vkModifyMemoryRangesFUCHSIA(
+    VkDevice                                    device,
+    VkMemoryOpFlagsFUCHSIA                      op,
+    uint32_t                                    memoryRangeCount,
+    const VkMemoryRangeFUCHSIA*                 pMemoryRanges,
+    VkMemoryOpResultFUCHSIA*                    pOpResults);
+#endif
 
 
 #define VK_FUCHSIA_compact_image 1
