@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb34be8a_83a0f0a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-11-17T20:43:38Z",
+      "side": 1,
+      "message": "Let\u0027s add a mention to this in the updating Vulkan doc?",
+      "revId": "33164faf9cc5ea42b020afaa5bdeafe66d72f7d3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b50dd6c_9b2d1c21",
