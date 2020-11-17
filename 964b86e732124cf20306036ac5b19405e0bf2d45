@@ -62,6 +62,72 @@
       },
       "revId": "964b86e732124cf20306036ac5b19405e0bf2d45",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ba438d_61893d40",
+        "filename": "registry/vk.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 14048,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-11-17T16:51:18Z",
+      "side": 1,
+      "message": "Yeah, reserving extension numbers sounds like a good idea.",
+      "parentUuid": "14b48bd6_3d921f0f",
+      "range": {
+        "startLine": 14048,
+        "startChar": 60,
+        "endLine": 14048,
+        "endChar": 64
+      },
+      "revId": "964b86e732124cf20306036ac5b19405e0bf2d45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66180e4_5fc0021e",
+        "filename": "registry/vk.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 14048,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-11-17T16:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "232ca855_cb2ea75a",
+      "range": {
+        "startLine": 14048,
+        "startChar": 119,
+        "endLine": 14048,
+        "endChar": 129
+      },
+      "revId": "964b86e732124cf20306036ac5b19405e0bf2d45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a48fbb_2657678d",
+        "filename": "registry/vk.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 14048,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-11-17T16:51:18Z",
+      "side": 1,
+      "message": "There\u0027s nothing really platform-specific about the definitions in this extension, in that it doesn\u0027t rely on zircon-specific handle types. So I don\u0027t think we need to limit it the vulkan_fuchsia.h - we can\u0027t get out of modifying vulkan_core.h to some extent, since that\u0027s where the VK_STRUCTURE_TYPE enums are.",
+      "parentUuid": "3a0a540a_95f020af",
+      "revId": "964b86e732124cf20306036ac5b19405e0bf2d45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

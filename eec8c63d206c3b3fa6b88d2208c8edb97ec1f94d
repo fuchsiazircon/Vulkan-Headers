@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b958125_ed8eae7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-11-17T16:51:18Z",
+      "side": 1,
+      "message": "With this new version I\u0027ve fixed the typo and also allowed initialOperations to be specified, which can allow applications (if supported) to avoid committing memory initially.",
+      "revId": "eec8c63d206c3b3fa6b88d2208c8edb97ec1f94d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
