@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b50dd6c_9b2d1c21",
+        "filename": "scripts/rebuild.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-11-17T19:19:39Z",
+      "side": 1,
+      "message": "nit:  all variables are script-local (i.e. not envs) so use lower case w/ underscores.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 10
+      },
+      "revId": "33164faf9cc5ea42b020afaa5bdeafe66d72f7d3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac7aa5f_76447392",
+        "filename": "scripts/rebuild.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-11-17T19:19:39Z",
+      "side": 1,
+      "message": "\u003e\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 61,
+        "endLine": 12,
+        "endChar": 62
+      },
+      "revId": "33164faf9cc5ea42b020afaa5bdeafe66d72f7d3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4804effe_ef720e4c",
+        "filename": "scripts/rebuild.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-11-17T19:19:39Z",
+      "side": 1,
+      "message": "nit: s/cp/cp -v/",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 2
+      },
+      "revId": "33164faf9cc5ea42b020afaa5bdeafe66d72f7d3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeb25d92_64862d6d",
+        "filename": "scripts/rebuild.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2020-11-17T19:19:39Z",
+      "side": 1,
+      "message": "fwiw:  clang-format help says this is supposed to be --style\u003dfile",
+      "range": {
+        "startLine": 26,
+        "startChar": 75,
+        "endLine": 26,
+        "endChar": 85
+      },
+      "revId": "33164faf9cc5ea42b020afaa5bdeafe66d72f7d3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
