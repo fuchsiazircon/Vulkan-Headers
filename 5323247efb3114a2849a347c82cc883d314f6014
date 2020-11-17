@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ddeb0ff_d34f7039",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-11-17T21:01:18Z",
+      "side": 1,
+      "message": "Ok, in this version I added VK_ERROR_MEMORY_PINNED_FUCHSIA, which will be returned if DECOMMIT is called while the memory is pinned.",
+      "revId": "5323247efb3114a2849a347c82cc883d314f6014",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
