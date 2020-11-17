@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14b48bd6_3d921f0f",
+        "filename": "registry/vk.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 14048,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-11-17T15:11:16Z",
+      "side": 1,
+      "message": "It looks like some of the generated enum values depend on this number, which is likely to change if/when the extension is upstreamed, making it difficult to migrate clients.  We might want to reserve some extension numbers with khronos, or use TEMP in the enum names.  Lmk if you want me to reserve, we can make one MR and ask for a Fuchsia block (5-10 maybe?)",
+      "range": {
+        "startLine": 14048,
+        "startChar": 60,
+        "endLine": 14048,
+        "endChar": 64
+      },
+      "revId": "964b86e732124cf20306036ac5b19405e0bf2d45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a0a540a_95f020af",
+        "filename": "registry/vk.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 14048,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-11-17T15:11:16Z",
+      "side": 1,
+      "message": "platform\u003d\"fuchsia\"?  I think adding that puts the extension in vulkan_fuchsia.h which seems preferable.",
+      "revId": "964b86e732124cf20306036ac5b19405e0bf2d45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "232ca855_cb2ea75a",
+        "filename": "registry/vk.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 14048,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-11-17T15:11:16Z",
+      "side": 1,
+      "message": "sp?",
+      "range": {
+        "startLine": 14048,
+        "startChar": 119,
+        "endLine": 14048,
+        "endChar": 129
+      },
+      "revId": "964b86e732124cf20306036ac5b19405e0bf2d45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
