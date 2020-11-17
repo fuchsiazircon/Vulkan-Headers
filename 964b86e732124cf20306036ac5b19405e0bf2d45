@@ -128,6 +128,30 @@
       "parentUuid": "3a0a540a_95f020af",
       "revId": "964b86e732124cf20306036ac5b19405e0bf2d45",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3edf536_4baf92e4",
+        "filename": "registry/vk.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 14048,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-11-17T21:56:11Z",
+      "side": 1,
+      "message": "Filed an MR to reserve the extension numbers, tracking with fxb/64637",
+      "parentUuid": "b0ba438d_61893d40",
+      "range": {
+        "startLine": 14048,
+        "startChar": 60,
+        "endLine": 14048,
+        "endChar": 64
+      },
+      "revId": "964b86e732124cf20306036ac5b19405e0bf2d45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
