@@ -21,12 +21,11 @@ config("vulkan_headers_config") {
   if (is_win) {
     defines = [ "VK_USE_PLATFORM_WIN32_KHR" ]
   }
-  if (is_linux) {
-    # Linux-on-Fuchsia doesn't want XCB
-    #defines = [ "VK_USE_PLATFORM_XCB_KHR" ]
-  }
   if (defined(vulkan_use_x11) && vulkan_use_x11) {
     defines = [ "VK_USE_PLATFORM_XCB_KHR" ]
+  }
+  if (defined(vulkan_use_wayland) && vulkan_use_wayland) {
+    defines = [ "VK_USE_PLATFORM_WAYLAND_KHR" ]
   }
   if (is_android) {
     defines = [ "VK_USE_PLATFORM_ANDROID_KHR" ]
@@ -61,4 +60,7 @@ source_set("vulkan_headers") {
     ":vulkan_headers_config",
     ":no_nodiscard_warnings",
   ]
+  if (defined(vulkan_use_wayland) && vulkan_use_wayland) {
+    public_deps = [ "//third_party/wayland:client" ]
+  }
 }
