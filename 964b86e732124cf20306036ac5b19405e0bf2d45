@@ -152,6 +152,30 @@
       },
       "revId": "964b86e732124cf20306036ac5b19405e0bf2d45",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c786bd76_93d668c4",
+        "filename": "registry/vk.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 14048,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2020-11-18T11:56:28Z",
+      "side": 1,
+      "message": "MR was merged upstream so we have extensions 364-368 inclusive.  We should migrate our existing extensions into this range.",
+      "parentUuid": "d3edf536_4baf92e4",
+      "range": {
+        "startLine": 14048,
+        "startChar": 60,
+        "endLine": 14048,
+        "endChar": 64
+      },
+      "revId": "964b86e732124cf20306036ac5b19405e0bf2d45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
