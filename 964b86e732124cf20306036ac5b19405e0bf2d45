@@ -176,6 +176,30 @@
       },
       "revId": "964b86e732124cf20306036ac5b19405e0bf2d45",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7228ec40_81d56991",
+        "filename": "registry/vk.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 14048,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2020-11-18T17:12:27Z",
+      "side": 1,
+      "message": "Thanks! Moved this extension to #364.",
+      "parentUuid": "c786bd76_93d668c4",
+      "range": {
+        "startLine": 14048,
+        "startChar": 60,
+        "endLine": 14048,
+        "endChar": 64
+      },
+      "revId": "964b86e732124cf20306036ac5b19405e0bf2d45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
