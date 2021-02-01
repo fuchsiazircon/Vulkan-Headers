@@ -7504,6 +7504,30 @@ namespace VULKAN_HPP_NAMESPACE
     }
   }
 
+#ifdef VK_USE_PLATFORM_FUCHSIA
+  enum class ImageConstraintsInfoFlagBitsFUCHSIA : VkImageConstraintsInfoFlagsFUCHSIA
+  {
+    eCpuReadRarely     = VK_IMAGE_CONSTRAINTS_INFO_CPU_READ_RARELY_FUCHSIA,
+    eCpuReadOften      = VK_IMAGE_CONSTRAINTS_INFO_CPU_READ_OFTEN_FUCHSIA,
+    eCpuWriteRarely    = VK_IMAGE_CONSTRAINTS_INFO_CPU_WRITE_RARELY_FUCHSIA,
+    eCpuWriteOften     = VK_IMAGE_CONSTRAINTS_INFO_CPU_WRITE_OFTEN_FUCHSIA,
+    eProtectedOptional = VK_IMAGE_CONSTRAINTS_INFO_PROTECTED_OPTIONAL_FUCHSIA
+  };
+
+  VULKAN_HPP_INLINE std::string to_string( ImageConstraintsInfoFlagBitsFUCHSIA value )
+  {
+    switch ( value )
+    {
+      case ImageConstraintsInfoFlagBitsFUCHSIA::eCpuReadRarely: return "CpuReadRarely";
+      case ImageConstraintsInfoFlagBitsFUCHSIA::eCpuReadOften: return "CpuReadOften";
+      case ImageConstraintsInfoFlagBitsFUCHSIA::eCpuWriteRarely: return "CpuWriteRarely";
+      case ImageConstraintsInfoFlagBitsFUCHSIA::eCpuWriteOften: return "CpuWriteOften";
+      case ImageConstraintsInfoFlagBitsFUCHSIA::eProtectedOptional: return "ProtectedOptional";
+      default: return "invalid";
+    }
+  }
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
   enum class ImageCreateFlagBits : VkImageCreateFlags
   {
     eSparseBinding                     = VK_IMAGE_CREATE_SPARSE_BINDING_BIT,
@@ -7557,24 +7581,11 @@ namespace VULKAN_HPP_NAMESPACE
 #ifdef VK_USE_PLATFORM_FUCHSIA
   enum class ImageFormatConstraintsFlagBitsFUCHSIA : VkImageFormatConstraintsFlagsFUCHSIA
   {
-    eCpuReadRarely     = VK_IMAGE_FORMAT_CONSTRAINTS_CPU_READ_RARELY_FUCHSIA,
-    eCpuReadOften      = VK_IMAGE_FORMAT_CONSTRAINTS_CPU_READ_OFTEN_FUCHSIA,
-    eCpuWriteRarely    = VK_IMAGE_FORMAT_CONSTRAINTS_CPU_WRITE_RARELY_FUCHSIA,
-    eCpuWriteOften     = VK_IMAGE_FORMAT_CONSTRAINTS_CPU_WRITE_OFTEN_FUCHSIA,
-    eProtectedOptional = VK_IMAGE_FORMAT_CONSTRAINTS_PROTECTED_OPTIONAL_FUCHSIA
   };
 
-  VULKAN_HPP_INLINE std::string to_string( ImageFormatConstraintsFlagBitsFUCHSIA value )
+  VULKAN_HPP_INLINE std::string to_string( ImageFormatConstraintsFlagBitsFUCHSIA )
   {
-    switch ( value )
-    {
-      case ImageFormatConstraintsFlagBitsFUCHSIA::eCpuReadRarely: return "CpuReadRarely";
-      case ImageFormatConstraintsFlagBitsFUCHSIA::eCpuReadOften: return "CpuReadOften";
-      case ImageFormatConstraintsFlagBitsFUCHSIA::eCpuWriteRarely: return "CpuWriteRarely";
-      case ImageFormatConstraintsFlagBitsFUCHSIA::eCpuWriteOften: return "CpuWriteOften";
-      case ImageFormatConstraintsFlagBitsFUCHSIA::eProtectedOptional: return "ProtectedOptional";
-      default: return "invalid";
-    }
+    return "(void)";
   }
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
@@ -13523,6 +13534,67 @@ namespace VULKAN_HPP_NAMESPACE
     return "{ " + result.substr( 0, result.size() - 3 ) + " }";
   }
 
+#ifdef VK_USE_PLATFORM_FUCHSIA
+
+  using ImageConstraintsInfoFlagsFUCHSIA = Flags<ImageConstraintsInfoFlagBitsFUCHSIA>;
+
+  template <>
+  struct FlagTraits<ImageConstraintsInfoFlagBitsFUCHSIA>
+  {
+    enum : VkFlags
+    {
+      allFlags = VkFlags( ImageConstraintsInfoFlagBitsFUCHSIA::eCpuReadRarely ) |
+                 VkFlags( ImageConstraintsInfoFlagBitsFUCHSIA::eCpuReadOften ) |
+                 VkFlags( ImageConstraintsInfoFlagBitsFUCHSIA::eCpuWriteRarely ) |
+                 VkFlags( ImageConstraintsInfoFlagBitsFUCHSIA::eCpuWriteOften ) |
+                 VkFlags( ImageConstraintsInfoFlagBitsFUCHSIA::eProtectedOptional )
+    };
+  };
+
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR ImageConstraintsInfoFlagsFUCHSIA
+    operator|( ImageConstraintsInfoFlagBitsFUCHSIA bit0, ImageConstraintsInfoFlagBitsFUCHSIA bit1 ) VULKAN_HPP_NOEXCEPT
+  {
+    return ImageConstraintsInfoFlagsFUCHSIA( bit0 ) | bit1;
+  }
+
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR ImageConstraintsInfoFlagsFUCHSIA
+    operator&( ImageConstraintsInfoFlagBitsFUCHSIA bit0, ImageConstraintsInfoFlagBitsFUCHSIA bit1 ) VULKAN_HPP_NOEXCEPT
+  {
+    return ImageConstraintsInfoFlagsFUCHSIA( bit0 ) & bit1;
+  }
+
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR ImageConstraintsInfoFlagsFUCHSIA
+    operator^( ImageConstraintsInfoFlagBitsFUCHSIA bit0, ImageConstraintsInfoFlagBitsFUCHSIA bit1 ) VULKAN_HPP_NOEXCEPT
+  {
+    return ImageConstraintsInfoFlagsFUCHSIA( bit0 ) ^ bit1;
+  }
+
+  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR ImageConstraintsInfoFlagsFUCHSIA
+    operator~( ImageConstraintsInfoFlagBitsFUCHSIA bits ) VULKAN_HPP_NOEXCEPT
+  {
+    return ~( ImageConstraintsInfoFlagsFUCHSIA( bits ) );
+  }
+
+  VULKAN_HPP_INLINE std::string to_string( ImageConstraintsInfoFlagsFUCHSIA value )
+  {
+    if ( !value )
+      return "{}";
+    std::string result;
+
+    if ( value & ImageConstraintsInfoFlagBitsFUCHSIA::eCpuReadRarely )
+      result += "CpuReadRarely | ";
+    if ( value & ImageConstraintsInfoFlagBitsFUCHSIA::eCpuReadOften )
+      result += "CpuReadOften | ";
+    if ( value & ImageConstraintsInfoFlagBitsFUCHSIA::eCpuWriteRarely )
+      result += "CpuWriteRarely | ";
+    if ( value & ImageConstraintsInfoFlagBitsFUCHSIA::eCpuWriteOften )
+      result += "CpuWriteOften | ";
+    if ( value & ImageConstraintsInfoFlagBitsFUCHSIA::eProtectedOptional )
+      result += "ProtectedOptional | ";
+    return "{ " + result.substr( 0, result.size() - 3 ) + " }";
+  }
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
   using ImageCreateFlags = Flags<ImageCreateFlagBits>;
 
   template <>
@@ -13611,60 +13683,9 @@ namespace VULKAN_HPP_NAMESPACE
 
   using ImageFormatConstraintsFlagsFUCHSIA = Flags<ImageFormatConstraintsFlagBitsFUCHSIA>;
 
-  template <>
-  struct FlagTraits<ImageFormatConstraintsFlagBitsFUCHSIA>
+  VULKAN_HPP_INLINE std::string to_string( ImageFormatConstraintsFlagsFUCHSIA )
   {
-    enum : VkFlags
-    {
-      allFlags = VkFlags( ImageFormatConstraintsFlagBitsFUCHSIA::eCpuReadRarely ) |
-                 VkFlags( ImageFormatConstraintsFlagBitsFUCHSIA::eCpuReadOften ) |
-                 VkFlags( ImageFormatConstraintsFlagBitsFUCHSIA::eCpuWriteRarely ) |
-                 VkFlags( ImageFormatConstraintsFlagBitsFUCHSIA::eCpuWriteOften ) |
-                 VkFlags( ImageFormatConstraintsFlagBitsFUCHSIA::eProtectedOptional )
-    };
-  };
-
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR ImageFormatConstraintsFlagsFUCHSIA operator|(
-    ImageFormatConstraintsFlagBitsFUCHSIA bit0, ImageFormatConstraintsFlagBitsFUCHSIA bit1 ) VULKAN_HPP_NOEXCEPT
-  {
-    return ImageFormatConstraintsFlagsFUCHSIA( bit0 ) | bit1;
-  }
-
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR ImageFormatConstraintsFlagsFUCHSIA operator&(
-    ImageFormatConstraintsFlagBitsFUCHSIA bit0, ImageFormatConstraintsFlagBitsFUCHSIA bit1 ) VULKAN_HPP_NOEXCEPT
-  {
-    return ImageFormatConstraintsFlagsFUCHSIA( bit0 ) & bit1;
-  }
-
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR ImageFormatConstraintsFlagsFUCHSIA operator^(
-    ImageFormatConstraintsFlagBitsFUCHSIA bit0, ImageFormatConstraintsFlagBitsFUCHSIA bit1 ) VULKAN_HPP_NOEXCEPT
-  {
-    return ImageFormatConstraintsFlagsFUCHSIA( bit0 ) ^ bit1;
-  }
-
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR ImageFormatConstraintsFlagsFUCHSIA
-    operator~( ImageFormatConstraintsFlagBitsFUCHSIA bits ) VULKAN_HPP_NOEXCEPT
-  {
-    return ~( ImageFormatConstraintsFlagsFUCHSIA( bits ) );
-  }
-
-  VULKAN_HPP_INLINE std::string to_string( ImageFormatConstraintsFlagsFUCHSIA value )
-  {
-    if ( !value )
-      return "{}";
-    std::string result;
-
-    if ( value & ImageFormatConstraintsFlagBitsFUCHSIA::eCpuReadRarely )
-      result += "CpuReadRarely | ";
-    if ( value & ImageFormatConstraintsFlagBitsFUCHSIA::eCpuReadOften )
-      result += "CpuReadOften | ";
-    if ( value & ImageFormatConstraintsFlagBitsFUCHSIA::eCpuWriteRarely )
-      result += "CpuWriteRarely | ";
-    if ( value & ImageFormatConstraintsFlagBitsFUCHSIA::eCpuWriteOften )
-      result += "CpuWriteOften | ";
-    if ( value & ImageFormatConstraintsFlagBitsFUCHSIA::eProtectedOptional )
-      result += "ProtectedOptional | ";
-    return "{ " + result.substr( 0, result.size() - 3 ) + " }";
+    return "{}";
   }
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
@@ -52813,7 +52834,8 @@ namespace VULKAN_HPP_NAMESPACE
       uint32_t                                                        maxBufferCount_                  = {},
       uint32_t                                                        minBufferCountForCamping_        = {},
       uint32_t                                                        minBufferCountForDedicatedSlack_ = {},
-      uint32_t minBufferCountForSharedSlack_ = {} ) VULKAN_HPP_NOEXCEPT
+      uint32_t                                                        minBufferCountForSharedSlack_    = {},
+      VULKAN_HPP_NAMESPACE::ImageConstraintsInfoFlagsFUCHSIA          flags_ = {} ) VULKAN_HPP_NOEXCEPT
       : createInfoCount( createInfoCount_ )
       , pCreateInfos( pCreateInfos_ )
       , pFormatConstraints( pFormatConstraints_ )
@@ -52822,6 +52844,7 @@ namespace VULKAN_HPP_NAMESPACE
       , minBufferCountForCamping( minBufferCountForCamping_ )
       , minBufferCountForDedicatedSlack( minBufferCountForDedicatedSlack_ )
       , minBufferCountForSharedSlack( minBufferCountForSharedSlack_ )
+      , flags( flags_ )
     {}
 
     ImageConstraintsInfoFUCHSIA( VkImageConstraintsInfoFUCHSIA const & rhs ) VULKAN_HPP_NOEXCEPT
@@ -52838,7 +52861,8 @@ namespace VULKAN_HPP_NAMESPACE
       uint32_t                                                                 maxBufferCount_                  = {},
       uint32_t                                                                 minBufferCountForCamping_        = {},
       uint32_t                                                                 minBufferCountForDedicatedSlack_ = {},
-      uint32_t                                                                 minBufferCountForSharedSlack_    = {} )
+      uint32_t                                                                 minBufferCountForSharedSlack_    = {},
+      VULKAN_HPP_NAMESPACE::ImageConstraintsInfoFlagsFUCHSIA                   flags_                           = {} )
       : createInfoCount( static_cast<uint32_t>( createInfos_.size() ) )
       , pCreateInfos( createInfos_.data() )
       , pFormatConstraints( formatConstraints_.data() )
@@ -52847,6 +52871,7 @@ namespace VULKAN_HPP_NAMESPACE
       , minBufferCountForCamping( minBufferCountForCamping_ )
       , minBufferCountForDedicatedSlack( minBufferCountForDedicatedSlack_ )
       , minBufferCountForSharedSlack( minBufferCountForSharedSlack_ )
+      , flags( flags_ )
     {
 #      ifdef VULKAN_HPP_NO_EXCEPTIONS
       VULKAN_HPP_ASSERT( formatConstraints_.empty() || ( createInfos_.size() == formatConstraints_.size() ) );
@@ -52879,6 +52904,7 @@ namespace VULKAN_HPP_NAMESPACE
       minBufferCountForCamping        = rhs.minBufferCountForCamping;
       minBufferCountForDedicatedSlack = rhs.minBufferCountForDedicatedSlack;
       minBufferCountForSharedSlack    = rhs.minBufferCountForSharedSlack;
+      flags                           = rhs.flags;
 
       return *this;
     }
@@ -52963,6 +52989,13 @@ namespace VULKAN_HPP_NAMESPACE
       return *this;
     }
 
+    ImageConstraintsInfoFUCHSIA &
+      setFlags( VULKAN_HPP_NAMESPACE::ImageConstraintsInfoFlagsFUCHSIA flags_ ) VULKAN_HPP_NOEXCEPT
+    {
+      flags = flags_;
+      return *this;
+    }
+
     operator VkImageConstraintsInfoFUCHSIA const &() const VULKAN_HPP_NOEXCEPT
     {
       return *reinterpret_cast<const VkImageConstraintsInfoFUCHSIA *>( this );
@@ -52983,7 +53016,7 @@ namespace VULKAN_HPP_NAMESPACE
              ( minBufferCount == rhs.minBufferCount ) && ( maxBufferCount == rhs.maxBufferCount ) &&
              ( minBufferCountForCamping == rhs.minBufferCountForCamping ) &&
              ( minBufferCountForDedicatedSlack == rhs.minBufferCountForDedicatedSlack ) &&
-             ( minBufferCountForSharedSlack == rhs.minBufferCountForSharedSlack );
+             ( minBufferCountForSharedSlack == rhs.minBufferCountForSharedSlack ) && ( flags == rhs.flags );
     }
 
     bool operator!=( ImageConstraintsInfoFUCHSIA const & rhs ) const VULKAN_HPP_NOEXCEPT
@@ -53003,6 +53036,7 @@ namespace VULKAN_HPP_NAMESPACE
     uint32_t                                                        minBufferCountForCamping        = {};
     uint32_t                                                        minBufferCountForDedicatedSlack = {};
     uint32_t                                                        minBufferCountForSharedSlack    = {};
+    VULKAN_HPP_NAMESPACE::ImageConstraintsInfoFlagsFUCHSIA          flags                           = {};
   };
   static_assert( sizeof( ImageConstraintsInfoFUCHSIA ) == sizeof( VkImageConstraintsInfoFUCHSIA ),
                  "struct and wrapper have different size!" );
