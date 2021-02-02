@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45c0a37_f3ce9d4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2021-02-02T18:05:17Z",
+      "side": 1,
+      "message": "The update plan looks good to me. Thanks!",
+      "revId": "8ea12313bd451b5e62b09dea5132ec3d9dff0312",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
