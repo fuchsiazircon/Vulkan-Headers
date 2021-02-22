@@ -2321,18 +2321,6 @@ namespace VULKAN_HPP_NAMESPACE
       return ::vkCmdWriteBufferMarkerAMD( commandBuffer, pipelineStage, dstBuffer, dstOffset, marker );
     }
 
-    void vkCmdWriteCompactImageMemorySizeFUCHSIA( VkCommandBuffer                  commandBuffer,
-                                                  VkImage                          image,
-                                                  VkImageLayout                    imageLayout,
-                                                  VkBuffer                         buffer,
-                                                  VkDeviceSize                     bufferOffset,
-                                                  const VkImageSubresourceLayers * pSubresourceLayers ) const
-      VULKAN_HPP_NOEXCEPT
-    {
-      return ::vkCmdWriteCompactImageMemorySizeFUCHSIA(
-        commandBuffer, image, imageLayout, buffer, bufferOffset, pSubresourceLayers );
-    }
-
     void vkCmdWriteTimestamp( VkCommandBuffer         commandBuffer,
                               VkPipelineStageFlagBits pipelineStage,
                               VkQueryPool             queryPool,
@@ -20420,25 +20408,6 @@ namespace VULKAN_HPP_NAMESPACE
                                VULKAN_HPP_NAMESPACE::DeviceSize            dstOffset,
                                uint32_t                                    marker,
                                Dispatch const & d = VULKAN_HPP_DEFAULT_DISPATCHER ) const VULKAN_HPP_NOEXCEPT;
-
-    template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    void writeCompactImageMemorySizeFUCHSIA( VULKAN_HPP_NAMESPACE::Image                          image,
-                                             VULKAN_HPP_NAMESPACE::ImageLayout                    imageLayout,
-                                             VULKAN_HPP_NAMESPACE::Buffer                         buffer,
-                                             VULKAN_HPP_NAMESPACE::DeviceSize                     bufferOffset,
-                                             const VULKAN_HPP_NAMESPACE::ImageSubresourceLayers * pSubresourceLayers,
-                                             Dispatch const & d = VULKAN_HPP_DEFAULT_DISPATCHER ) const
-      VULKAN_HPP_NOEXCEPT;
-#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
-    template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    void writeCompactImageMemorySizeFUCHSIA( VULKAN_HPP_NAMESPACE::Image       image,
-                                             VULKAN_HPP_NAMESPACE::ImageLayout imageLayout,
-                                             VULKAN_HPP_NAMESPACE::Buffer      buffer,
-                                             VULKAN_HPP_NAMESPACE::DeviceSize  bufferOffset,
-                                             const ImageSubresourceLayers &    subresourceLayers,
-                                             Dispatch const &                  d = VULKAN_HPP_DEFAULT_DISPATCHER ) const
-      VULKAN_HPP_NOEXCEPT;
-#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
 
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
     void writeTimestamp( VULKAN_HPP_NAMESPACE::PipelineStageFlagBits pipelineStage,
@@ -92213,43 +92182,6 @@ namespace VULKAN_HPP_NAMESPACE
   }
 #endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
 
-  template <typename Dispatch>
-  VULKAN_HPP_INLINE void CommandBuffer::writeCompactImageMemorySizeFUCHSIA(
-    VULKAN_HPP_NAMESPACE::Image                          image,
-    VULKAN_HPP_NAMESPACE::ImageLayout                    imageLayout,
-    VULKAN_HPP_NAMESPACE::Buffer                         buffer,
-    VULKAN_HPP_NAMESPACE::DeviceSize                     bufferOffset,
-    const VULKAN_HPP_NAMESPACE::ImageSubresourceLayers * pSubresourceLayers,
-    Dispatch const &                                     d ) const VULKAN_HPP_NOEXCEPT
-  {
-    d.vkCmdWriteCompactImageMemorySizeFUCHSIA(
-      m_commandBuffer,
-      static_cast<VkImage>( image ),
-      static_cast<VkImageLayout>( imageLayout ),
-      static_cast<VkBuffer>( buffer ),
-      static_cast<VkDeviceSize>( bufferOffset ),
-      reinterpret_cast<const VkImageSubresourceLayers *>( pSubresourceLayers ) );
-  }
-#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
-  template <typename Dispatch>
-  VULKAN_HPP_INLINE void
-    CommandBuffer::writeCompactImageMemorySizeFUCHSIA( VULKAN_HPP_NAMESPACE::Image       image,
-                                                       VULKAN_HPP_NAMESPACE::ImageLayout imageLayout,
-                                                       VULKAN_HPP_NAMESPACE::Buffer      buffer,
-                                                       VULKAN_HPP_NAMESPACE::DeviceSize  bufferOffset,
-                                                       const ImageSubresourceLayers &    subresourceLayers,
-                                                       Dispatch const &                  d ) const VULKAN_HPP_NOEXCEPT
-  {
-    d.vkCmdWriteCompactImageMemorySizeFUCHSIA(
-      m_commandBuffer,
-      static_cast<VkImage>( image ),
-      static_cast<VkImageLayout>( imageLayout ),
-      static_cast<VkBuffer>( buffer ),
-      static_cast<VkDeviceSize>( bufferOffset ),
-      reinterpret_cast<const VkImageSubresourceLayers *>( &subresourceLayers ) );
-  }
-#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
-
 #ifdef VULKAN_HPP_DISABLE_ENHANCED_MODE
   template <typename Dispatch>
   VULKAN_HPP_INLINE void CommandBuffer::writeTimestamp( VULKAN_HPP_NAMESPACE::PipelineStageFlagBits pipelineStage,
@@ -107865,7 +107797,6 @@ namespace VULKAN_HPP_NAMESPACE
 #endif /*VK_ENABLE_BETA_EXTENSIONS*/
     PFN_vkCmdWriteAccelerationStructuresPropertiesNV vkCmdWriteAccelerationStructuresPropertiesNV = 0;
     PFN_vkCmdWriteBufferMarkerAMD                    vkCmdWriteBufferMarkerAMD                    = 0;
-    PFN_vkCmdWriteCompactImageMemorySizeFUCHSIA      vkCmdWriteCompactImageMemorySizeFUCHSIA      = 0;
     PFN_vkCmdWriteTimestamp                          vkCmdWriteTimestamp                          = 0;
     PFN_vkEndCommandBuffer                           vkEndCommandBuffer                           = 0;
     PFN_vkResetCommandBuffer                         vkResetCommandBuffer                         = 0;
@@ -108822,8 +108753,6 @@ namespace VULKAN_HPP_NAMESPACE
         vkGetInstanceProcAddr( instance, "vkCmdWriteAccelerationStructuresPropertiesNV" ) );
       vkCmdWriteBufferMarkerAMD =
         PFN_vkCmdWriteBufferMarkerAMD( vkGetInstanceProcAddr( instance, "vkCmdWriteBufferMarkerAMD" ) );
-      vkCmdWriteCompactImageMemorySizeFUCHSIA = PFN_vkCmdWriteCompactImageMemorySizeFUCHSIA(
-        vkGetInstanceProcAddr( instance, "vkCmdWriteCompactImageMemorySizeFUCHSIA" ) );
       vkCmdWriteTimestamp  = PFN_vkCmdWriteTimestamp( vkGetInstanceProcAddr( instance, "vkCmdWriteTimestamp" ) );
       vkEndCommandBuffer   = PFN_vkEndCommandBuffer( vkGetInstanceProcAddr( instance, "vkEndCommandBuffer" ) );
       vkResetCommandBuffer = PFN_vkResetCommandBuffer( vkGetInstanceProcAddr( instance, "vkResetCommandBuffer" ) );
@@ -109492,8 +109421,6 @@ namespace VULKAN_HPP_NAMESPACE
         vkGetDeviceProcAddr( device, "vkCmdWriteAccelerationStructuresPropertiesNV" ) );
       vkCmdWriteBufferMarkerAMD =
         PFN_vkCmdWriteBufferMarkerAMD( vkGetDeviceProcAddr( device, "vkCmdWriteBufferMarkerAMD" ) );
-      vkCmdWriteCompactImageMemorySizeFUCHSIA = PFN_vkCmdWriteCompactImageMemorySizeFUCHSIA(
-        vkGetDeviceProcAddr( device, "vkCmdWriteCompactImageMemorySizeFUCHSIA" ) );
       vkCmdWriteTimestamp  = PFN_vkCmdWriteTimestamp( vkGetDeviceProcAddr( device, "vkCmdWriteTimestamp" ) );
       vkEndCommandBuffer   = PFN_vkEndCommandBuffer( vkGetDeviceProcAddr( device, "vkEndCommandBuffer" ) );
       vkResetCommandBuffer = PFN_vkResetCommandBuffer( vkGetDeviceProcAddr( device, "vkResetCommandBuffer" ) );
