@@ -3993,10 +3993,10 @@ namespace VULKAN_HPP_NAMESPACE
       return ::vkTrimCommandPoolKHR( device, commandPool, flags );
     }
 
-    void vkTrimCompactImageDeviceMemoryFUCHSIA( VkDevice       device,
-                                                VkImage        image,
-                                                VkDeviceMemory memory,
-                                                VkDeviceSize   memoryOffset ) const VULKAN_HPP_NOEXCEPT
+    VkResult vkTrimCompactImageDeviceMemoryFUCHSIA( VkDevice       device,
+                                                    VkImage        image,
+                                                    VkDeviceMemory memory,
+                                                    VkDeviceSize   memoryOffset ) const VULKAN_HPP_NOEXCEPT
     {
       return ::vkTrimCompactImageDeviceMemoryFUCHSIA( device, image, memory, memoryOffset );
     }
@@ -25714,11 +25714,21 @@ namespace VULKAN_HPP_NAMESPACE
                              VULKAN_HPP_NAMESPACE::CommandPoolTrimFlags flags = CommandPoolTrimFlags(),
                              Dispatch const & d = VULKAN_HPP_DEFAULT_DISPATCHER ) const VULKAN_HPP_NOEXCEPT;
 
+#ifdef VULKAN_HPP_DISABLE_ENHANCED_MODE
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    void trimCompactImageMemoryFUCHSIA( VULKAN_HPP_NAMESPACE::Image        image,
+    Result
+      trimCompactImageMemoryFUCHSIA( VULKAN_HPP_NAMESPACE::Image        image,
+                                     VULKAN_HPP_NAMESPACE::DeviceMemory memory,
+                                     VULKAN_HPP_NAMESPACE::DeviceSize   memoryOffset,
+                                     Dispatch const & d = VULKAN_HPP_DEFAULT_DISPATCHER ) const VULKAN_HPP_NOEXCEPT;
+#else
+    template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+    typename ResultValueType<void>::type
+         trimCompactImageMemoryFUCHSIA( VULKAN_HPP_NAMESPACE::Image        image,
                                         VULKAN_HPP_NAMESPACE::DeviceMemory memory,
                                         VULKAN_HPP_NAMESPACE::DeviceSize   memoryOffset,
-                                        Dispatch const & d = VULKAN_HPP_DEFAULT_DISPATCHER ) const VULKAN_HPP_NOEXCEPT;
+                                        Dispatch const &                   d = VULKAN_HPP_DEFAULT_DISPATCHER ) const;
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
 
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
     void
@@ -25877,7 +25887,7 @@ namespace VULKAN_HPP_NAMESPACE
 #if defined( VULKAN_HPP_HAS_SPACESHIP_OPERATOR )
     auto operator<=>( DisplayModeKHR const & ) const = default;
 #else
-    bool                                 operator==( DisplayModeKHR const & rhs ) const VULKAN_HPP_NOEXCEPT
+    bool operator==( DisplayModeKHR const & rhs ) const VULKAN_HPP_NOEXCEPT
     {
       return m_displayModeKHR == rhs.m_displayModeKHR;
     }
@@ -100225,27 +100235,30 @@ namespace VULKAN_HPP_NAMESPACE
 
 #ifdef VULKAN_HPP_DISABLE_ENHANCED_MODE
   template <typename Dispatch>
-  VULKAN_HPP_INLINE void Device::trimCompactImageMemoryFUCHSIA( VULKAN_HPP_NAMESPACE::Image        image,
-                                                                VULKAN_HPP_NAMESPACE::DeviceMemory memory,
-                                                                VULKAN_HPP_NAMESPACE::DeviceSize   memoryOffset,
-                                                                Dispatch const & d ) const VULKAN_HPP_NOEXCEPT
+  VULKAN_HPP_INLINE Result Device::trimCompactImageMemoryFUCHSIA( VULKAN_HPP_NAMESPACE::Image        image,
+                                                                  VULKAN_HPP_NAMESPACE::DeviceMemory memory,
+                                                                  VULKAN_HPP_NAMESPACE::DeviceSize   memoryOffset,
+                                                                  Dispatch const & d ) const VULKAN_HPP_NOEXCEPT
   {
-    d.vkTrimCompactImageDeviceMemoryFUCHSIA( m_device,
-                                             static_cast<VkImage>( image ),
-                                             static_cast<VkDeviceMemory>( memory ),
-                                             static_cast<VkDeviceSize>( memoryOffset ) );
+    return static_cast<Result>( d.vkTrimCompactImageDeviceMemoryFUCHSIA( m_device,
+                                                                         static_cast<VkImage>( image ),
+                                                                         static_cast<VkDeviceMemory>( memory ),
+                                                                         static_cast<VkDeviceSize>( memoryOffset ) ) );
   }
 #else
   template <typename Dispatch>
-  VULKAN_HPP_INLINE void Device::trimCompactImageMemoryFUCHSIA( VULKAN_HPP_NAMESPACE::Image image,
-                                                                VULKAN_HPP_NAMESPACE::DeviceMemory memory,
-                                                                VULKAN_HPP_NAMESPACE::DeviceSize memoryOffset,
-                                                                Dispatch const & d ) const VULKAN_HPP_NOEXCEPT
+  VULKAN_HPP_INLINE typename ResultValueType<void>::type
+    Device::trimCompactImageMemoryFUCHSIA( VULKAN_HPP_NAMESPACE::Image image,
+                                           VULKAN_HPP_NAMESPACE::DeviceMemory memory,
+                                           VULKAN_HPP_NAMESPACE::DeviceSize memoryOffset,
+                                           Dispatch const & d ) const
   {
-    d.vkTrimCompactImageDeviceMemoryFUCHSIA( m_device,
-                                             static_cast<VkImage>( image ),
-                                             static_cast<VkDeviceMemory>( memory ),
-                                             static_cast<VkDeviceSize>( memoryOffset ) );
+    Result result =
+      static_cast<Result>( d.vkTrimCompactImageDeviceMemoryFUCHSIA( m_device,
+                                                                    static_cast<VkImage>( image ),
+                                                                    static_cast<VkDeviceMemory>( memory ),
+                                                                    static_cast<VkDeviceSize>( memoryOffset ) ) );
+    return createResultValue( result, VULKAN_HPP_NAMESPACE_STRING "::Device::trimCompactImageMemoryFUCHSIA" );
   }
 #endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
 

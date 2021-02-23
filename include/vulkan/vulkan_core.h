@@ -11052,10 +11052,10 @@ VKAPI_ATTR VkResult VKAPI_CALL vkModifyMemoryRangesFUCHSIA(
 #define VK_FUCHSIA_compact_image 1
 #define VK_FUCHSIA_COMPACT_IMAGE_SPEC_VERSION 1
 #define VK_FUCHSIA_COMPACT_IMAGE_EXTENSION_NAME "VK_FUCHSIA_compact_image"
-typedef void (VKAPI_PTR *PFN_vkTrimCompactImageDeviceMemoryFUCHSIA)(VkDevice device, VkImage image, VkDeviceMemory memory, VkDeviceSize memoryOffset);
+typedef VkResult (VKAPI_PTR *PFN_vkTrimCompactImageDeviceMemoryFUCHSIA)(VkDevice device, VkImage image, VkDeviceMemory memory, VkDeviceSize memoryOffset);
 
 #ifndef VK_NO_PROTOTYPES
-VKAPI_ATTR void VKAPI_CALL vkTrimCompactImageDeviceMemoryFUCHSIA(
+VKAPI_ATTR VkResult VKAPI_CALL vkTrimCompactImageDeviceMemoryFUCHSIA(
     VkDevice                                    device,
     VkImage                                     image,
     VkDeviceMemory                              memory,
