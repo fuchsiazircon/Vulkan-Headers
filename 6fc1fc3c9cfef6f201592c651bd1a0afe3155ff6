@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9adc53_220e4884",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2021-04-20T22:35:03Z",
+      "side": 1,
+      "message": "Actually, could you merge the follow-on patch into this patch? This patch introduces a lot of conflict markers in vulkan.hpp, and it would be better if we kept the history cleaner and avoided doing that.",
+      "revId": "6fc1fc3c9cfef6f201592c651bd1a0afe3155ff6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
