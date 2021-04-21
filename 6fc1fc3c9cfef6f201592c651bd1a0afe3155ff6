@@ -16,6 +16,24 @@
       "message": "Actually, could you merge the follow-on patch into this patch? This patch introduces a lot of conflict markers in vulkan.hpp, and it would be better if we kept the history cleaner and avoided doing that.",
       "revId": "6fc1fc3c9cfef6f201592c651bd1a0afe3155ff6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "804c1a9e_2288b4ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2021-04-21T19:36:41Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "0c9adc53_220e4884",
+      "revId": "6fc1fc3c9cfef6f201592c651bd1a0afe3155ff6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
