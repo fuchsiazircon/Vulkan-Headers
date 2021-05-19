@@ -7,6 +7,7 @@ set -e
 
 script_path="$( cd "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
 headers_path=$script_path/..
+
 if [[ $# -lt 2 ]]
 then
   echo "Usage: rebuild.sh <Vulkan-Docs path> <Vulkan-Hpp path>"
@@ -23,5 +24,11 @@ cp -v ../gen/include/vulkan/vulkan_fuchsia.h $headers_path/include/vulkan
 
 cd $vullkan_hpp_path
 ./VulkanHppGenerator $headers_path/registry/vk.xml
-$headers_path/../../prebuilt/third_party/clang/linux-x64/bin/clang-format --style=file -i vulkan/vulkan.hpp
+
+case "$OSTYPE" in
+  darwin*)  arch="mac-x64" ;;
+  linux*)   arch="linux-x64" ;;
+  *)        echo "Unknown: $OSTYPE"; exit ;;
+esac
+$headers_path/../../prebuilt/third_party/clang/${arch}/bin/clang-format --style=file -i vulkan/vulkan.hpp
 cp -v vulkan/vulkan.hpp $headers_path/include/vulkan
