@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "185e7f6c_28fd34a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2021-05-19T14:20:42Z",
+      "side": 1,
+      "message": "The integration patch passed.  This change is ready for review.\n\nhttps://turquoise-internal-review.googlesource.com/c/integration/+/371170",
+      "revId": "8b55e79addd835b22f61c7833cd2468ded3ee7ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
