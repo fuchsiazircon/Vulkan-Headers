@@ -2450,6 +2450,16 @@ public:
   }
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  VkResult vkCreateBufferCollectionFUCHSIAX(
+      VkDevice device, const VkBufferCollectionCreateInfoFUCHSIAX *pImportInfo,
+      const VkAllocationCallbacks *pAllocator,
+      VkBufferCollectionFUCHSIAX *pCollection) const VULKAN_HPP_NOEXCEPT {
+    return ::vkCreateBufferCollectionFUCHSIAX(device, pImportInfo, pAllocator,
+                                              pCollection);
+  }
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
   VkResult vkCreateBufferView(VkDevice device,
                               const VkBufferViewCreateInfo *pCreateInfo,
                               const VkAllocationCallbacks *pAllocator,
@@ -2949,6 +2959,14 @@ public:
   }
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  void vkDestroyBufferCollectionFUCHSIAX(
+      VkDevice device, VkBufferCollectionFUCHSIAX collection,
+      const VkAllocationCallbacks *pAllocator) const VULKAN_HPP_NOEXCEPT {
+    return ::vkDestroyBufferCollectionFUCHSIAX(device, collection, pAllocator);
+  }
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
   void vkDestroyBufferView(VkDevice device, VkBufferView bufferView,
                            const VkAllocationCallbacks *pAllocator) const
       VULKAN_HPP_NOEXCEPT {
@@ -3301,12 +3319,32 @@ public:
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
 #if defined(VK_USE_PLATFORM_FUCHSIA)
+  VkResult vkGetBufferCollectionProperties2FUCHSIAX(
+      VkDevice device, VkBufferCollectionFUCHSIAX collection,
+      VkBufferCollectionProperties2FUCHSIAX *pProperties) const
+      VULKAN_HPP_NOEXCEPT {
+    return ::vkGetBufferCollectionProperties2FUCHSIAX(device, collection,
+                                                      pProperties);
+  }
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
   VkResult vkGetBufferCollectionPropertiesFUCHSIA(
       VkDevice device, VkBufferCollectionFUCHSIA collection,
       VkBufferCollectionPropertiesFUCHSIA *pProperties) const
       VULKAN_HPP_NOEXCEPT {
     return ::vkGetBufferCollectionPropertiesFUCHSIA(device, collection,
                                                     pProperties);
+  }
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  VkResult vkGetBufferCollectionPropertiesFUCHSIAX(
+      VkDevice device, VkBufferCollectionFUCHSIAX collection,
+      VkBufferCollectionPropertiesFUCHSIAX *pProperties) const
+      VULKAN_HPP_NOEXCEPT {
+    return ::vkGetBufferCollectionPropertiesFUCHSIAX(device, collection,
+                                                     pProperties);
   }
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
@@ -4593,6 +4631,16 @@ public:
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
 #if defined(VK_USE_PLATFORM_FUCHSIA)
+  VkResult vkSetBufferCollectionBufferConstraintsFUCHSIAX(
+      VkDevice device, VkBufferCollectionFUCHSIAX collection,
+      const VkBufferConstraintsInfoFUCHSIAX *pBufferConstraintsInfo) const
+      VULKAN_HPP_NOEXCEPT {
+    return ::vkSetBufferCollectionBufferConstraintsFUCHSIAX(
+        device, collection, pBufferConstraintsInfo);
+  }
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
   VkResult vkSetBufferCollectionConstraintsFUCHSIA(
       VkDevice device, VkBufferCollectionFUCHSIA collection,
       const VkImageCreateInfo *pImageInfo) const VULKAN_HPP_NOEXCEPT {
@@ -4602,11 +4650,30 @@ public:
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
 #if defined(VK_USE_PLATFORM_FUCHSIA)
+  VkResult vkSetBufferCollectionConstraintsFUCHSIAX(
+      VkDevice device, VkBufferCollectionFUCHSIAX collection,
+      const VkImageCreateInfo *pImageInfo) const VULKAN_HPP_NOEXCEPT {
+    return ::vkSetBufferCollectionConstraintsFUCHSIAX(device, collection,
+                                                      pImageInfo);
+  }
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
   VkResult vkSetBufferCollectionImageConstraintsFUCHSIA(
       VkDevice device, VkBufferCollectionFUCHSIA collection,
       const VkImageConstraintsInfoFUCHSIA *pImageConstraintsInfo) const
       VULKAN_HPP_NOEXCEPT {
     return ::vkSetBufferCollectionImageConstraintsFUCHSIA(
+        device, collection, pImageConstraintsInfo);
+  }
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  VkResult vkSetBufferCollectionImageConstraintsFUCHSIAX(
+      VkDevice device, VkBufferCollectionFUCHSIAX collection,
+      const VkImageConstraintsInfoFUCHSIAX *pImageConstraintsInfo) const
+      VULKAN_HPP_NOEXCEPT {
+    return ::vkSetBufferCollectionImageConstraintsFUCHSIAX(
         device, collection, pImageConstraintsInfo);
   }
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
@@ -6369,6 +6436,7 @@ enum class DebugReportObjectTypeEXT {
     , eAccelerationStructureNV = VK_DEBUG_REPORT_OBJECT_TYPE_ACCELERATION_STRUCTURE_NV_EXT
 #if defined( VK_USE_PLATFORM_FUCHSIA )
     , eBufferCollectionFUCHSIA = VK_DEBUG_REPORT_OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIA_EXT
+    , eBufferCollectionFUCHSIAX = VK_DEBUG_REPORT_OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIAX_EXT
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
     , eDebugReport = VK_DEBUG_REPORT_OBJECT_TYPE_DEBUG_REPORT_EXT
     , eDescriptorUpdateTemplateKHR = VK_DEBUG_REPORT_OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE_KHR_EXT
@@ -6454,6 +6522,8 @@ VULKAN_HPP_INLINE std::string to_string(DebugReportObjectTypeEXT value) {
 #if defined(VK_USE_PLATFORM_FUCHSIA)
   case DebugReportObjectTypeEXT::eBufferCollectionFUCHSIA:
     return "BufferCollectionFUCHSIA";
+  case DebugReportObjectTypeEXT::eBufferCollectionFUCHSIAX:
+    return "BufferCollectionFUCHSIAX";
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
   default:
     return "invalid ( " +
@@ -8580,6 +8650,14 @@ to_string(ImageConstraintsInfoFlagBitsFUCHSIA value) {
 }
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+enum class ImageConstraintsInfoFlagBitsFUCHSIAX {};
+
+VULKAN_HPP_INLINE std::string to_string(ImageConstraintsInfoFlagBitsFUCHSIAX) {
+  return "(void)";
+}
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
 enum class ImageCreateFlagBits : VkImageCreateFlags {
   // clang-format off
       eSparseBinding = VK_IMAGE_CREATE_SPARSE_BINDING_BIT
@@ -8658,6 +8736,15 @@ enum class
     };
 
 VULKAN_HPP_INLINE std::string to_string(ImageFormatConstraintsFlagBitsFUCHSIA) {
+  return "(void)";
+}
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+enum class ImageFormatConstraintsFlagBitsFUCHSIAX {};
+
+VULKAN_HPP_INLINE std::string
+to_string(ImageFormatConstraintsFlagBitsFUCHSIAX) {
   return "(void)";
 }
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
@@ -9274,6 +9361,7 @@ enum class ObjectType {
     , ePrivateDataSlotEXT = VK_OBJECT_TYPE_PRIVATE_DATA_SLOT_EXT
 #if defined( VK_USE_PLATFORM_FUCHSIA )
     , eBufferCollectionFUCHSIA = VK_OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIA
+    , eBufferCollectionFUCHSIAX = VK_OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIAX
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
     , eDescriptorUpdateTemplateKHR = VK_OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE_KHR
     , eSamplerYcbcrConversionKHR = VK_OBJECT_TYPE_SAMPLER_YCBCR_CONVERSION_KHR
@@ -9367,6 +9455,8 @@ VULKAN_HPP_INLINE std::string to_string(ObjectType value) {
 #if defined(VK_USE_PLATFORM_FUCHSIA)
   case ObjectType::eBufferCollectionFUCHSIA:
     return "BufferCollectionFUCHSIA";
+  case ObjectType::eBufferCollectionFUCHSIAX:
+    return "BufferCollectionFUCHSIAX";
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
   default:
     return "invalid ( " +
@@ -11706,6 +11796,16 @@ enum class StructureType {
     , eImageFormatConstraintsInfoFUCHSIA = VK_STRUCTURE_TYPE_IMAGE_FORMAT_CONSTRAINTS_INFO_FUCHSIA
     , eBufferCollectionProperties2FUCHSIA = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_PROPERTIES2_FUCHSIA
     , eSysmemColorSpaceFUCHSIA = VK_STRUCTURE_TYPE_SYSMEM_COLOR_SPACE_FUCHSIA
+    , eBufferCollectionCreateInfoFUCHSIAX = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_CREATE_INFO_FUCHSIAX
+    , eImportMemoryBufferCollectionFUCHSIAX = VK_STRUCTURE_TYPE_IMPORT_MEMORY_BUFFER_COLLECTION_FUCHSIAX
+    , eBufferCollectionImageCreateInfoFUCHSIAX = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_IMAGE_CREATE_INFO_FUCHSIAX
+    , eBufferCollectionPropertiesFUCHSIAX = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_PROPERTIES_FUCHSIAX
+    , eBufferConstraintsInfoFUCHSIAX = VK_STRUCTURE_TYPE_BUFFER_CONSTRAINTS_INFO_FUCHSIAX
+    , eBufferCollectionBufferCreateInfoFUCHSIAX = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_BUFFER_CREATE_INFO_FUCHSIAX
+    , eImageConstraintsInfoFUCHSIAX = VK_STRUCTURE_TYPE_IMAGE_CONSTRAINTS_INFO_FUCHSIAX
+    , eImageFormatConstraintsInfoFUCHSIAX = VK_STRUCTURE_TYPE_IMAGE_FORMAT_CONSTRAINTS_INFO_FUCHSIAX
+    , eBufferCollectionProperties2FUCHSIAX = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_PROPERTIES2_FUCHSIAX
+    , eSysmemColorSpaceFUCHSIAX = VK_STRUCTURE_TYPE_SYSMEM_COLOR_SPACE_FUCHSIAX
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
     , ePhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ZERO_INITIALIZE_WORKGROUP_MEMORY_FEATURES_KHR
     , ePhysicalDeviceFragmentShadingRateEnumsPropertiesNV = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV
@@ -12846,6 +12946,26 @@ VULKAN_HPP_INLINE std::string to_string(StructureType value) {
     return "BufferCollectionProperties2FUCHSIA";
   case StructureType::eSysmemColorSpaceFUCHSIA:
     return "SysmemColorSpaceFUCHSIA";
+  case StructureType::eBufferCollectionCreateInfoFUCHSIAX:
+    return "BufferCollectionCreateInfoFUCHSIAX";
+  case StructureType::eImportMemoryBufferCollectionFUCHSIAX:
+    return "ImportMemoryBufferCollectionFUCHSIAX";
+  case StructureType::eBufferCollectionImageCreateInfoFUCHSIAX:
+    return "BufferCollectionImageCreateInfoFUCHSIAX";
+  case StructureType::eBufferCollectionPropertiesFUCHSIAX:
+    return "BufferCollectionPropertiesFUCHSIAX";
+  case StructureType::eBufferConstraintsInfoFUCHSIAX:
+    return "BufferConstraintsInfoFUCHSIAX";
+  case StructureType::eBufferCollectionBufferCreateInfoFUCHSIAX:
+    return "BufferCollectionBufferCreateInfoFUCHSIAX";
+  case StructureType::eImageConstraintsInfoFUCHSIAX:
+    return "ImageConstraintsInfoFUCHSIAX";
+  case StructureType::eImageFormatConstraintsInfoFUCHSIAX:
+    return "ImageFormatConstraintsInfoFUCHSIAX";
+  case StructureType::eBufferCollectionProperties2FUCHSIAX:
+    return "BufferCollectionProperties2FUCHSIAX";
+  case StructureType::eSysmemColorSpaceFUCHSIAX:
+    return "SysmemColorSpaceFUCHSIAX";
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
   case StructureType::ePhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR:
     return "PhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR";
@@ -16008,6 +16128,17 @@ to_string(ImageConstraintsInfoFlagsFUCHSIA value) {
 }
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+
+using ImageConstraintsInfoFlagsFUCHSIAX =
+    Flags<ImageConstraintsInfoFlagBitsFUCHSIAX>;
+
+VULKAN_HPP_INLINE std::string to_string(ImageConstraintsInfoFlagsFUCHSIAX) {
+
+  return "{}";
+}
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
 using ImageCreateFlags = Flags<ImageCreateFlagBits>;
 
 template <> struct FlagTraits<ImageCreateFlagBits> {
@@ -16103,6 +16234,17 @@ using ImageFormatConstraintsFlagsFUCHSIA =
     Flags<ImageFormatConstraintsFlagBitsFUCHSIA>;
 
 VULKAN_HPP_INLINE std::string to_string(ImageFormatConstraintsFlagsFUCHSIA) {
+
+  return "{}";
+}
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+
+using ImageFormatConstraintsFlagsFUCHSIAX =
+    Flags<ImageFormatConstraintsFlagBitsFUCHSIAX>;
+
+VULKAN_HPP_INLINE std::string to_string(ImageFormatConstraintsFlagsFUCHSIAX) {
 
   return "{}";
 }
@@ -19467,9 +19609,13 @@ public:
               eAccelerationStructureKHR;
 
 public:
-  VULKAN_HPP_CONSTEXPR AccelerationStructureKHR() = default;
+  VULKAN_HPP_CONSTEXPR AccelerationStructureKHR() VULKAN_HPP_NOEXCEPT
+      : m_accelerationStructureKHR(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_CONSTEXPR
-  AccelerationStructureKHR(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  AccelerationStructureKHR(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_accelerationStructureKHR(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT AccelerationStructureKHR(
       VkAccelerationStructureKHR accelerationStructureKHR) VULKAN_HPP_NOEXCEPT
       : m_accelerationStructureKHR(accelerationStructureKHR) {}
@@ -19483,7 +19629,7 @@ public:
 #endif
 
   AccelerationStructureKHR &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_accelerationStructureKHR = {};
+    m_accelerationStructureKHR = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -19520,7 +19666,7 @@ public:
   }
 
 private:
-  VkAccelerationStructureKHR m_accelerationStructureKHR = {};
+  VkAccelerationStructureKHR m_accelerationStructureKHR;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::AccelerationStructureKHR) ==
                   sizeof(VkAccelerationStructureKHR),
@@ -20575,8 +20721,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eBuffer;
 
 public:
-  VULKAN_HPP_CONSTEXPR Buffer() = default;
-  VULKAN_HPP_CONSTEXPR Buffer(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR Buffer() VULKAN_HPP_NOEXCEPT : m_buffer(VK_NULL_HANDLE) {
+  }
+
+  VULKAN_HPP_CONSTEXPR Buffer(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_buffer(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT Buffer(VkBuffer buffer) VULKAN_HPP_NOEXCEPT
       : m_buffer(buffer) {}
 
@@ -20588,7 +20738,7 @@ public:
 #endif
 
   Buffer &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_buffer = {};
+    m_buffer = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -20621,7 +20771,7 @@ public:
   }
 
 private:
-  VkBuffer m_buffer = {};
+  VkBuffer m_buffer;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::Buffer) == sizeof(VkBuffer),
               "handle and wrapper have different size!");
@@ -21752,9 +21902,13 @@ public:
               eAccelerationStructureNV;
 
 public:
-  VULKAN_HPP_CONSTEXPR AccelerationStructureNV() = default;
+  VULKAN_HPP_CONSTEXPR AccelerationStructureNV() VULKAN_HPP_NOEXCEPT
+      : m_accelerationStructureNV(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_CONSTEXPR
-  AccelerationStructureNV(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  AccelerationStructureNV(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_accelerationStructureNV(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT AccelerationStructureNV(
       VkAccelerationStructureNV accelerationStructureNV) VULKAN_HPP_NOEXCEPT
       : m_accelerationStructureNV(accelerationStructureNV) {}
@@ -21768,7 +21922,7 @@ public:
 #endif
 
   AccelerationStructureNV &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_accelerationStructureNV = {};
+    m_accelerationStructureNV = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -21804,7 +21958,7 @@ public:
   }
 
 private:
-  VkAccelerationStructureNV m_accelerationStructureNV = {};
+  VkAccelerationStructureNV m_accelerationStructureNV;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::AccelerationStructureNV) ==
                   sizeof(VkAccelerationStructureNV),
@@ -22044,8 +22198,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eSwapchainKHR;
 
 public:
-  VULKAN_HPP_CONSTEXPR SwapchainKHR() = default;
-  VULKAN_HPP_CONSTEXPR SwapchainKHR(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR SwapchainKHR() VULKAN_HPP_NOEXCEPT
+      : m_swapchainKHR(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR SwapchainKHR(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_swapchainKHR(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   SwapchainKHR(VkSwapchainKHR swapchainKHR) VULKAN_HPP_NOEXCEPT
       : m_swapchainKHR(swapchainKHR) {}
@@ -22058,7 +22216,7 @@ public:
 #endif
 
   SwapchainKHR &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_swapchainKHR = {};
+    m_swapchainKHR = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -22092,7 +22250,7 @@ public:
   }
 
 private:
-  VkSwapchainKHR m_swapchainKHR = {};
+  VkSwapchainKHR m_swapchainKHR;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::SwapchainKHR) ==
                   sizeof(VkSwapchainKHR),
@@ -22132,8 +22290,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eSemaphore;
 
 public:
-  VULKAN_HPP_CONSTEXPR Semaphore() = default;
-  VULKAN_HPP_CONSTEXPR Semaphore(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR Semaphore() VULKAN_HPP_NOEXCEPT
+      : m_semaphore(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR Semaphore(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_semaphore(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   Semaphore(VkSemaphore semaphore) VULKAN_HPP_NOEXCEPT
       : m_semaphore(semaphore) {}
@@ -22146,7 +22308,7 @@ public:
 #endif
 
   Semaphore &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_semaphore = {};
+    m_semaphore = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -22180,7 +22342,7 @@ public:
   }
 
 private:
-  VkSemaphore m_semaphore = {};
+  VkSemaphore m_semaphore;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::Semaphore) == sizeof(VkSemaphore),
               "handle and wrapper have different size!");
@@ -22219,8 +22381,11 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eFence;
 
 public:
-  VULKAN_HPP_CONSTEXPR Fence() = default;
-  VULKAN_HPP_CONSTEXPR Fence(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR Fence() VULKAN_HPP_NOEXCEPT : m_fence(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR Fence(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_fence(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT Fence(VkFence fence) VULKAN_HPP_NOEXCEPT
       : m_fence(fence) {}
 
@@ -22232,7 +22397,7 @@ public:
 #endif
 
   Fence &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_fence = {};
+    m_fence = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -22265,7 +22430,7 @@ public:
   }
 
 private:
-  VkFence m_fence = {};
+  VkFence m_fence;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::Fence) == sizeof(VkFence),
               "handle and wrapper have different size!");
@@ -24352,8 +24517,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eDeviceMemory;
 
 public:
-  VULKAN_HPP_CONSTEXPR DeviceMemory() = default;
-  VULKAN_HPP_CONSTEXPR DeviceMemory(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR DeviceMemory() VULKAN_HPP_NOEXCEPT
+      : m_deviceMemory(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR DeviceMemory(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_deviceMemory(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   DeviceMemory(VkDeviceMemory deviceMemory) VULKAN_HPP_NOEXCEPT
       : m_deviceMemory(deviceMemory) {}
@@ -24366,7 +24535,7 @@ public:
 #endif
 
   DeviceMemory &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_deviceMemory = {};
+    m_deviceMemory = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -24400,7 +24569,7 @@ public:
   }
 
 private:
-  VkDeviceMemory m_deviceMemory = {};
+  VkDeviceMemory m_deviceMemory;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::DeviceMemory) ==
                   sizeof(VkDeviceMemory),
@@ -25076,8 +25245,11 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eImage;
 
 public:
-  VULKAN_HPP_CONSTEXPR Image() = default;
-  VULKAN_HPP_CONSTEXPR Image(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR Image() VULKAN_HPP_NOEXCEPT : m_image(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR Image(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_image(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT Image(VkImage image) VULKAN_HPP_NOEXCEPT
       : m_image(image) {}
 
@@ -25089,7 +25261,7 @@ public:
 #endif
 
   Image &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_image = {};
+    m_image = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -25122,7 +25294,7 @@ public:
   }
 
 private:
-  VkImage m_image = {};
+  VkImage m_image;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::Image) == sizeof(VkImage),
               "handle and wrapper have different size!");
@@ -27017,9 +27189,13 @@ public:
               eBufferCollectionFUCHSIA;
 
 public:
-  VULKAN_HPP_CONSTEXPR BufferCollectionFUCHSIA() = default;
+  VULKAN_HPP_CONSTEXPR BufferCollectionFUCHSIA() VULKAN_HPP_NOEXCEPT
+      : m_bufferCollectionFUCHSIA(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_CONSTEXPR
-  BufferCollectionFUCHSIA(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  BufferCollectionFUCHSIA(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_bufferCollectionFUCHSIA(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT BufferCollectionFUCHSIA(
       VkBufferCollectionFUCHSIA bufferCollectionFUCHSIA) VULKAN_HPP_NOEXCEPT
       : m_bufferCollectionFUCHSIA(bufferCollectionFUCHSIA) {}
@@ -27033,7 +27209,7 @@ public:
 #endif
 
   BufferCollectionFUCHSIA &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_bufferCollectionFUCHSIA = {};
+    m_bufferCollectionFUCHSIA = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -27069,7 +27245,7 @@ public:
   }
 
 private:
-  VkBufferCollectionFUCHSIA m_bufferCollectionFUCHSIA = {};
+  VkBufferCollectionFUCHSIA m_bufferCollectionFUCHSIA;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIA) ==
                   sizeof(VkBufferCollectionFUCHSIA),
@@ -27204,6 +27380,211 @@ struct CppType<StructureType,
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
 #if defined(VK_USE_PLATFORM_FUCHSIA)
+class BufferCollectionFUCHSIAX {
+public:
+  using CType = VkBufferCollectionFUCHSIAX;
+
+  static VULKAN_HPP_CONST_OR_CONSTEXPR VULKAN_HPP_NAMESPACE::ObjectType
+      objectType = VULKAN_HPP_NAMESPACE::ObjectType::eBufferCollectionFUCHSIAX;
+  static VULKAN_HPP_CONST_OR_CONSTEXPR
+      VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT debugReportObjectType =
+          VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::
+              eBufferCollectionFUCHSIAX;
+
+public:
+  VULKAN_HPP_CONSTEXPR BufferCollectionFUCHSIAX() VULKAN_HPP_NOEXCEPT
+      : m_bufferCollectionFUCHSIAX(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR
+  BufferCollectionFUCHSIAX(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_bufferCollectionFUCHSIAX(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_TYPESAFE_EXPLICIT BufferCollectionFUCHSIAX(
+      VkBufferCollectionFUCHSIAX bufferCollectionFUCHSIAX) VULKAN_HPP_NOEXCEPT
+      : m_bufferCollectionFUCHSIAX(bufferCollectionFUCHSIAX) {}
+
+#if defined(VULKAN_HPP_TYPESAFE_CONVERSION)
+  BufferCollectionFUCHSIAX &operator=(
+      VkBufferCollectionFUCHSIAX bufferCollectionFUCHSIAX) VULKAN_HPP_NOEXCEPT {
+    m_bufferCollectionFUCHSIAX = bufferCollectionFUCHSIAX;
+    return *this;
+  }
+#endif
+
+  BufferCollectionFUCHSIAX &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
+    m_bufferCollectionFUCHSIAX = VK_NULL_HANDLE;
+    return *this;
+  }
+
+#if defined(VULKAN_HPP_HAS_SPACESHIP_OPERATOR)
+  auto operator<=>(BufferCollectionFUCHSIAX const &) const = default;
+#else
+  bool
+  operator==(BufferCollectionFUCHSIAX const &rhs) const VULKAN_HPP_NOEXCEPT {
+    return m_bufferCollectionFUCHSIAX == rhs.m_bufferCollectionFUCHSIAX;
+  }
+
+  bool
+  operator!=(BufferCollectionFUCHSIAX const &rhs) const VULKAN_HPP_NOEXCEPT {
+    return m_bufferCollectionFUCHSIAX != rhs.m_bufferCollectionFUCHSIAX;
+  }
+
+  bool
+  operator<(BufferCollectionFUCHSIAX const &rhs) const VULKAN_HPP_NOEXCEPT {
+    return m_bufferCollectionFUCHSIAX < rhs.m_bufferCollectionFUCHSIAX;
+  }
+#endif
+
+  VULKAN_HPP_TYPESAFE_EXPLICIT
+  operator VkBufferCollectionFUCHSIAX() const VULKAN_HPP_NOEXCEPT {
+    return m_bufferCollectionFUCHSIAX;
+  }
+
+  explicit operator bool() const VULKAN_HPP_NOEXCEPT {
+    return m_bufferCollectionFUCHSIAX != VK_NULL_HANDLE;
+  }
+
+  bool operator!() const VULKAN_HPP_NOEXCEPT {
+    return m_bufferCollectionFUCHSIAX == VK_NULL_HANDLE;
+  }
+
+private:
+  VkBufferCollectionFUCHSIAX m_bufferCollectionFUCHSIAX;
+};
+static_assert(sizeof(VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX) ==
+                  sizeof(VkBufferCollectionFUCHSIAX),
+              "handle and wrapper have different size!");
+
+template <>
+struct VULKAN_HPP_DEPRECATED(
+    "vk::cpp_type is deprecated. Use vk::CppType instead.")
+    cpp_type<ObjectType::eBufferCollectionFUCHSIAX> {
+  using type = VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX;
+};
+
+template <>
+struct CppType<VULKAN_HPP_NAMESPACE::ObjectType,
+               VULKAN_HPP_NAMESPACE::ObjectType::eBufferCollectionFUCHSIAX> {
+  using Type = VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX;
+};
+
+template <>
+struct CppType<
+    VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT,
+    VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eBufferCollectionFUCHSIAX> {
+  using Type = VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX;
+};
+
+template <>
+struct isVulkanHandleType<VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX> {
+  static VULKAN_HPP_CONST_OR_CONSTEXPR bool value = true;
+};
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+struct BufferCollectionBufferCreateInfoFUCHSIAX {
+  static const bool allowDuplicate = false;
+  static VULKAN_HPP_CONST_OR_CONSTEXPR StructureType structureType =
+      StructureType::eBufferCollectionBufferCreateInfoFUCHSIAX;
+
+#if !defined(VULKAN_HPP_NO_STRUCT_CONSTRUCTORS)
+  VULKAN_HPP_CONSTEXPR BufferCollectionBufferCreateInfoFUCHSIAX(
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection_ = {},
+      uint32_t index_ = {}) VULKAN_HPP_NOEXCEPT : collection(collection_),
+                                                  index(index_) {}
+
+  VULKAN_HPP_CONSTEXPR BufferCollectionBufferCreateInfoFUCHSIAX(
+      BufferCollectionBufferCreateInfoFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT = default;
+
+  BufferCollectionBufferCreateInfoFUCHSIAX(
+      VkBufferCollectionBufferCreateInfoFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT
+      : BufferCollectionBufferCreateInfoFUCHSIAX(
+            *reinterpret_cast<BufferCollectionBufferCreateInfoFUCHSIAX const *>(
+                &rhs)) {}
+#endif /*VULKAN_HPP_NO_STRUCT_CONSTRUCTORS*/
+
+  VULKAN_HPP_CONSTEXPR_14 BufferCollectionBufferCreateInfoFUCHSIAX &
+  operator=(BufferCollectionBufferCreateInfoFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT = default;
+
+  BufferCollectionBufferCreateInfoFUCHSIAX &
+  operator=(VkBufferCollectionBufferCreateInfoFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT {
+    *this = *reinterpret_cast<
+        VULKAN_HPP_NAMESPACE::BufferCollectionBufferCreateInfoFUCHSIAX const *>(
+        &rhs);
+    return *this;
+  }
+
+  BufferCollectionBufferCreateInfoFUCHSIAX &
+  setPNext(const void *pNext_) VULKAN_HPP_NOEXCEPT {
+    pNext = pNext_;
+    return *this;
+  }
+
+  BufferCollectionBufferCreateInfoFUCHSIAX &
+  setCollection(VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection_)
+      VULKAN_HPP_NOEXCEPT {
+    collection = collection_;
+    return *this;
+  }
+
+  BufferCollectionBufferCreateInfoFUCHSIAX &
+  setIndex(uint32_t index_) VULKAN_HPP_NOEXCEPT {
+    index = index_;
+    return *this;
+  }
+
+  operator VkBufferCollectionBufferCreateInfoFUCHSIAX const &() const
+      VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<
+        const VkBufferCollectionBufferCreateInfoFUCHSIAX *>(this);
+  }
+
+  operator VkBufferCollectionBufferCreateInfoFUCHSIAX &() VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<VkBufferCollectionBufferCreateInfoFUCHSIAX *>(
+        this);
+  }
+
+#if defined(VULKAN_HPP_HAS_SPACESHIP_OPERATOR)
+  auto
+  operator<=>(BufferCollectionBufferCreateInfoFUCHSIAX const &) const = default;
+#else
+  bool operator==(BufferCollectionBufferCreateInfoFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return (sType == rhs.sType) && (pNext == rhs.pNext) &&
+           (collection == rhs.collection) && (index == rhs.index);
+  }
+
+  bool operator!=(BufferCollectionBufferCreateInfoFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return !operator==(rhs);
+  }
+#endif
+
+public:
+  VULKAN_HPP_NAMESPACE::StructureType sType =
+      StructureType::eBufferCollectionBufferCreateInfoFUCHSIAX;
+  const void *pNext = {};
+  VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection = {};
+  uint32_t index = {};
+};
+static_assert(sizeof(BufferCollectionBufferCreateInfoFUCHSIAX) ==
+                  sizeof(VkBufferCollectionBufferCreateInfoFUCHSIAX),
+              "struct and wrapper have different size!");
+static_assert(
+    std::is_standard_layout<BufferCollectionBufferCreateInfoFUCHSIAX>::value,
+    "struct wrapper is not a standard layout!");
+
+template <>
+struct CppType<StructureType,
+               StructureType::eBufferCollectionBufferCreateInfoFUCHSIAX> {
+  using Type = BufferCollectionBufferCreateInfoFUCHSIAX;
+};
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
 struct BufferCollectionCreateInfoFUCHSIA {
   static const bool allowDuplicate = false;
   static VULKAN_HPP_CONST_OR_CONSTEXPR StructureType structureType =
@@ -27289,6 +27670,97 @@ template <>
 struct CppType<StructureType,
                StructureType::eBufferCollectionCreateInfoFUCHSIA> {
   using Type = BufferCollectionCreateInfoFUCHSIA;
+};
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+struct BufferCollectionCreateInfoFUCHSIAX {
+  static const bool allowDuplicate = false;
+  static VULKAN_HPP_CONST_OR_CONSTEXPR StructureType structureType =
+      StructureType::eBufferCollectionCreateInfoFUCHSIAX;
+
+#if !defined(VULKAN_HPP_NO_STRUCT_CONSTRUCTORS)
+  VULKAN_HPP_CONSTEXPR BufferCollectionCreateInfoFUCHSIAX(
+      zx_handle_t collectionToken_ = {}) VULKAN_HPP_NOEXCEPT
+      : collectionToken(collectionToken_) {}
+
+  VULKAN_HPP_CONSTEXPR BufferCollectionCreateInfoFUCHSIAX(
+      BufferCollectionCreateInfoFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT = default;
+
+  BufferCollectionCreateInfoFUCHSIAX(
+      VkBufferCollectionCreateInfoFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT
+      : BufferCollectionCreateInfoFUCHSIAX(
+            *reinterpret_cast<BufferCollectionCreateInfoFUCHSIAX const *>(
+                &rhs)) {}
+#endif /*VULKAN_HPP_NO_STRUCT_CONSTRUCTORS*/
+
+  VULKAN_HPP_CONSTEXPR_14 BufferCollectionCreateInfoFUCHSIAX &
+  operator=(BufferCollectionCreateInfoFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT = default;
+
+  BufferCollectionCreateInfoFUCHSIAX &operator=(
+      VkBufferCollectionCreateInfoFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT {
+    *this = *reinterpret_cast<
+        VULKAN_HPP_NAMESPACE::BufferCollectionCreateInfoFUCHSIAX const *>(&rhs);
+    return *this;
+  }
+
+  BufferCollectionCreateInfoFUCHSIAX &
+  setPNext(const void *pNext_) VULKAN_HPP_NOEXCEPT {
+    pNext = pNext_;
+    return *this;
+  }
+
+  BufferCollectionCreateInfoFUCHSIAX &
+  setCollectionToken(zx_handle_t collectionToken_) VULKAN_HPP_NOEXCEPT {
+    collectionToken = collectionToken_;
+    return *this;
+  }
+
+  operator VkBufferCollectionCreateInfoFUCHSIAX const &() const
+      VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<const VkBufferCollectionCreateInfoFUCHSIAX *>(
+        this);
+  }
+
+  operator VkBufferCollectionCreateInfoFUCHSIAX &() VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<VkBufferCollectionCreateInfoFUCHSIAX *>(this);
+  }
+
+#if defined(VULKAN_HPP_HAS_SPACESHIP_OPERATOR)
+  auto operator<=>(BufferCollectionCreateInfoFUCHSIAX const &) const = default;
+#else
+  bool operator==(BufferCollectionCreateInfoFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return (sType == rhs.sType) && (pNext == rhs.pNext) &&
+           (memcmp(&collectionToken, &rhs.collectionToken,
+                   sizeof(zx_handle_t)) == 0);
+  }
+
+  bool operator!=(BufferCollectionCreateInfoFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return !operator==(rhs);
+  }
+#endif
+
+public:
+  VULKAN_HPP_NAMESPACE::StructureType sType =
+      StructureType::eBufferCollectionCreateInfoFUCHSIAX;
+  const void *pNext = {};
+  zx_handle_t collectionToken = {};
+};
+static_assert(sizeof(BufferCollectionCreateInfoFUCHSIAX) ==
+                  sizeof(VkBufferCollectionCreateInfoFUCHSIAX),
+              "struct and wrapper have different size!");
+static_assert(
+    std::is_standard_layout<BufferCollectionCreateInfoFUCHSIAX>::value,
+    "struct wrapper is not a standard layout!");
+
+template <>
+struct CppType<StructureType,
+               StructureType::eBufferCollectionCreateInfoFUCHSIAX> {
+  using Type = BufferCollectionCreateInfoFUCHSIAX;
 };
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
@@ -27390,6 +27862,108 @@ template <>
 struct CppType<StructureType,
                StructureType::eBufferCollectionImageCreateInfoFUCHSIA> {
   using Type = BufferCollectionImageCreateInfoFUCHSIA;
+};
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+struct BufferCollectionImageCreateInfoFUCHSIAX {
+  static const bool allowDuplicate = false;
+  static VULKAN_HPP_CONST_OR_CONSTEXPR StructureType structureType =
+      StructureType::eBufferCollectionImageCreateInfoFUCHSIAX;
+
+#if !defined(VULKAN_HPP_NO_STRUCT_CONSTRUCTORS)
+  VULKAN_HPP_CONSTEXPR BufferCollectionImageCreateInfoFUCHSIAX(
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection_ = {},
+      uint32_t index_ = {}) VULKAN_HPP_NOEXCEPT : collection(collection_),
+                                                  index(index_) {}
+
+  VULKAN_HPP_CONSTEXPR BufferCollectionImageCreateInfoFUCHSIAX(
+      BufferCollectionImageCreateInfoFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT = default;
+
+  BufferCollectionImageCreateInfoFUCHSIAX(
+      VkBufferCollectionImageCreateInfoFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT
+      : BufferCollectionImageCreateInfoFUCHSIAX(
+            *reinterpret_cast<BufferCollectionImageCreateInfoFUCHSIAX const *>(
+                &rhs)) {}
+#endif /*VULKAN_HPP_NO_STRUCT_CONSTRUCTORS*/
+
+  VULKAN_HPP_CONSTEXPR_14 BufferCollectionImageCreateInfoFUCHSIAX &
+  operator=(BufferCollectionImageCreateInfoFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT = default;
+
+  BufferCollectionImageCreateInfoFUCHSIAX &
+  operator=(VkBufferCollectionImageCreateInfoFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT {
+    *this = *reinterpret_cast<
+        VULKAN_HPP_NAMESPACE::BufferCollectionImageCreateInfoFUCHSIAX const *>(
+        &rhs);
+    return *this;
+  }
+
+  BufferCollectionImageCreateInfoFUCHSIAX &
+  setPNext(const void *pNext_) VULKAN_HPP_NOEXCEPT {
+    pNext = pNext_;
+    return *this;
+  }
+
+  BufferCollectionImageCreateInfoFUCHSIAX &
+  setCollection(VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection_)
+      VULKAN_HPP_NOEXCEPT {
+    collection = collection_;
+    return *this;
+  }
+
+  BufferCollectionImageCreateInfoFUCHSIAX &
+  setIndex(uint32_t index_) VULKAN_HPP_NOEXCEPT {
+    index = index_;
+    return *this;
+  }
+
+  operator VkBufferCollectionImageCreateInfoFUCHSIAX const &() const
+      VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<const VkBufferCollectionImageCreateInfoFUCHSIAX *>(
+        this);
+  }
+
+  operator VkBufferCollectionImageCreateInfoFUCHSIAX &() VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<VkBufferCollectionImageCreateInfoFUCHSIAX *>(this);
+  }
+
+#if defined(VULKAN_HPP_HAS_SPACESHIP_OPERATOR)
+  auto
+  operator<=>(BufferCollectionImageCreateInfoFUCHSIAX const &) const = default;
+#else
+  bool operator==(BufferCollectionImageCreateInfoFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return (sType == rhs.sType) && (pNext == rhs.pNext) &&
+           (collection == rhs.collection) && (index == rhs.index);
+  }
+
+  bool operator!=(BufferCollectionImageCreateInfoFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return !operator==(rhs);
+  }
+#endif
+
+public:
+  VULKAN_HPP_NAMESPACE::StructureType sType =
+      StructureType::eBufferCollectionImageCreateInfoFUCHSIAX;
+  const void *pNext = {};
+  VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection = {};
+  uint32_t index = {};
+};
+static_assert(sizeof(BufferCollectionImageCreateInfoFUCHSIAX) ==
+                  sizeof(VkBufferCollectionImageCreateInfoFUCHSIAX),
+              "struct and wrapper have different size!");
+static_assert(
+    std::is_standard_layout<BufferCollectionImageCreateInfoFUCHSIAX>::value,
+    "struct wrapper is not a standard layout!");
+
+template <>
+struct CppType<StructureType,
+               StructureType::eBufferCollectionImageCreateInfoFUCHSIAX> {
+  using Type = BufferCollectionImageCreateInfoFUCHSIAX;
 };
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
@@ -27682,6 +28256,295 @@ struct CppType<StructureType,
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
 #if defined(VK_USE_PLATFORM_FUCHSIA)
+struct SysmemColorSpaceFUCHSIAX {
+  static const bool allowDuplicate = false;
+  static VULKAN_HPP_CONST_OR_CONSTEXPR StructureType structureType =
+      StructureType::eSysmemColorSpaceFUCHSIAX;
+
+#if !defined(VULKAN_HPP_NO_STRUCT_CONSTRUCTORS)
+  VULKAN_HPP_CONSTEXPR
+  SysmemColorSpaceFUCHSIAX(uint32_t colorSpace_ = {}) VULKAN_HPP_NOEXCEPT
+      : colorSpace(colorSpace_) {}
+
+  VULKAN_HPP_CONSTEXPR SysmemColorSpaceFUCHSIAX(
+      SysmemColorSpaceFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT = default;
+
+  SysmemColorSpaceFUCHSIAX(VkSysmemColorSpaceFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT
+      : SysmemColorSpaceFUCHSIAX(
+            *reinterpret_cast<SysmemColorSpaceFUCHSIAX const *>(&rhs)) {}
+#endif /*VULKAN_HPP_NO_STRUCT_CONSTRUCTORS*/
+
+  VULKAN_HPP_CONSTEXPR_14 SysmemColorSpaceFUCHSIAX &
+  operator=(SysmemColorSpaceFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT = default;
+
+  SysmemColorSpaceFUCHSIAX &
+  operator=(VkSysmemColorSpaceFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT {
+    *this = *reinterpret_cast<
+        VULKAN_HPP_NAMESPACE::SysmemColorSpaceFUCHSIAX const *>(&rhs);
+    return *this;
+  }
+
+  SysmemColorSpaceFUCHSIAX &setPNext(const void *pNext_) VULKAN_HPP_NOEXCEPT {
+    pNext = pNext_;
+    return *this;
+  }
+
+  SysmemColorSpaceFUCHSIAX &
+  setColorSpace(uint32_t colorSpace_) VULKAN_HPP_NOEXCEPT {
+    colorSpace = colorSpace_;
+    return *this;
+  }
+
+  operator VkSysmemColorSpaceFUCHSIAX const &() const VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<const VkSysmemColorSpaceFUCHSIAX *>(this);
+  }
+
+  operator VkSysmemColorSpaceFUCHSIAX &() VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<VkSysmemColorSpaceFUCHSIAX *>(this);
+  }
+
+#if defined(VULKAN_HPP_HAS_SPACESHIP_OPERATOR)
+  auto operator<=>(SysmemColorSpaceFUCHSIAX const &) const = default;
+#else
+  bool
+  operator==(SysmemColorSpaceFUCHSIAX const &rhs) const VULKAN_HPP_NOEXCEPT {
+    return (sType == rhs.sType) && (pNext == rhs.pNext) &&
+           (colorSpace == rhs.colorSpace);
+  }
+
+  bool
+  operator!=(SysmemColorSpaceFUCHSIAX const &rhs) const VULKAN_HPP_NOEXCEPT {
+    return !operator==(rhs);
+  }
+#endif
+
+public:
+  VULKAN_HPP_NAMESPACE::StructureType sType =
+      StructureType::eSysmemColorSpaceFUCHSIAX;
+  const void *pNext = {};
+  uint32_t colorSpace = {};
+};
+static_assert(sizeof(SysmemColorSpaceFUCHSIAX) ==
+                  sizeof(VkSysmemColorSpaceFUCHSIAX),
+              "struct and wrapper have different size!");
+static_assert(std::is_standard_layout<SysmemColorSpaceFUCHSIAX>::value,
+              "struct wrapper is not a standard layout!");
+
+template <>
+struct CppType<StructureType, StructureType::eSysmemColorSpaceFUCHSIAX> {
+  using Type = SysmemColorSpaceFUCHSIAX;
+};
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+struct BufferCollectionProperties2FUCHSIAX {
+  static const bool allowDuplicate = false;
+  static VULKAN_HPP_CONST_OR_CONSTEXPR StructureType structureType =
+      StructureType::eBufferCollectionProperties2FUCHSIAX;
+
+#if !defined(VULKAN_HPP_NO_STRUCT_CONSTRUCTORS)
+  VULKAN_HPP_CONSTEXPR BufferCollectionProperties2FUCHSIAX(
+      uint32_t memoryTypeBits_ = {}, uint32_t bufferCount_ = {},
+      uint32_t createInfoIndex_ = {}, uint64_t sysmemFormat_ = {},
+      VULKAN_HPP_NAMESPACE::FormatFeatureFlags formatFeatures_ = {},
+      VULKAN_HPP_NAMESPACE::SysmemColorSpaceFUCHSIAX colorSpace_ = {},
+      VULKAN_HPP_NAMESPACE::ComponentMapping samplerYcbcrConversionComponents_ =
+          {},
+      VULKAN_HPP_NAMESPACE::SamplerYcbcrModelConversion suggestedYcbcrModel_ =
+          VULKAN_HPP_NAMESPACE::SamplerYcbcrModelConversion::eRgbIdentity,
+      VULKAN_HPP_NAMESPACE::SamplerYcbcrRange suggestedYcbcrRange_ =
+          VULKAN_HPP_NAMESPACE::SamplerYcbcrRange::eItuFull,
+      VULKAN_HPP_NAMESPACE::ChromaLocation suggestedXChromaOffset_ =
+          VULKAN_HPP_NAMESPACE::ChromaLocation::eCositedEven,
+      VULKAN_HPP_NAMESPACE::ChromaLocation suggestedYChromaOffset_ =
+          VULKAN_HPP_NAMESPACE::ChromaLocation::eCositedEven)
+      VULKAN_HPP_NOEXCEPT
+      : memoryTypeBits(memoryTypeBits_),
+        bufferCount(bufferCount_),
+        createInfoIndex(createInfoIndex_),
+        sysmemFormat(sysmemFormat_),
+        formatFeatures(formatFeatures_),
+        colorSpace(colorSpace_),
+        samplerYcbcrConversionComponents(samplerYcbcrConversionComponents_),
+        suggestedYcbcrModel(suggestedYcbcrModel_),
+        suggestedYcbcrRange(suggestedYcbcrRange_),
+        suggestedXChromaOffset(suggestedXChromaOffset_),
+        suggestedYChromaOffset(suggestedYChromaOffset_) {}
+
+  VULKAN_HPP_CONSTEXPR BufferCollectionProperties2FUCHSIAX(
+      BufferCollectionProperties2FUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT = default;
+
+  BufferCollectionProperties2FUCHSIAX(
+      VkBufferCollectionProperties2FUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT
+      : BufferCollectionProperties2FUCHSIAX(
+            *reinterpret_cast<BufferCollectionProperties2FUCHSIAX const *>(
+                &rhs)) {}
+#endif /*VULKAN_HPP_NO_STRUCT_CONSTRUCTORS*/
+
+  VULKAN_HPP_CONSTEXPR_14 BufferCollectionProperties2FUCHSIAX &
+  operator=(BufferCollectionProperties2FUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT = default;
+
+  BufferCollectionProperties2FUCHSIAX &operator=(
+      VkBufferCollectionProperties2FUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT {
+    *this = *reinterpret_cast<
+        VULKAN_HPP_NAMESPACE::BufferCollectionProperties2FUCHSIAX const *>(
+        &rhs);
+    return *this;
+  }
+
+  BufferCollectionProperties2FUCHSIAX &
+  setPNext(void *pNext_) VULKAN_HPP_NOEXCEPT {
+    pNext = pNext_;
+    return *this;
+  }
+
+  BufferCollectionProperties2FUCHSIAX &
+  setMemoryTypeBits(uint32_t memoryTypeBits_) VULKAN_HPP_NOEXCEPT {
+    memoryTypeBits = memoryTypeBits_;
+    return *this;
+  }
+
+  BufferCollectionProperties2FUCHSIAX &
+  setBufferCount(uint32_t bufferCount_) VULKAN_HPP_NOEXCEPT {
+    bufferCount = bufferCount_;
+    return *this;
+  }
+
+  BufferCollectionProperties2FUCHSIAX &
+  setCreateInfoIndex(uint32_t createInfoIndex_) VULKAN_HPP_NOEXCEPT {
+    createInfoIndex = createInfoIndex_;
+    return *this;
+  }
+
+  BufferCollectionProperties2FUCHSIAX &
+  setSysmemFormat(uint64_t sysmemFormat_) VULKAN_HPP_NOEXCEPT {
+    sysmemFormat = sysmemFormat_;
+    return *this;
+  }
+
+  BufferCollectionProperties2FUCHSIAX &
+  setFormatFeatures(VULKAN_HPP_NAMESPACE::FormatFeatureFlags formatFeatures_)
+      VULKAN_HPP_NOEXCEPT {
+    formatFeatures = formatFeatures_;
+    return *this;
+  }
+
+  BufferCollectionProperties2FUCHSIAX &setColorSpace(
+      VULKAN_HPP_NAMESPACE::SysmemColorSpaceFUCHSIAX const &colorSpace_)
+      VULKAN_HPP_NOEXCEPT {
+    colorSpace = colorSpace_;
+    return *this;
+  }
+
+  BufferCollectionProperties2FUCHSIAX &setSamplerYcbcrConversionComponents(
+      VULKAN_HPP_NAMESPACE::ComponentMapping const
+          &samplerYcbcrConversionComponents_) VULKAN_HPP_NOEXCEPT {
+    samplerYcbcrConversionComponents = samplerYcbcrConversionComponents_;
+    return *this;
+  }
+
+  BufferCollectionProperties2FUCHSIAX &setSuggestedYcbcrModel(
+      VULKAN_HPP_NAMESPACE::SamplerYcbcrModelConversion suggestedYcbcrModel_)
+      VULKAN_HPP_NOEXCEPT {
+    suggestedYcbcrModel = suggestedYcbcrModel_;
+    return *this;
+  }
+
+  BufferCollectionProperties2FUCHSIAX &setSuggestedYcbcrRange(
+      VULKAN_HPP_NAMESPACE::SamplerYcbcrRange suggestedYcbcrRange_)
+      VULKAN_HPP_NOEXCEPT {
+    suggestedYcbcrRange = suggestedYcbcrRange_;
+    return *this;
+  }
+
+  BufferCollectionProperties2FUCHSIAX &setSuggestedXChromaOffset(
+      VULKAN_HPP_NAMESPACE::ChromaLocation suggestedXChromaOffset_)
+      VULKAN_HPP_NOEXCEPT {
+    suggestedXChromaOffset = suggestedXChromaOffset_;
+    return *this;
+  }
+
+  BufferCollectionProperties2FUCHSIAX &setSuggestedYChromaOffset(
+      VULKAN_HPP_NAMESPACE::ChromaLocation suggestedYChromaOffset_)
+      VULKAN_HPP_NOEXCEPT {
+    suggestedYChromaOffset = suggestedYChromaOffset_;
+    return *this;
+  }
+
+  operator VkBufferCollectionProperties2FUCHSIAX const &() const
+      VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<const VkBufferCollectionProperties2FUCHSIAX *>(
+        this);
+  }
+
+  operator VkBufferCollectionProperties2FUCHSIAX &() VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<VkBufferCollectionProperties2FUCHSIAX *>(this);
+  }
+
+#if defined(VULKAN_HPP_HAS_SPACESHIP_OPERATOR)
+  auto operator<=>(BufferCollectionProperties2FUCHSIAX const &) const = default;
+#else
+  bool operator==(BufferCollectionProperties2FUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return (sType == rhs.sType) && (pNext == rhs.pNext) &&
+           (memoryTypeBits == rhs.memoryTypeBits) &&
+           (bufferCount == rhs.bufferCount) &&
+           (createInfoIndex == rhs.createInfoIndex) &&
+           (sysmemFormat == rhs.sysmemFormat) &&
+           (formatFeatures == rhs.formatFeatures) &&
+           (colorSpace == rhs.colorSpace) &&
+           (samplerYcbcrConversionComponents ==
+            rhs.samplerYcbcrConversionComponents) &&
+           (suggestedYcbcrModel == rhs.suggestedYcbcrModel) &&
+           (suggestedYcbcrRange == rhs.suggestedYcbcrRange) &&
+           (suggestedXChromaOffset == rhs.suggestedXChromaOffset) &&
+           (suggestedYChromaOffset == rhs.suggestedYChromaOffset);
+  }
+
+  bool operator!=(BufferCollectionProperties2FUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return !operator==(rhs);
+  }
+#endif
+
+public:
+  VULKAN_HPP_NAMESPACE::StructureType sType =
+      StructureType::eBufferCollectionProperties2FUCHSIAX;
+  void *pNext = {};
+  uint32_t memoryTypeBits = {};
+  uint32_t bufferCount = {};
+  uint32_t createInfoIndex = {};
+  uint64_t sysmemFormat = {};
+  VULKAN_HPP_NAMESPACE::FormatFeatureFlags formatFeatures = {};
+  VULKAN_HPP_NAMESPACE::SysmemColorSpaceFUCHSIAX colorSpace = {};
+  VULKAN_HPP_NAMESPACE::ComponentMapping samplerYcbcrConversionComponents = {};
+  VULKAN_HPP_NAMESPACE::SamplerYcbcrModelConversion suggestedYcbcrModel =
+      VULKAN_HPP_NAMESPACE::SamplerYcbcrModelConversion::eRgbIdentity;
+  VULKAN_HPP_NAMESPACE::SamplerYcbcrRange suggestedYcbcrRange =
+      VULKAN_HPP_NAMESPACE::SamplerYcbcrRange::eItuFull;
+  VULKAN_HPP_NAMESPACE::ChromaLocation suggestedXChromaOffset =
+      VULKAN_HPP_NAMESPACE::ChromaLocation::eCositedEven;
+  VULKAN_HPP_NAMESPACE::ChromaLocation suggestedYChromaOffset =
+      VULKAN_HPP_NAMESPACE::ChromaLocation::eCositedEven;
+};
+static_assert(sizeof(BufferCollectionProperties2FUCHSIAX) ==
+                  sizeof(VkBufferCollectionProperties2FUCHSIAX),
+              "struct and wrapper have different size!");
+static_assert(
+    std::is_standard_layout<BufferCollectionProperties2FUCHSIAX>::value,
+    "struct wrapper is not a standard layout!");
+
+template <>
+struct CppType<StructureType,
+               StructureType::eBufferCollectionProperties2FUCHSIAX> {
+  using Type = BufferCollectionProperties2FUCHSIAX;
+};
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
 struct BufferCollectionPropertiesFUCHSIA {
   static const bool allowDuplicate = false;
   static VULKAN_HPP_CONST_OR_CONSTEXPR StructureType structureType =
@@ -27775,6 +28638,105 @@ template <>
 struct CppType<StructureType,
                StructureType::eBufferCollectionPropertiesFUCHSIA> {
   using Type = BufferCollectionPropertiesFUCHSIA;
+};
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+struct BufferCollectionPropertiesFUCHSIAX {
+  static const bool allowDuplicate = false;
+  static VULKAN_HPP_CONST_OR_CONSTEXPR StructureType structureType =
+      StructureType::eBufferCollectionPropertiesFUCHSIAX;
+
+#if !defined(VULKAN_HPP_NO_STRUCT_CONSTRUCTORS)
+  VULKAN_HPP_CONSTEXPR
+  BufferCollectionPropertiesFUCHSIAX(uint32_t memoryTypeBits_ = {},
+                                     uint32_t count_ = {}) VULKAN_HPP_NOEXCEPT
+      : memoryTypeBits(memoryTypeBits_),
+        count(count_) {}
+
+  VULKAN_HPP_CONSTEXPR BufferCollectionPropertiesFUCHSIAX(
+      BufferCollectionPropertiesFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT = default;
+
+  BufferCollectionPropertiesFUCHSIAX(
+      VkBufferCollectionPropertiesFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT
+      : BufferCollectionPropertiesFUCHSIAX(
+            *reinterpret_cast<BufferCollectionPropertiesFUCHSIAX const *>(
+                &rhs)) {}
+#endif /*VULKAN_HPP_NO_STRUCT_CONSTRUCTORS*/
+
+  VULKAN_HPP_CONSTEXPR_14 BufferCollectionPropertiesFUCHSIAX &
+  operator=(BufferCollectionPropertiesFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT = default;
+
+  BufferCollectionPropertiesFUCHSIAX &operator=(
+      VkBufferCollectionPropertiesFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT {
+    *this = *reinterpret_cast<
+        VULKAN_HPP_NAMESPACE::BufferCollectionPropertiesFUCHSIAX const *>(&rhs);
+    return *this;
+  }
+
+  BufferCollectionPropertiesFUCHSIAX &
+  setPNext(void *pNext_) VULKAN_HPP_NOEXCEPT {
+    pNext = pNext_;
+    return *this;
+  }
+
+  BufferCollectionPropertiesFUCHSIAX &
+  setMemoryTypeBits(uint32_t memoryTypeBits_) VULKAN_HPP_NOEXCEPT {
+    memoryTypeBits = memoryTypeBits_;
+    return *this;
+  }
+
+  BufferCollectionPropertiesFUCHSIAX &
+  setCount(uint32_t count_) VULKAN_HPP_NOEXCEPT {
+    count = count_;
+    return *this;
+  }
+
+  operator VkBufferCollectionPropertiesFUCHSIAX const &() const
+      VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<const VkBufferCollectionPropertiesFUCHSIAX *>(
+        this);
+  }
+
+  operator VkBufferCollectionPropertiesFUCHSIAX &() VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<VkBufferCollectionPropertiesFUCHSIAX *>(this);
+  }
+
+#if defined(VULKAN_HPP_HAS_SPACESHIP_OPERATOR)
+  auto operator<=>(BufferCollectionPropertiesFUCHSIAX const &) const = default;
+#else
+  bool operator==(BufferCollectionPropertiesFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return (sType == rhs.sType) && (pNext == rhs.pNext) &&
+           (memoryTypeBits == rhs.memoryTypeBits) && (count == rhs.count);
+  }
+
+  bool operator!=(BufferCollectionPropertiesFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return !operator==(rhs);
+  }
+#endif
+
+public:
+  VULKAN_HPP_NAMESPACE::StructureType sType =
+      StructureType::eBufferCollectionPropertiesFUCHSIAX;
+  void *pNext = {};
+  uint32_t memoryTypeBits = {};
+  uint32_t count = {};
+};
+static_assert(sizeof(BufferCollectionPropertiesFUCHSIAX) ==
+                  sizeof(VkBufferCollectionPropertiesFUCHSIAX),
+              "struct and wrapper have different size!");
+static_assert(
+    std::is_standard_layout<BufferCollectionPropertiesFUCHSIAX>::value,
+    "struct wrapper is not a standard layout!");
+
+template <>
+struct CppType<StructureType,
+               StructureType::eBufferCollectionPropertiesFUCHSIAX> {
+  using Type = BufferCollectionPropertiesFUCHSIAX;
 };
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
@@ -28027,6 +28989,111 @@ static_assert(std::is_standard_layout<BufferConstraintsInfoFUCHSIA>::value,
 template <>
 struct CppType<StructureType, StructureType::eBufferConstraintsInfoFUCHSIA> {
   using Type = BufferConstraintsInfoFUCHSIA;
+};
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+struct BufferConstraintsInfoFUCHSIAX {
+  static const bool allowDuplicate = false;
+  static VULKAN_HPP_CONST_OR_CONSTEXPR StructureType structureType =
+      StructureType::eBufferConstraintsInfoFUCHSIAX;
+
+#if !defined(VULKAN_HPP_NO_STRUCT_CONSTRUCTORS)
+  VULKAN_HPP_CONSTEXPR BufferConstraintsInfoFUCHSIAX(
+      const VULKAN_HPP_NAMESPACE::BufferCreateInfo *pBufferCreateInfo_ = {},
+      VULKAN_HPP_NAMESPACE::FormatFeatureFlags requiredFormatFeatures_ = {},
+      uint32_t minCount_ = {}) VULKAN_HPP_NOEXCEPT
+      : pBufferCreateInfo(pBufferCreateInfo_),
+        requiredFormatFeatures(requiredFormatFeatures_),
+        minCount(minCount_) {}
+
+  VULKAN_HPP_CONSTEXPR BufferConstraintsInfoFUCHSIAX(
+      BufferConstraintsInfoFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT = default;
+
+  BufferConstraintsInfoFUCHSIAX(VkBufferConstraintsInfoFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT
+      : BufferConstraintsInfoFUCHSIAX(
+            *reinterpret_cast<BufferConstraintsInfoFUCHSIAX const *>(&rhs)) {}
+#endif /*VULKAN_HPP_NO_STRUCT_CONSTRUCTORS*/
+
+  VULKAN_HPP_CONSTEXPR_14 BufferConstraintsInfoFUCHSIAX &operator=(
+      BufferConstraintsInfoFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT = default;
+
+  BufferConstraintsInfoFUCHSIAX &
+  operator=(VkBufferConstraintsInfoFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT {
+    *this = *reinterpret_cast<
+        VULKAN_HPP_NAMESPACE::BufferConstraintsInfoFUCHSIAX const *>(&rhs);
+    return *this;
+  }
+
+  BufferConstraintsInfoFUCHSIAX &
+  setPNext(const void *pNext_) VULKAN_HPP_NOEXCEPT {
+    pNext = pNext_;
+    return *this;
+  }
+
+  BufferConstraintsInfoFUCHSIAX &setPBufferCreateInfo(
+      const VULKAN_HPP_NAMESPACE::BufferCreateInfo *pBufferCreateInfo_)
+      VULKAN_HPP_NOEXCEPT {
+    pBufferCreateInfo = pBufferCreateInfo_;
+    return *this;
+  }
+
+  BufferConstraintsInfoFUCHSIAX &setRequiredFormatFeatures(
+      VULKAN_HPP_NAMESPACE::FormatFeatureFlags requiredFormatFeatures_)
+      VULKAN_HPP_NOEXCEPT {
+    requiredFormatFeatures = requiredFormatFeatures_;
+    return *this;
+  }
+
+  BufferConstraintsInfoFUCHSIAX &
+  setMinCount(uint32_t minCount_) VULKAN_HPP_NOEXCEPT {
+    minCount = minCount_;
+    return *this;
+  }
+
+  operator VkBufferConstraintsInfoFUCHSIAX const &() const VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<const VkBufferConstraintsInfoFUCHSIAX *>(this);
+  }
+
+  operator VkBufferConstraintsInfoFUCHSIAX &() VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<VkBufferConstraintsInfoFUCHSIAX *>(this);
+  }
+
+#if defined(VULKAN_HPP_HAS_SPACESHIP_OPERATOR)
+  auto operator<=>(BufferConstraintsInfoFUCHSIAX const &) const = default;
+#else
+  bool operator==(BufferConstraintsInfoFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return (sType == rhs.sType) && (pNext == rhs.pNext) &&
+           (pBufferCreateInfo == rhs.pBufferCreateInfo) &&
+           (requiredFormatFeatures == rhs.requiredFormatFeatures) &&
+           (minCount == rhs.minCount);
+  }
+
+  bool operator!=(BufferConstraintsInfoFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return !operator==(rhs);
+  }
+#endif
+
+public:
+  VULKAN_HPP_NAMESPACE::StructureType sType =
+      StructureType::eBufferConstraintsInfoFUCHSIAX;
+  const void *pNext = {};
+  const VULKAN_HPP_NAMESPACE::BufferCreateInfo *pBufferCreateInfo = {};
+  VULKAN_HPP_NAMESPACE::FormatFeatureFlags requiredFormatFeatures = {};
+  uint32_t minCount = {};
+};
+static_assert(sizeof(BufferConstraintsInfoFUCHSIAX) ==
+                  sizeof(VkBufferConstraintsInfoFUCHSIAX),
+              "struct and wrapper have different size!");
+static_assert(std::is_standard_layout<BufferConstraintsInfoFUCHSIAX>::value,
+              "struct wrapper is not a standard layout!");
+
+template <>
+struct CppType<StructureType, StructureType::eBufferConstraintsInfoFUCHSIAX> {
+  using Type = BufferConstraintsInfoFUCHSIAX;
 };
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
@@ -29902,8 +30969,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eCommandPool;
 
 public:
-  VULKAN_HPP_CONSTEXPR CommandPool() = default;
-  VULKAN_HPP_CONSTEXPR CommandPool(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR CommandPool() VULKAN_HPP_NOEXCEPT
+      : m_commandPool(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR CommandPool(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_commandPool(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   CommandPool(VkCommandPool commandPool) VULKAN_HPP_NOEXCEPT
       : m_commandPool(commandPool) {}
@@ -29916,7 +30987,7 @@ public:
 #endif
 
   CommandPool &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_commandPool = {};
+    m_commandPool = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -29950,7 +31021,7 @@ public:
   }
 
 private:
-  VkCommandPool m_commandPool = {};
+  VkCommandPool m_commandPool;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::CommandPool) ==
                   sizeof(VkCommandPool),
@@ -30091,8 +31162,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eRenderPass;
 
 public:
-  VULKAN_HPP_CONSTEXPR RenderPass() = default;
-  VULKAN_HPP_CONSTEXPR RenderPass(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR RenderPass() VULKAN_HPP_NOEXCEPT
+      : m_renderPass(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR RenderPass(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_renderPass(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   RenderPass(VkRenderPass renderPass) VULKAN_HPP_NOEXCEPT
       : m_renderPass(renderPass) {}
@@ -30105,7 +31180,7 @@ public:
 #endif
 
   RenderPass &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_renderPass = {};
+    m_renderPass = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -30139,7 +31214,7 @@ public:
   }
 
 private:
-  VkRenderPass m_renderPass = {};
+  VkRenderPass m_renderPass;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::RenderPass) == sizeof(VkRenderPass),
               "handle and wrapper have different size!");
@@ -30178,8 +31253,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eFramebuffer;
 
 public:
-  VULKAN_HPP_CONSTEXPR Framebuffer() = default;
-  VULKAN_HPP_CONSTEXPR Framebuffer(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR Framebuffer() VULKAN_HPP_NOEXCEPT
+      : m_framebuffer(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR Framebuffer(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_framebuffer(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   Framebuffer(VkFramebuffer framebuffer) VULKAN_HPP_NOEXCEPT
       : m_framebuffer(framebuffer) {}
@@ -30192,7 +31271,7 @@ public:
 #endif
 
   Framebuffer &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_framebuffer = {};
+    m_framebuffer = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -30226,7 +31305,7 @@ public:
   }
 
 private:
-  VkFramebuffer m_framebuffer = {};
+  VkFramebuffer m_framebuffer;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::Framebuffer) ==
                   sizeof(VkFramebuffer),
@@ -30885,8 +31964,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eQueryPool;
 
 public:
-  VULKAN_HPP_CONSTEXPR QueryPool() = default;
-  VULKAN_HPP_CONSTEXPR QueryPool(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR QueryPool() VULKAN_HPP_NOEXCEPT
+      : m_queryPool(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR QueryPool(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_queryPool(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   QueryPool(VkQueryPool queryPool) VULKAN_HPP_NOEXCEPT
       : m_queryPool(queryPool) {}
@@ -30899,7 +31982,7 @@ public:
 #endif
 
   QueryPool &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_queryPool = {};
+    m_queryPool = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -30933,7 +32016,7 @@ public:
   }
 
 private:
-  VkQueryPool m_queryPool = {};
+  VkQueryPool m_queryPool;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::QueryPool) == sizeof(VkQueryPool),
               "handle and wrapper have different size!");
@@ -31188,8 +32271,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::ePipelineLayout;
 
 public:
-  VULKAN_HPP_CONSTEXPR PipelineLayout() = default;
-  VULKAN_HPP_CONSTEXPR PipelineLayout(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR PipelineLayout() VULKAN_HPP_NOEXCEPT
+      : m_pipelineLayout(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR PipelineLayout(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_pipelineLayout(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   PipelineLayout(VkPipelineLayout pipelineLayout) VULKAN_HPP_NOEXCEPT
       : m_pipelineLayout(pipelineLayout) {}
@@ -31203,7 +32290,7 @@ public:
 #endif
 
   PipelineLayout &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_pipelineLayout = {};
+    m_pipelineLayout = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -31237,7 +32324,7 @@ public:
   }
 
 private:
-  VkPipelineLayout m_pipelineLayout = {};
+  VkPipelineLayout m_pipelineLayout;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::PipelineLayout) ==
                   sizeof(VkPipelineLayout),
@@ -31278,8 +32365,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eDescriptorSet;
 
 public:
-  VULKAN_HPP_CONSTEXPR DescriptorSet() = default;
-  VULKAN_HPP_CONSTEXPR DescriptorSet(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR DescriptorSet() VULKAN_HPP_NOEXCEPT
+      : m_descriptorSet(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR DescriptorSet(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_descriptorSet(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   DescriptorSet(VkDescriptorSet descriptorSet) VULKAN_HPP_NOEXCEPT
       : m_descriptorSet(descriptorSet) {}
@@ -31292,7 +32383,7 @@ public:
 #endif
 
   DescriptorSet &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_descriptorSet = {};
+    m_descriptorSet = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -31326,7 +32417,7 @@ public:
   }
 
 private:
-  VkDescriptorSet m_descriptorSet = {};
+  VkDescriptorSet m_descriptorSet;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::DescriptorSet) ==
                   sizeof(VkDescriptorSet),
@@ -31366,8 +32457,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::ePipeline;
 
 public:
-  VULKAN_HPP_CONSTEXPR Pipeline() = default;
-  VULKAN_HPP_CONSTEXPR Pipeline(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR Pipeline() VULKAN_HPP_NOEXCEPT
+      : m_pipeline(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR Pipeline(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_pipeline(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT Pipeline(VkPipeline pipeline) VULKAN_HPP_NOEXCEPT
       : m_pipeline(pipeline) {}
 
@@ -31379,7 +32474,7 @@ public:
 #endif
 
   Pipeline &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_pipeline = {};
+    m_pipeline = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -31412,7 +32507,7 @@ public:
   }
 
 private:
-  VkPipeline m_pipeline = {};
+  VkPipeline m_pipeline;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::Pipeline) == sizeof(VkPipeline),
               "handle and wrapper have different size!");
@@ -31451,8 +32546,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eImageView;
 
 public:
-  VULKAN_HPP_CONSTEXPR ImageView() = default;
-  VULKAN_HPP_CONSTEXPR ImageView(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR ImageView() VULKAN_HPP_NOEXCEPT
+      : m_imageView(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR ImageView(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_imageView(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   ImageView(VkImageView imageView) VULKAN_HPP_NOEXCEPT
       : m_imageView(imageView) {}
@@ -31465,7 +32564,7 @@ public:
 #endif
 
   ImageView &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_imageView = {};
+    m_imageView = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -31499,7 +32598,7 @@ public:
   }
 
 private:
-  VkImageView m_imageView = {};
+  VkImageView m_imageView;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::ImageView) == sizeof(VkImageView),
               "handle and wrapper have different size!");
@@ -32961,9 +34060,13 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eUnknown;
 
 public:
-  VULKAN_HPP_CONSTEXPR IndirectCommandsLayoutNV() = default;
+  VULKAN_HPP_CONSTEXPR IndirectCommandsLayoutNV() VULKAN_HPP_NOEXCEPT
+      : m_indirectCommandsLayoutNV(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_CONSTEXPR
-  IndirectCommandsLayoutNV(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  IndirectCommandsLayoutNV(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_indirectCommandsLayoutNV(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT IndirectCommandsLayoutNV(
       VkIndirectCommandsLayoutNV indirectCommandsLayoutNV) VULKAN_HPP_NOEXCEPT
       : m_indirectCommandsLayoutNV(indirectCommandsLayoutNV) {}
@@ -32977,7 +34080,7 @@ public:
 #endif
 
   IndirectCommandsLayoutNV &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_indirectCommandsLayoutNV = {};
+    m_indirectCommandsLayoutNV = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -33014,7 +34117,7 @@ public:
   }
 
 private:
-  VkIndirectCommandsLayoutNV m_indirectCommandsLayoutNV = {};
+  VkIndirectCommandsLayoutNV m_indirectCommandsLayoutNV;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::IndirectCommandsLayoutNV) ==
                   sizeof(VkIndirectCommandsLayoutNV),
@@ -34074,8 +35177,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eSampler;
 
 public:
-  VULKAN_HPP_CONSTEXPR Sampler() = default;
-  VULKAN_HPP_CONSTEXPR Sampler(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR Sampler() VULKAN_HPP_NOEXCEPT
+      : m_sampler(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR Sampler(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_sampler(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT Sampler(VkSampler sampler) VULKAN_HPP_NOEXCEPT
       : m_sampler(sampler) {}
 
@@ -34087,7 +35194,7 @@ public:
 #endif
 
   Sampler &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_sampler = {};
+    m_sampler = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -34120,7 +35227,7 @@ public:
   }
 
 private:
-  VkSampler m_sampler = {};
+  VkSampler m_sampler;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::Sampler) == sizeof(VkSampler),
               "handle and wrapper have different size!");
@@ -34319,8 +35426,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eBufferView;
 
 public:
-  VULKAN_HPP_CONSTEXPR BufferView() = default;
-  VULKAN_HPP_CONSTEXPR BufferView(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR BufferView() VULKAN_HPP_NOEXCEPT
+      : m_bufferView(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR BufferView(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_bufferView(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   BufferView(VkBufferView bufferView) VULKAN_HPP_NOEXCEPT
       : m_bufferView(bufferView) {}
@@ -34333,7 +35444,7 @@ public:
 #endif
 
   BufferView &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_bufferView = {};
+    m_bufferView = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -34367,7 +35478,7 @@ public:
   }
 
 private:
-  VkBufferView m_bufferView = {};
+  VkBufferView m_bufferView;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::BufferView) == sizeof(VkBufferView),
               "handle and wrapper have different size!");
@@ -34623,9 +35734,13 @@ public:
               eDescriptorUpdateTemplate;
 
 public:
-  VULKAN_HPP_CONSTEXPR DescriptorUpdateTemplate() = default;
+  VULKAN_HPP_CONSTEXPR DescriptorUpdateTemplate() VULKAN_HPP_NOEXCEPT
+      : m_descriptorUpdateTemplate(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_CONSTEXPR
-  DescriptorUpdateTemplate(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  DescriptorUpdateTemplate(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_descriptorUpdateTemplate(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT DescriptorUpdateTemplate(
       VkDescriptorUpdateTemplate descriptorUpdateTemplate) VULKAN_HPP_NOEXCEPT
       : m_descriptorUpdateTemplate(descriptorUpdateTemplate) {}
@@ -34639,7 +35754,7 @@ public:
 #endif
 
   DescriptorUpdateTemplate &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_descriptorUpdateTemplate = {};
+    m_descriptorUpdateTemplate = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -34676,7 +35791,7 @@ public:
   }
 
 private:
-  VkDescriptorUpdateTemplate m_descriptorUpdateTemplate = {};
+  VkDescriptorUpdateTemplate m_descriptorUpdateTemplate;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::DescriptorUpdateTemplate) ==
                   sizeof(VkDescriptorUpdateTemplate),
@@ -34719,8 +35834,11 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eEvent;
 
 public:
-  VULKAN_HPP_CONSTEXPR Event() = default;
-  VULKAN_HPP_CONSTEXPR Event(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR Event() VULKAN_HPP_NOEXCEPT : m_event(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR Event(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_event(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT Event(VkEvent event) VULKAN_HPP_NOEXCEPT
       : m_event(event) {}
 
@@ -34732,7 +35850,7 @@ public:
 #endif
 
   Event &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_event = {};
+    m_event = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -34765,7 +35883,7 @@ public:
   }
 
 private:
-  VkEvent m_event = {};
+  VkEvent m_event;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::Event) == sizeof(VkEvent),
               "handle and wrapper have different size!");
@@ -35772,8 +36890,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eCommandBuffer;
 
 public:
-  VULKAN_HPP_CONSTEXPR CommandBuffer() = default;
-  VULKAN_HPP_CONSTEXPR CommandBuffer(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR CommandBuffer() VULKAN_HPP_NOEXCEPT
+      : m_commandBuffer(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR CommandBuffer(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_commandBuffer(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   CommandBuffer(VkCommandBuffer commandBuffer) VULKAN_HPP_NOEXCEPT
       : m_commandBuffer(commandBuffer) {}
@@ -35786,7 +36908,7 @@ public:
 #endif
 
   CommandBuffer &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_commandBuffer = {};
+    m_commandBuffer = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -37469,7 +38591,7 @@ public:
   }
 
 private:
-  VkCommandBuffer m_commandBuffer = {};
+  VkCommandBuffer m_commandBuffer;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::CommandBuffer) ==
                   sizeof(VkCommandBuffer),
@@ -37685,8 +38807,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eShaderModule;
 
 public:
-  VULKAN_HPP_CONSTEXPR ShaderModule() = default;
-  VULKAN_HPP_CONSTEXPR ShaderModule(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR ShaderModule() VULKAN_HPP_NOEXCEPT
+      : m_shaderModule(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR ShaderModule(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_shaderModule(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   ShaderModule(VkShaderModule shaderModule) VULKAN_HPP_NOEXCEPT
       : m_shaderModule(shaderModule) {}
@@ -37699,7 +38825,7 @@ public:
 #endif
 
   ShaderModule &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_shaderModule = {};
+    m_shaderModule = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -37733,7 +38859,7 @@ public:
   }
 
 private:
-  VkShaderModule m_shaderModule = {};
+  VkShaderModule m_shaderModule;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::ShaderModule) ==
                   sizeof(VkShaderModule),
@@ -40431,8 +41557,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eDescriptorPool;
 
 public:
-  VULKAN_HPP_CONSTEXPR DescriptorPool() = default;
-  VULKAN_HPP_CONSTEXPR DescriptorPool(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR DescriptorPool() VULKAN_HPP_NOEXCEPT
+      : m_descriptorPool(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR DescriptorPool(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_descriptorPool(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   DescriptorPool(VkDescriptorPool descriptorPool) VULKAN_HPP_NOEXCEPT
       : m_descriptorPool(descriptorPool) {}
@@ -40446,7 +41576,7 @@ public:
 #endif
 
   DescriptorPool &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_descriptorPool = {};
+    m_descriptorPool = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -40480,7 +41610,7 @@ public:
   }
 
 private:
-  VkDescriptorPool m_descriptorPool = {};
+  VkDescriptorPool m_descriptorPool;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::DescriptorPool) ==
                   sizeof(VkDescriptorPool),
@@ -40521,9 +41651,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eDescriptorSetLayout;
 
 public:
-  VULKAN_HPP_CONSTEXPR DescriptorSetLayout() = default;
-  VULKAN_HPP_CONSTEXPR DescriptorSetLayout(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-  }
+  VULKAN_HPP_CONSTEXPR DescriptorSetLayout() VULKAN_HPP_NOEXCEPT
+      : m_descriptorSetLayout(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR DescriptorSetLayout(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_descriptorSetLayout(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT DescriptorSetLayout(
       VkDescriptorSetLayout descriptorSetLayout) VULKAN_HPP_NOEXCEPT
       : m_descriptorSetLayout(descriptorSetLayout) {}
@@ -40537,7 +41670,7 @@ public:
 #endif
 
   DescriptorSetLayout &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_descriptorSetLayout = {};
+    m_descriptorSetLayout = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -40571,7 +41704,7 @@ public:
   }
 
 private:
-  VkDescriptorSetLayout m_descriptorSetLayout = {};
+  VkDescriptorSetLayout m_descriptorSetLayout;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::DescriptorSetLayout) ==
                   sizeof(VkDescriptorSetLayout),
@@ -43145,8 +44278,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eDisplayKHR;
 
 public:
-  VULKAN_HPP_CONSTEXPR DisplayKHR() = default;
-  VULKAN_HPP_CONSTEXPR DisplayKHR(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR DisplayKHR() VULKAN_HPP_NOEXCEPT
+      : m_displayKHR(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR DisplayKHR(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_displayKHR(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   DisplayKHR(VkDisplayKHR displayKHR) VULKAN_HPP_NOEXCEPT
       : m_displayKHR(displayKHR) {}
@@ -43159,7 +44296,7 @@ public:
 #endif
 
   DisplayKHR &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_displayKHR = {};
+    m_displayKHR = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -43193,7 +44330,7 @@ public:
   }
 
 private:
-  VkDisplayKHR m_displayKHR = {};
+  VkDisplayKHR m_displayKHR;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::DisplayKHR) == sizeof(VkDisplayKHR),
               "handle and wrapper have different size!");
@@ -43329,9 +44466,13 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eUnknown;
 
 public:
-  VULKAN_HPP_CONSTEXPR PerformanceConfigurationINTEL() = default;
+  VULKAN_HPP_CONSTEXPR PerformanceConfigurationINTEL() VULKAN_HPP_NOEXCEPT
+      : m_performanceConfigurationINTEL(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_CONSTEXPR
-  PerformanceConfigurationINTEL(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  PerformanceConfigurationINTEL(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_performanceConfigurationINTEL(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT PerformanceConfigurationINTEL(
       VkPerformanceConfigurationINTEL performanceConfigurationINTEL)
       VULKAN_HPP_NOEXCEPT
@@ -43347,7 +44488,7 @@ public:
 #endif
 
   PerformanceConfigurationINTEL &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_performanceConfigurationINTEL = {};
+    m_performanceConfigurationINTEL = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -43387,7 +44528,7 @@ public:
   }
 
 private:
-  VkPerformanceConfigurationINTEL m_performanceConfigurationINTEL = {};
+  VkPerformanceConfigurationINTEL m_performanceConfigurationINTEL;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::PerformanceConfigurationINTEL) ==
                   sizeof(VkPerformanceConfigurationINTEL),
@@ -43508,9 +44649,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eUnknown;
 
 public:
-  VULKAN_HPP_CONSTEXPR DeferredOperationKHR() = default;
-  VULKAN_HPP_CONSTEXPR
-  DeferredOperationKHR(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR DeferredOperationKHR() VULKAN_HPP_NOEXCEPT
+      : m_deferredOperationKHR(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR DeferredOperationKHR(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_deferredOperationKHR(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT DeferredOperationKHR(
       VkDeferredOperationKHR deferredOperationKHR) VULKAN_HPP_NOEXCEPT
       : m_deferredOperationKHR(deferredOperationKHR) {}
@@ -43524,7 +44668,7 @@ public:
 #endif
 
   DeferredOperationKHR &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_deferredOperationKHR = {};
+    m_deferredOperationKHR = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -43558,7 +44702,7 @@ public:
   }
 
 private:
-  VkDeferredOperationKHR m_deferredOperationKHR = {};
+  VkDeferredOperationKHR m_deferredOperationKHR;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::DeferredOperationKHR) ==
                   sizeof(VkDeferredOperationKHR),
@@ -43593,8 +44737,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::ePipelineCache;
 
 public:
-  VULKAN_HPP_CONSTEXPR PipelineCache() = default;
-  VULKAN_HPP_CONSTEXPR PipelineCache(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR PipelineCache() VULKAN_HPP_NOEXCEPT
+      : m_pipelineCache(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR PipelineCache(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_pipelineCache(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   PipelineCache(VkPipelineCache pipelineCache) VULKAN_HPP_NOEXCEPT
       : m_pipelineCache(pipelineCache) {}
@@ -43607,7 +44755,7 @@ public:
 #endif
 
   PipelineCache &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_pipelineCache = {};
+    m_pipelineCache = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -43641,7 +44789,7 @@ public:
   }
 
 private:
-  VkPipelineCache m_pipelineCache = {};
+  VkPipelineCache m_pipelineCache;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::PipelineCache) ==
                   sizeof(VkPipelineCache),
@@ -47344,8 +48492,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eUnknown;
 
 public:
-  VULKAN_HPP_CONSTEXPR PrivateDataSlotEXT() = default;
-  VULKAN_HPP_CONSTEXPR PrivateDataSlotEXT(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR PrivateDataSlotEXT() VULKAN_HPP_NOEXCEPT
+      : m_privateDataSlotEXT(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR PrivateDataSlotEXT(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_privateDataSlotEXT(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT PrivateDataSlotEXT(
       VkPrivateDataSlotEXT privateDataSlotEXT) VULKAN_HPP_NOEXCEPT
       : m_privateDataSlotEXT(privateDataSlotEXT) {}
@@ -47359,7 +48511,7 @@ public:
 #endif
 
   PrivateDataSlotEXT &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_privateDataSlotEXT = {};
+    m_privateDataSlotEXT = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -47393,7 +48545,7 @@ public:
   }
 
 private:
-  VkPrivateDataSlotEXT m_privateDataSlotEXT = {};
+  VkPrivateDataSlotEXT m_privateDataSlotEXT;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::PrivateDataSlotEXT) ==
                   sizeof(VkPrivateDataSlotEXT),
@@ -50083,9 +51235,13 @@ public:
               eSamplerYcbcrConversion;
 
 public:
-  VULKAN_HPP_CONSTEXPR SamplerYcbcrConversion() = default;
+  VULKAN_HPP_CONSTEXPR SamplerYcbcrConversion() VULKAN_HPP_NOEXCEPT
+      : m_samplerYcbcrConversion(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_CONSTEXPR
-  SamplerYcbcrConversion(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  SamplerYcbcrConversion(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_samplerYcbcrConversion(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT SamplerYcbcrConversion(
       VkSamplerYcbcrConversion samplerYcbcrConversion) VULKAN_HPP_NOEXCEPT
       : m_samplerYcbcrConversion(samplerYcbcrConversion) {}
@@ -50099,7 +51255,7 @@ public:
 #endif
 
   SamplerYcbcrConversion &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_samplerYcbcrConversion = {};
+    m_samplerYcbcrConversion = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -50133,7 +51289,7 @@ public:
   }
 
 private:
-  VkSamplerYcbcrConversion m_samplerYcbcrConversion = {};
+  VkSamplerYcbcrConversion m_samplerYcbcrConversion;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::SamplerYcbcrConversion) ==
                   sizeof(VkSamplerYcbcrConversion),
@@ -50365,8 +51521,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eSurfaceKHR;
 
 public:
-  VULKAN_HPP_CONSTEXPR SurfaceKHR() = default;
-  VULKAN_HPP_CONSTEXPR SurfaceKHR(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR SurfaceKHR() VULKAN_HPP_NOEXCEPT
+      : m_surfaceKHR(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR SurfaceKHR(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_surfaceKHR(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   SurfaceKHR(VkSurfaceKHR surfaceKHR) VULKAN_HPP_NOEXCEPT
       : m_surfaceKHR(surfaceKHR) {}
@@ -50379,7 +51539,7 @@ public:
 #endif
 
   SurfaceKHR &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_surfaceKHR = {};
+    m_surfaceKHR = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -50413,7 +51573,7 @@ public:
   }
 
 private:
-  VkSurfaceKHR m_surfaceKHR = {};
+  VkSurfaceKHR m_surfaceKHR;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::SurfaceKHR) == sizeof(VkSurfaceKHR),
               "handle and wrapper have different size!");
@@ -50858,8 +52018,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eValidationCacheEXT;
 
 public:
-  VULKAN_HPP_CONSTEXPR ValidationCacheEXT() = default;
-  VULKAN_HPP_CONSTEXPR ValidationCacheEXT(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR ValidationCacheEXT() VULKAN_HPP_NOEXCEPT
+      : m_validationCacheEXT(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR ValidationCacheEXT(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_validationCacheEXT(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT ValidationCacheEXT(
       VkValidationCacheEXT validationCacheEXT) VULKAN_HPP_NOEXCEPT
       : m_validationCacheEXT(validationCacheEXT) {}
@@ -50873,7 +52037,7 @@ public:
 #endif
 
   ValidationCacheEXT &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_validationCacheEXT = {};
+    m_validationCacheEXT = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -50907,7 +52071,7 @@ public:
   }
 
 private:
-  VkValidationCacheEXT m_validationCacheEXT = {};
+  VkValidationCacheEXT m_validationCacheEXT;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::ValidationCacheEXT) ==
                   sizeof(VkValidationCacheEXT),
@@ -52211,8 +53375,11 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eQueue;
 
 public:
-  VULKAN_HPP_CONSTEXPR Queue() = default;
-  VULKAN_HPP_CONSTEXPR Queue(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR Queue() VULKAN_HPP_NOEXCEPT : m_queue(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR Queue(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_queue(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT Queue(VkQueue queue) VULKAN_HPP_NOEXCEPT
       : m_queue(queue) {}
 
@@ -52224,7 +53391,7 @@ public:
 #endif
 
   Queue &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_queue = {};
+    m_queue = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -52426,7 +53593,7 @@ public:
   }
 
 private:
-  VkQueue m_queue = {};
+  VkQueue m_queue;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::Queue) == sizeof(VkQueue),
               "handle and wrapper have different size!");
@@ -56526,6 +57693,364 @@ struct CppType<StructureType, StructureType::eImageConstraintsInfoFUCHSIA> {
 };
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+struct ImageFormatConstraintsInfoFUCHSIAX {
+  static const bool allowDuplicate = false;
+  static VULKAN_HPP_CONST_OR_CONSTEXPR StructureType structureType =
+      StructureType::eImageFormatConstraintsInfoFUCHSIAX;
+
+#if !defined(VULKAN_HPP_NO_STRUCT_CONSTRUCTORS)
+  VULKAN_HPP_CONSTEXPR ImageFormatConstraintsInfoFUCHSIAX(
+      VULKAN_HPP_NAMESPACE::FormatFeatureFlags requiredFormatFeatures_ = {},
+      VULKAN_HPP_NAMESPACE::ImageFormatConstraintsFlagsFUCHSIAX flags_ = {},
+      uint64_t sysmemFormat_ = {}, uint32_t colorSpaceCount_ = {},
+      const VULKAN_HPP_NAMESPACE::SysmemColorSpaceFUCHSIAX *pColorSpaces_ = {})
+      VULKAN_HPP_NOEXCEPT : requiredFormatFeatures(requiredFormatFeatures_),
+                            flags(flags_),
+                            sysmemFormat(sysmemFormat_),
+                            colorSpaceCount(colorSpaceCount_),
+                            pColorSpaces(pColorSpaces_) {}
+
+  VULKAN_HPP_CONSTEXPR ImageFormatConstraintsInfoFUCHSIAX(
+      ImageFormatConstraintsInfoFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT = default;
+
+  ImageFormatConstraintsInfoFUCHSIAX(
+      VkImageFormatConstraintsInfoFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT
+      : ImageFormatConstraintsInfoFUCHSIAX(
+            *reinterpret_cast<ImageFormatConstraintsInfoFUCHSIAX const *>(
+                &rhs)) {}
+#endif /*VULKAN_HPP_NO_STRUCT_CONSTRUCTORS*/
+
+  VULKAN_HPP_CONSTEXPR_14 ImageFormatConstraintsInfoFUCHSIAX &
+  operator=(ImageFormatConstraintsInfoFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT = default;
+
+  ImageFormatConstraintsInfoFUCHSIAX &operator=(
+      VkImageFormatConstraintsInfoFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT {
+    *this = *reinterpret_cast<
+        VULKAN_HPP_NAMESPACE::ImageFormatConstraintsInfoFUCHSIAX const *>(&rhs);
+    return *this;
+  }
+
+  ImageFormatConstraintsInfoFUCHSIAX &
+  setPNext(const void *pNext_) VULKAN_HPP_NOEXCEPT {
+    pNext = pNext_;
+    return *this;
+  }
+
+  ImageFormatConstraintsInfoFUCHSIAX &setRequiredFormatFeatures(
+      VULKAN_HPP_NAMESPACE::FormatFeatureFlags requiredFormatFeatures_)
+      VULKAN_HPP_NOEXCEPT {
+    requiredFormatFeatures = requiredFormatFeatures_;
+    return *this;
+  }
+
+  ImageFormatConstraintsInfoFUCHSIAX &
+  setFlags(VULKAN_HPP_NAMESPACE::ImageFormatConstraintsFlagsFUCHSIAX flags_)
+      VULKAN_HPP_NOEXCEPT {
+    flags = flags_;
+    return *this;
+  }
+
+  ImageFormatConstraintsInfoFUCHSIAX &
+  setSysmemFormat(uint64_t sysmemFormat_) VULKAN_HPP_NOEXCEPT {
+    sysmemFormat = sysmemFormat_;
+    return *this;
+  }
+
+  ImageFormatConstraintsInfoFUCHSIAX &
+  setColorSpaceCount(uint32_t colorSpaceCount_) VULKAN_HPP_NOEXCEPT {
+    colorSpaceCount = colorSpaceCount_;
+    return *this;
+  }
+
+  ImageFormatConstraintsInfoFUCHSIAX &setPColorSpaces(
+      const VULKAN_HPP_NAMESPACE::SysmemColorSpaceFUCHSIAX *pColorSpaces_)
+      VULKAN_HPP_NOEXCEPT {
+    pColorSpaces = pColorSpaces_;
+    return *this;
+  }
+
+  operator VkImageFormatConstraintsInfoFUCHSIAX const &() const
+      VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<const VkImageFormatConstraintsInfoFUCHSIAX *>(
+        this);
+  }
+
+  operator VkImageFormatConstraintsInfoFUCHSIAX &() VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<VkImageFormatConstraintsInfoFUCHSIAX *>(this);
+  }
+
+#if defined(VULKAN_HPP_HAS_SPACESHIP_OPERATOR)
+  auto operator<=>(ImageFormatConstraintsInfoFUCHSIAX const &) const = default;
+#else
+  bool operator==(ImageFormatConstraintsInfoFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return (sType == rhs.sType) && (pNext == rhs.pNext) &&
+           (requiredFormatFeatures == rhs.requiredFormatFeatures) &&
+           (flags == rhs.flags) && (sysmemFormat == rhs.sysmemFormat) &&
+           (colorSpaceCount == rhs.colorSpaceCount) &&
+           (pColorSpaces == rhs.pColorSpaces);
+  }
+
+  bool operator!=(ImageFormatConstraintsInfoFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return !operator==(rhs);
+  }
+#endif
+
+public:
+  VULKAN_HPP_NAMESPACE::StructureType sType =
+      StructureType::eImageFormatConstraintsInfoFUCHSIAX;
+  const void *pNext = {};
+  VULKAN_HPP_NAMESPACE::FormatFeatureFlags requiredFormatFeatures = {};
+  VULKAN_HPP_NAMESPACE::ImageFormatConstraintsFlagsFUCHSIAX flags = {};
+  uint64_t sysmemFormat = {};
+  uint32_t colorSpaceCount = {};
+  const VULKAN_HPP_NAMESPACE::SysmemColorSpaceFUCHSIAX *pColorSpaces = {};
+};
+static_assert(sizeof(ImageFormatConstraintsInfoFUCHSIAX) ==
+                  sizeof(VkImageFormatConstraintsInfoFUCHSIAX),
+              "struct and wrapper have different size!");
+static_assert(
+    std::is_standard_layout<ImageFormatConstraintsInfoFUCHSIAX>::value,
+    "struct wrapper is not a standard layout!");
+
+template <>
+struct CppType<StructureType,
+               StructureType::eImageFormatConstraintsInfoFUCHSIAX> {
+  using Type = ImageFormatConstraintsInfoFUCHSIAX;
+};
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+struct ImageConstraintsInfoFUCHSIAX {
+  static const bool allowDuplicate = false;
+  static VULKAN_HPP_CONST_OR_CONSTEXPR StructureType structureType =
+      StructureType::eImageConstraintsInfoFUCHSIAX;
+
+#if !defined(VULKAN_HPP_NO_STRUCT_CONSTRUCTORS)
+  VULKAN_HPP_CONSTEXPR ImageConstraintsInfoFUCHSIAX(
+      uint32_t createInfoCount_ = {},
+      const VULKAN_HPP_NAMESPACE::ImageCreateInfo *pCreateInfos_ = {},
+      const VULKAN_HPP_NAMESPACE::ImageFormatConstraintsInfoFUCHSIAX
+          *pFormatConstraints_ = {},
+      uint32_t minBufferCount_ = {}, uint32_t maxBufferCount_ = {},
+      uint32_t minBufferCountForCamping_ = {},
+      uint32_t minBufferCountForDedicatedSlack_ = {},
+      uint32_t minBufferCountForSharedSlack_ = {},
+      VULKAN_HPP_NAMESPACE::ImageConstraintsInfoFlagsFUCHSIAX flags_ = {})
+      VULKAN_HPP_NOEXCEPT
+      : createInfoCount(createInfoCount_),
+        pCreateInfos(pCreateInfos_),
+        pFormatConstraints(pFormatConstraints_),
+        minBufferCount(minBufferCount_),
+        maxBufferCount(maxBufferCount_),
+        minBufferCountForCamping(minBufferCountForCamping_),
+        minBufferCountForDedicatedSlack(minBufferCountForDedicatedSlack_),
+        minBufferCountForSharedSlack(minBufferCountForSharedSlack_),
+        flags(flags_) {}
+
+  VULKAN_HPP_CONSTEXPR ImageConstraintsInfoFUCHSIAX(
+      ImageConstraintsInfoFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT = default;
+
+  ImageConstraintsInfoFUCHSIAX(VkImageConstraintsInfoFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT
+      : ImageConstraintsInfoFUCHSIAX(
+            *reinterpret_cast<ImageConstraintsInfoFUCHSIAX const *>(&rhs)) {}
+
+#if !defined(VULKAN_HPP_DISABLE_ENHANCED_MODE)
+  ImageConstraintsInfoFUCHSIAX(
+      VULKAN_HPP_NAMESPACE::ArrayProxyNoTemporaries<
+          const VULKAN_HPP_NAMESPACE::ImageCreateInfo> const &createInfos_,
+      VULKAN_HPP_NAMESPACE::ArrayProxyNoTemporaries<
+          const VULKAN_HPP_NAMESPACE::ImageFormatConstraintsInfoFUCHSIAX> const
+          &formatConstraints_ = {},
+      uint32_t minBufferCount_ = {}, uint32_t maxBufferCount_ = {},
+      uint32_t minBufferCountForCamping_ = {},
+      uint32_t minBufferCountForDedicatedSlack_ = {},
+      uint32_t minBufferCountForSharedSlack_ = {},
+      VULKAN_HPP_NAMESPACE::ImageConstraintsInfoFlagsFUCHSIAX flags_ = {})
+      : createInfoCount(static_cast<uint32_t>(createInfos_.size())),
+        pCreateInfos(createInfos_.data()),
+        pFormatConstraints(formatConstraints_.data()),
+        minBufferCount(minBufferCount_), maxBufferCount(maxBufferCount_),
+        minBufferCountForCamping(minBufferCountForCamping_),
+        minBufferCountForDedicatedSlack(minBufferCountForDedicatedSlack_),
+        minBufferCountForSharedSlack(minBufferCountForSharedSlack_),
+        flags(flags_) {
+#ifdef VULKAN_HPP_NO_EXCEPTIONS
+    VULKAN_HPP_ASSERT(formatConstraints_.empty() ||
+                      (createInfos_.size() == formatConstraints_.size()));
+#else
+    if (!formatConstraints_.empty() &&
+        (createInfos_.size() != formatConstraints_.size())) {
+      throw LogicError(
+          VULKAN_HPP_NAMESPACE_STRING
+          "::ImageConstraintsInfoFUCHSIAX::ImageConstraintsInfoFUCHSIAX: "
+          "!formatConstraints_.empty() && ( createInfos_.size() != "
+          "formatConstraints_.size() )");
+    }
+#endif /*VULKAN_HPP_NO_EXCEPTIONS*/
+  }
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VULKAN_HPP_NO_STRUCT_CONSTRUCTORS*/
+
+  VULKAN_HPP_CONSTEXPR_14 ImageConstraintsInfoFUCHSIAX &operator=(
+      ImageConstraintsInfoFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT = default;
+
+  ImageConstraintsInfoFUCHSIAX &
+  operator=(VkImageConstraintsInfoFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT {
+    *this = *reinterpret_cast<
+        VULKAN_HPP_NAMESPACE::ImageConstraintsInfoFUCHSIAX const *>(&rhs);
+    return *this;
+  }
+
+  ImageConstraintsInfoFUCHSIAX &
+  setPNext(const void *pNext_) VULKAN_HPP_NOEXCEPT {
+    pNext = pNext_;
+    return *this;
+  }
+
+  ImageConstraintsInfoFUCHSIAX &
+  setCreateInfoCount(uint32_t createInfoCount_) VULKAN_HPP_NOEXCEPT {
+    createInfoCount = createInfoCount_;
+    return *this;
+  }
+
+  ImageConstraintsInfoFUCHSIAX &
+  setPCreateInfos(const VULKAN_HPP_NAMESPACE::ImageCreateInfo *pCreateInfos_)
+      VULKAN_HPP_NOEXCEPT {
+    pCreateInfos = pCreateInfos_;
+    return *this;
+  }
+
+#if !defined(VULKAN_HPP_DISABLE_ENHANCED_MODE)
+  ImageConstraintsInfoFUCHSIAX &setCreateInfos(
+      VULKAN_HPP_NAMESPACE::ArrayProxyNoTemporaries<
+          const VULKAN_HPP_NAMESPACE::ImageCreateInfo> const &createInfos_)
+      VULKAN_HPP_NOEXCEPT {
+    createInfoCount = static_cast<uint32_t>(createInfos_.size());
+    pCreateInfos = createInfos_.data();
+    return *this;
+  }
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+
+  ImageConstraintsInfoFUCHSIAX &setPFormatConstraints(
+      const VULKAN_HPP_NAMESPACE::ImageFormatConstraintsInfoFUCHSIAX
+          *pFormatConstraints_) VULKAN_HPP_NOEXCEPT {
+    pFormatConstraints = pFormatConstraints_;
+    return *this;
+  }
+
+#if !defined(VULKAN_HPP_DISABLE_ENHANCED_MODE)
+  ImageConstraintsInfoFUCHSIAX &setFormatConstraints(
+      VULKAN_HPP_NAMESPACE::ArrayProxyNoTemporaries<
+          const VULKAN_HPP_NAMESPACE::ImageFormatConstraintsInfoFUCHSIAX> const
+          &formatConstraints_) VULKAN_HPP_NOEXCEPT {
+    createInfoCount = static_cast<uint32_t>(formatConstraints_.size());
+    pFormatConstraints = formatConstraints_.data();
+    return *this;
+  }
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+
+  ImageConstraintsInfoFUCHSIAX &
+  setMinBufferCount(uint32_t minBufferCount_) VULKAN_HPP_NOEXCEPT {
+    minBufferCount = minBufferCount_;
+    return *this;
+  }
+
+  ImageConstraintsInfoFUCHSIAX &
+  setMaxBufferCount(uint32_t maxBufferCount_) VULKAN_HPP_NOEXCEPT {
+    maxBufferCount = maxBufferCount_;
+    return *this;
+  }
+
+  ImageConstraintsInfoFUCHSIAX &setMinBufferCountForCamping(
+      uint32_t minBufferCountForCamping_) VULKAN_HPP_NOEXCEPT {
+    minBufferCountForCamping = minBufferCountForCamping_;
+    return *this;
+  }
+
+  ImageConstraintsInfoFUCHSIAX &setMinBufferCountForDedicatedSlack(
+      uint32_t minBufferCountForDedicatedSlack_) VULKAN_HPP_NOEXCEPT {
+    minBufferCountForDedicatedSlack = minBufferCountForDedicatedSlack_;
+    return *this;
+  }
+
+  ImageConstraintsInfoFUCHSIAX &setMinBufferCountForSharedSlack(
+      uint32_t minBufferCountForSharedSlack_) VULKAN_HPP_NOEXCEPT {
+    minBufferCountForSharedSlack = minBufferCountForSharedSlack_;
+    return *this;
+  }
+
+  ImageConstraintsInfoFUCHSIAX &
+  setFlags(VULKAN_HPP_NAMESPACE::ImageConstraintsInfoFlagsFUCHSIAX flags_)
+      VULKAN_HPP_NOEXCEPT {
+    flags = flags_;
+    return *this;
+  }
+
+  operator VkImageConstraintsInfoFUCHSIAX const &() const VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<const VkImageConstraintsInfoFUCHSIAX *>(this);
+  }
+
+  operator VkImageConstraintsInfoFUCHSIAX &() VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<VkImageConstraintsInfoFUCHSIAX *>(this);
+  }
+
+#if defined(VULKAN_HPP_HAS_SPACESHIP_OPERATOR)
+  auto operator<=>(ImageConstraintsInfoFUCHSIAX const &) const = default;
+#else
+  bool operator==(ImageConstraintsInfoFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return (sType == rhs.sType) && (pNext == rhs.pNext) &&
+           (createInfoCount == rhs.createInfoCount) &&
+           (pCreateInfos == rhs.pCreateInfos) &&
+           (pFormatConstraints == rhs.pFormatConstraints) &&
+           (minBufferCount == rhs.minBufferCount) &&
+           (maxBufferCount == rhs.maxBufferCount) &&
+           (minBufferCountForCamping == rhs.minBufferCountForCamping) &&
+           (minBufferCountForDedicatedSlack ==
+            rhs.minBufferCountForDedicatedSlack) &&
+           (minBufferCountForSharedSlack == rhs.minBufferCountForSharedSlack) &&
+           (flags == rhs.flags);
+  }
+
+  bool operator!=(ImageConstraintsInfoFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return !operator==(rhs);
+  }
+#endif
+
+public:
+  VULKAN_HPP_NAMESPACE::StructureType sType =
+      StructureType::eImageConstraintsInfoFUCHSIAX;
+  const void *pNext = {};
+  uint32_t createInfoCount = {};
+  const VULKAN_HPP_NAMESPACE::ImageCreateInfo *pCreateInfos = {};
+  const VULKAN_HPP_NAMESPACE::ImageFormatConstraintsInfoFUCHSIAX
+      *pFormatConstraints = {};
+  uint32_t minBufferCount = {};
+  uint32_t maxBufferCount = {};
+  uint32_t minBufferCountForCamping = {};
+  uint32_t minBufferCountForDedicatedSlack = {};
+  uint32_t minBufferCountForSharedSlack = {};
+  VULKAN_HPP_NAMESPACE::ImageConstraintsInfoFlagsFUCHSIAX flags = {};
+};
+static_assert(sizeof(ImageConstraintsInfoFUCHSIAX) ==
+                  sizeof(VkImageConstraintsInfoFUCHSIAX),
+              "struct and wrapper have different size!");
+static_assert(std::is_standard_layout<ImageConstraintsInfoFUCHSIAX>::value,
+              "struct wrapper is not a standard layout!");
+
+template <>
+struct CppType<StructureType, StructureType::eImageConstraintsInfoFUCHSIAX> {
+  using Type = ImageConstraintsInfoFUCHSIAX;
+};
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
 struct XYColorEXT {
 
 #if !defined(VULKAN_HPP_NO_STRUCT_CONSTRUCTORS)
@@ -56988,6 +58513,15 @@ public:
 using UniqueBufferCollectionFUCHSIA =
     UniqueHandle<BufferCollectionFUCHSIA, VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>;
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+template <typename Dispatch>
+class UniqueHandleTraits<BufferCollectionFUCHSIAX, Dispatch> {
+public:
+  using deleter = ObjectDestroy<Device, Dispatch>;
+};
+using UniqueBufferCollectionFUCHSIAX =
+    UniqueHandle<BufferCollectionFUCHSIAX, VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>;
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
 template <typename Dispatch> class UniqueHandleTraits<BufferView, Dispatch> {
 public:
   using deleter = ObjectDestroy<Device, Dispatch>;
@@ -57172,8 +58706,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eDevice;
 
 public:
-  VULKAN_HPP_CONSTEXPR Device() = default;
-  VULKAN_HPP_CONSTEXPR Device(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR Device() VULKAN_HPP_NOEXCEPT : m_device(VK_NULL_HANDLE) {
+  }
+
+  VULKAN_HPP_CONSTEXPR Device(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_device(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT Device(VkDevice device) VULKAN_HPP_NOEXCEPT
       : m_device(device) {}
 
@@ -57185,7 +58723,7 @@ public:
 #endif
 
   Device &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_device = {};
+    m_device = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -57727,6 +59265,38 @@ public:
           VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIA, Dispatch>>::type
       createBufferCollectionFUCHSIAUnique(
           const BufferCollectionCreateInfoFUCHSIA &importInfo,
+          Optional<const AllocationCallbacks> allocator
+              VULKAN_HPP_DEFAULT_ARGUMENT_NULLPTR_ASSIGNMENT,
+          Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const;
+#endif /*VULKAN_HPP_NO_SMART_HANDLE*/
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  VULKAN_HPP_NODISCARD Result createBufferCollectionFUCHSIAX(
+      const VULKAN_HPP_NAMESPACE::BufferCollectionCreateInfoFUCHSIAX
+          *pImportInfo,
+      const VULKAN_HPP_NAMESPACE::AllocationCallbacks *pAllocator,
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX *pCollection,
+      Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const
+      VULKAN_HPP_NOEXCEPT;
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS typename ResultValueType<
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX>::type
+  createBufferCollectionFUCHSIAX(
+      const BufferCollectionCreateInfoFUCHSIAX &importInfo,
+      Optional<const AllocationCallbacks> allocator
+          VULKAN_HPP_DEFAULT_ARGUMENT_NULLPTR_ASSIGNMENT,
+      Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const;
+#ifndef VULKAN_HPP_NO_SMART_HANDLE
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
+      typename ResultValueType<UniqueHandle<
+          VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX, Dispatch>>::type
+      createBufferCollectionFUCHSIAXUnique(
+          const BufferCollectionCreateInfoFUCHSIAX &importInfo,
           Optional<const AllocationCallbacks> allocator
               VULKAN_HPP_DEFAULT_ARGUMENT_NULLPTR_ASSIGNMENT,
           Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const;
@@ -59105,6 +60675,40 @@ public:
 #endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  void destroyBufferCollectionFUCHSIAX(
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+      const VULKAN_HPP_NAMESPACE::AllocationCallbacks *pAllocator,
+      Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const
+      VULKAN_HPP_NOEXCEPT;
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  void destroyBufferCollectionFUCHSIAX(
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+      Optional<const AllocationCallbacks> allocator
+          VULKAN_HPP_DEFAULT_ARGUMENT_NULLPTR_ASSIGNMENT,
+      Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const
+      VULKAN_HPP_NOEXCEPT;
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  void destroy(VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+               const VULKAN_HPP_NAMESPACE::AllocationCallbacks *pAllocator,
+               Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const
+      VULKAN_HPP_NOEXCEPT;
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  void destroy(VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+               Optional<const AllocationCallbacks> allocator
+                   VULKAN_HPP_DEFAULT_ARGUMENT_NULLPTR_ASSIGNMENT,
+               Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const
+      VULKAN_HPP_NOEXCEPT;
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
   template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
   void
   destroyBufferView(VULKAN_HPP_NAMESPACE::BufferView bufferView,
@@ -60155,6 +61759,23 @@ public:
 
 #if defined(VK_USE_PLATFORM_FUCHSIA)
   template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  VULKAN_HPP_NODISCARD Result getBufferCollectionProperties2FUCHSIAX(
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+      VULKAN_HPP_NAMESPACE::BufferCollectionProperties2FUCHSIAX *pProperties,
+      Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const
+      VULKAN_HPP_NOEXCEPT;
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS typename ResultValueType<
+      VULKAN_HPP_NAMESPACE::BufferCollectionProperties2FUCHSIAX>::type
+  getBufferCollectionProperties2FUCHSIAX(
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+      Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const;
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
   VULKAN_HPP_NODISCARD Result getBufferCollectionPropertiesFUCHSIA(
       VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIA collection,
       VULKAN_HPP_NAMESPACE::BufferCollectionPropertiesFUCHSIA *pProperties,
@@ -60166,6 +61787,23 @@ public:
       VULKAN_HPP_NAMESPACE::BufferCollectionPropertiesFUCHSIA>::type
   getBufferCollectionPropertiesFUCHSIA(
       VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIA collection,
+      Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const;
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  VULKAN_HPP_NODISCARD Result getBufferCollectionPropertiesFUCHSIAX(
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+      VULKAN_HPP_NAMESPACE::BufferCollectionPropertiesFUCHSIAX *pProperties,
+      Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const
+      VULKAN_HPP_NOEXCEPT;
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS typename ResultValueType<
+      VULKAN_HPP_NAMESPACE::BufferCollectionPropertiesFUCHSIAX>::type
+  getBufferCollectionPropertiesFUCHSIAX(
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
       Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const;
 #endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
@@ -61971,6 +63609,24 @@ public:
 
 #if defined(VK_USE_PLATFORM_FUCHSIA)
   template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  VULKAN_HPP_NODISCARD Result setBufferCollectionBufferConstraintsFUCHSIAX(
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+      const VULKAN_HPP_NAMESPACE::BufferConstraintsInfoFUCHSIAX
+          *pBufferConstraintsInfo,
+      Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const
+      VULKAN_HPP_NOEXCEPT;
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS typename ResultValueType<void>::type
+  setBufferCollectionBufferConstraintsFUCHSIAX(
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+      const BufferConstraintsInfoFUCHSIAX &bufferConstraintsInfo,
+      Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const;
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
   VULKAN_HPP_NODISCARD Result setBufferCollectionConstraintsFUCHSIA(
       VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIA collection,
       const VULKAN_HPP_NAMESPACE::ImageCreateInfo *pImageInfo,
@@ -61981,6 +63637,23 @@ public:
   VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS typename ResultValueType<void>::type
   setBufferCollectionConstraintsFUCHSIA(
       VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIA collection,
+      const ImageCreateInfo &imageInfo,
+      Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const;
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  VULKAN_HPP_NODISCARD Result setBufferCollectionConstraintsFUCHSIAX(
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+      const VULKAN_HPP_NAMESPACE::ImageCreateInfo *pImageInfo,
+      Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const
+      VULKAN_HPP_NOEXCEPT;
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS typename ResultValueType<void>::type
+  setBufferCollectionConstraintsFUCHSIAX(
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
       const ImageCreateInfo &imageInfo,
       Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const;
 #endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
@@ -62000,6 +63673,24 @@ public:
   setBufferCollectionImageConstraintsFUCHSIA(
       VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIA collection,
       const ImageConstraintsInfoFUCHSIA &imageConstraintsInfo,
+      Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const;
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  VULKAN_HPP_NODISCARD Result setBufferCollectionImageConstraintsFUCHSIAX(
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+      const VULKAN_HPP_NAMESPACE::ImageConstraintsInfoFUCHSIAX
+          *pImageConstraintsInfo,
+      Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const
+      VULKAN_HPP_NOEXCEPT;
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+  template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
+  VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS typename ResultValueType<void>::type
+  setBufferCollectionImageConstraintsFUCHSIAX(
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+      const ImageConstraintsInfoFUCHSIAX &imageConstraintsInfo,
       Dispatch const &d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT) const;
 #endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
@@ -62274,7 +63965,7 @@ public:
   }
 
 private:
-  VkDevice m_device = {};
+  VkDevice m_device;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::Device) == sizeof(VkDevice),
               "handle and wrapper have different size!");
@@ -62478,8 +64169,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eDisplayModeKHR;
 
 public:
-  VULKAN_HPP_CONSTEXPR DisplayModeKHR() = default;
-  VULKAN_HPP_CONSTEXPR DisplayModeKHR(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR DisplayModeKHR() VULKAN_HPP_NOEXCEPT
+      : m_displayModeKHR(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR DisplayModeKHR(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_displayModeKHR(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   DisplayModeKHR(VkDisplayModeKHR displayModeKHR) VULKAN_HPP_NOEXCEPT
       : m_displayModeKHR(displayModeKHR) {}
@@ -62493,7 +64188,7 @@ public:
 #endif
 
   DisplayModeKHR &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_displayModeKHR = {};
+    m_displayModeKHR = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -62527,7 +64222,7 @@ public:
   }
 
 private:
-  VkDisplayModeKHR m_displayModeKHR = {};
+  VkDisplayModeKHR m_displayModeKHR;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::DisplayModeKHR) ==
                   sizeof(VkDisplayModeKHR),
@@ -66866,8 +68561,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::ePhysicalDevice;
 
 public:
-  VULKAN_HPP_CONSTEXPR PhysicalDevice() = default;
-  VULKAN_HPP_CONSTEXPR PhysicalDevice(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR PhysicalDevice() VULKAN_HPP_NOEXCEPT
+      : m_physicalDevice(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR PhysicalDevice(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_physicalDevice(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT
   PhysicalDevice(VkPhysicalDevice physicalDevice) VULKAN_HPP_NOEXCEPT
       : m_physicalDevice(physicalDevice) {}
@@ -66881,7 +68580,7 @@ public:
 #endif
 
   PhysicalDevice &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_physicalDevice = {};
+    m_physicalDevice = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -68529,7 +70228,7 @@ public:
   }
 
 private:
-  VkPhysicalDevice m_physicalDevice = {};
+  VkPhysicalDevice m_physicalDevice;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::PhysicalDevice) ==
                   sizeof(VkPhysicalDevice),
@@ -73623,6 +75322,107 @@ template <>
 struct CppType<StructureType,
                StructureType::eImportMemoryBufferCollectionFUCHSIA> {
   using Type = ImportMemoryBufferCollectionFUCHSIA;
+};
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+struct ImportMemoryBufferCollectionFUCHSIAX {
+  static const bool allowDuplicate = false;
+  static VULKAN_HPP_CONST_OR_CONSTEXPR StructureType structureType =
+      StructureType::eImportMemoryBufferCollectionFUCHSIAX;
+
+#if !defined(VULKAN_HPP_NO_STRUCT_CONSTRUCTORS)
+  VULKAN_HPP_CONSTEXPR ImportMemoryBufferCollectionFUCHSIAX(
+      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection_ = {},
+      uint32_t index_ = {}) VULKAN_HPP_NOEXCEPT : collection(collection_),
+                                                  index(index_) {}
+
+  VULKAN_HPP_CONSTEXPR ImportMemoryBufferCollectionFUCHSIAX(
+      ImportMemoryBufferCollectionFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT = default;
+
+  ImportMemoryBufferCollectionFUCHSIAX(
+      VkImportMemoryBufferCollectionFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT
+      : ImportMemoryBufferCollectionFUCHSIAX(
+            *reinterpret_cast<ImportMemoryBufferCollectionFUCHSIAX const *>(
+                &rhs)) {}
+#endif /*VULKAN_HPP_NO_STRUCT_CONSTRUCTORS*/
+
+  VULKAN_HPP_CONSTEXPR_14 ImportMemoryBufferCollectionFUCHSIAX &
+  operator=(ImportMemoryBufferCollectionFUCHSIAX const &rhs)
+      VULKAN_HPP_NOEXCEPT = default;
+
+  ImportMemoryBufferCollectionFUCHSIAX &operator=(
+      VkImportMemoryBufferCollectionFUCHSIAX const &rhs) VULKAN_HPP_NOEXCEPT {
+    *this = *reinterpret_cast<
+        VULKAN_HPP_NAMESPACE::ImportMemoryBufferCollectionFUCHSIAX const *>(
+        &rhs);
+    return *this;
+  }
+
+  ImportMemoryBufferCollectionFUCHSIAX &
+  setPNext(const void *pNext_) VULKAN_HPP_NOEXCEPT {
+    pNext = pNext_;
+    return *this;
+  }
+
+  ImportMemoryBufferCollectionFUCHSIAX &
+  setCollection(VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection_)
+      VULKAN_HPP_NOEXCEPT {
+    collection = collection_;
+    return *this;
+  }
+
+  ImportMemoryBufferCollectionFUCHSIAX &
+  setIndex(uint32_t index_) VULKAN_HPP_NOEXCEPT {
+    index = index_;
+    return *this;
+  }
+
+  operator VkImportMemoryBufferCollectionFUCHSIAX const &() const
+      VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<const VkImportMemoryBufferCollectionFUCHSIAX *>(
+        this);
+  }
+
+  operator VkImportMemoryBufferCollectionFUCHSIAX &() VULKAN_HPP_NOEXCEPT {
+    return *reinterpret_cast<VkImportMemoryBufferCollectionFUCHSIAX *>(this);
+  }
+
+#if defined(VULKAN_HPP_HAS_SPACESHIP_OPERATOR)
+  auto
+  operator<=>(ImportMemoryBufferCollectionFUCHSIAX const &) const = default;
+#else
+  bool operator==(ImportMemoryBufferCollectionFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return (sType == rhs.sType) && (pNext == rhs.pNext) &&
+           (collection == rhs.collection) && (index == rhs.index);
+  }
+
+  bool operator!=(ImportMemoryBufferCollectionFUCHSIAX const &rhs) const
+      VULKAN_HPP_NOEXCEPT {
+    return !operator==(rhs);
+  }
+#endif
+
+public:
+  VULKAN_HPP_NAMESPACE::StructureType sType =
+      StructureType::eImportMemoryBufferCollectionFUCHSIAX;
+  const void *pNext = {};
+  VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection = {};
+  uint32_t index = {};
+};
+static_assert(sizeof(ImportMemoryBufferCollectionFUCHSIAX) ==
+                  sizeof(VkImportMemoryBufferCollectionFUCHSIAX),
+              "struct and wrapper have different size!");
+static_assert(
+    std::is_standard_layout<ImportMemoryBufferCollectionFUCHSIAX>::value,
+    "struct wrapper is not a standard layout!");
+
+template <>
+struct CppType<StructureType,
+               StructureType::eImportMemoryBufferCollectionFUCHSIAX> {
+  using Type = ImportMemoryBufferCollectionFUCHSIAX;
 };
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
@@ -99036,9 +100836,13 @@ public:
               eDebugReportCallbackEXT;
 
 public:
-  VULKAN_HPP_CONSTEXPR DebugReportCallbackEXT() = default;
+  VULKAN_HPP_CONSTEXPR DebugReportCallbackEXT() VULKAN_HPP_NOEXCEPT
+      : m_debugReportCallbackEXT(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_CONSTEXPR
-  DebugReportCallbackEXT(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  DebugReportCallbackEXT(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_debugReportCallbackEXT(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT DebugReportCallbackEXT(
       VkDebugReportCallbackEXT debugReportCallbackEXT) VULKAN_HPP_NOEXCEPT
       : m_debugReportCallbackEXT(debugReportCallbackEXT) {}
@@ -99052,7 +100856,7 @@ public:
 #endif
 
   DebugReportCallbackEXT &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_debugReportCallbackEXT = {};
+    m_debugReportCallbackEXT = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -99086,7 +100890,7 @@ public:
   }
 
 private:
-  VkDebugReportCallbackEXT m_debugReportCallbackEXT = {};
+  VkDebugReportCallbackEXT m_debugReportCallbackEXT;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::DebugReportCallbackEXT) ==
                   sizeof(VkDebugReportCallbackEXT),
@@ -99128,9 +100932,13 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eUnknown;
 
 public:
-  VULKAN_HPP_CONSTEXPR DebugUtilsMessengerEXT() = default;
+  VULKAN_HPP_CONSTEXPR DebugUtilsMessengerEXT() VULKAN_HPP_NOEXCEPT
+      : m_debugUtilsMessengerEXT(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_CONSTEXPR
-  DebugUtilsMessengerEXT(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  DebugUtilsMessengerEXT(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_debugUtilsMessengerEXT(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT DebugUtilsMessengerEXT(
       VkDebugUtilsMessengerEXT debugUtilsMessengerEXT) VULKAN_HPP_NOEXCEPT
       : m_debugUtilsMessengerEXT(debugUtilsMessengerEXT) {}
@@ -99144,7 +100952,7 @@ public:
 #endif
 
   DebugUtilsMessengerEXT &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_debugUtilsMessengerEXT = {};
+    m_debugUtilsMessengerEXT = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -99178,7 +100986,7 @@ public:
   }
 
 private:
-  VkDebugUtilsMessengerEXT m_debugUtilsMessengerEXT = {};
+  VkDebugUtilsMessengerEXT m_debugUtilsMessengerEXT;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::DebugUtilsMessengerEXT) ==
                   sizeof(VkDebugUtilsMessengerEXT),
@@ -99237,8 +101045,12 @@ public:
           VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eInstance;
 
 public:
-  VULKAN_HPP_CONSTEXPR Instance() = default;
-  VULKAN_HPP_CONSTEXPR Instance(std::nullptr_t) VULKAN_HPP_NOEXCEPT {}
+  VULKAN_HPP_CONSTEXPR Instance() VULKAN_HPP_NOEXCEPT
+      : m_instance(VK_NULL_HANDLE) {}
+
+  VULKAN_HPP_CONSTEXPR Instance(std::nullptr_t) VULKAN_HPP_NOEXCEPT
+      : m_instance(VK_NULL_HANDLE) {}
+
   VULKAN_HPP_TYPESAFE_EXPLICIT Instance(VkInstance instance) VULKAN_HPP_NOEXCEPT
       : m_instance(instance) {}
 
@@ -99250,7 +101062,7 @@ public:
 #endif
 
   Instance &operator=(std::nullptr_t) VULKAN_HPP_NOEXCEPT {
-    m_instance = {};
+    m_instance = VK_NULL_HANDLE;
     return *this;
   }
 
@@ -100049,7 +101861,7 @@ public:
   }
 
 private:
-  VkInstance m_instance = {};
+  VkInstance m_instance;
 };
 static_assert(sizeof(VULKAN_HPP_NAMESPACE::Instance) == sizeof(VkInstance),
               "handle and wrapper have different size!");
@@ -104084,6 +105896,75 @@ VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
 #endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+template <typename Dispatch>
+VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE Result
+Device::createBufferCollectionFUCHSIAX(
+    const VULKAN_HPP_NAMESPACE::BufferCollectionCreateInfoFUCHSIAX *pImportInfo,
+    const VULKAN_HPP_NAMESPACE::AllocationCallbacks *pAllocator,
+    VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX *pCollection,
+    Dispatch const &d) const VULKAN_HPP_NOEXCEPT {
+  return static_cast<Result>(d.vkCreateBufferCollectionFUCHSIAX(
+      m_device,
+      reinterpret_cast<const VkBufferCollectionCreateInfoFUCHSIAX *>(
+          pImportInfo),
+      reinterpret_cast<const VkAllocationCallbacks *>(pAllocator),
+      reinterpret_cast<VkBufferCollectionFUCHSIAX *>(pCollection)));
+}
+
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+template <typename Dispatch>
+VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
+    typename ResultValueType<
+        VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX>::type
+    Device::createBufferCollectionFUCHSIAX(
+        const BufferCollectionCreateInfoFUCHSIAX &importInfo,
+        Optional<const AllocationCallbacks> allocator,
+        Dispatch const &d) const {
+  VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection;
+  Result result = static_cast<Result>(d.vkCreateBufferCollectionFUCHSIAX(
+      m_device,
+      reinterpret_cast<const VkBufferCollectionCreateInfoFUCHSIAX *>(
+          &importInfo),
+      reinterpret_cast<const VkAllocationCallbacks *>(
+          static_cast<const VULKAN_HPP_NAMESPACE::AllocationCallbacks *>(
+              allocator)),
+      reinterpret_cast<VkBufferCollectionFUCHSIAX *>(&collection)));
+  return createResultValue(result, collection,
+                           VULKAN_HPP_NAMESPACE_STRING
+                           "::Device::createBufferCollectionFUCHSIAX");
+}
+
+#ifndef VULKAN_HPP_NO_SMART_HANDLE
+template <typename Dispatch>
+VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
+    typename ResultValueType<UniqueHandle<
+        VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX, Dispatch>>::type
+    Device::createBufferCollectionFUCHSIAXUnique(
+        const BufferCollectionCreateInfoFUCHSIAX &importInfo,
+        Optional<const AllocationCallbacks> allocator,
+        Dispatch const &d) const {
+  VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection;
+  Result result = static_cast<Result>(d.vkCreateBufferCollectionFUCHSIAX(
+      m_device,
+      reinterpret_cast<const VkBufferCollectionCreateInfoFUCHSIAX *>(
+          &importInfo),
+      reinterpret_cast<const VkAllocationCallbacks *>(
+          static_cast<const VULKAN_HPP_NAMESPACE::AllocationCallbacks *>(
+              allocator)),
+      reinterpret_cast<VkBufferCollectionFUCHSIAX *>(&collection)));
+  ObjectDestroy<Device, Dispatch> deleter(*this, allocator, d);
+  return createResultValue<VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX,
+                           Dispatch>(
+      result, collection,
+      VULKAN_HPP_NAMESPACE_STRING
+      "::Device::createBufferCollectionFUCHSIAXUnique",
+      deleter);
+}
+#endif /*VULKAN_HPP_NO_SMART_HANDLE*/
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
 template <typename Dispatch>
 VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE Result Device::createBufferView(
     const VULKAN_HPP_NAMESPACE::BufferViewCreateInfo *pCreateInfo,
@@ -106883,6 +108764,58 @@ Device::destroy(VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIA collection,
 #endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+template <typename Dispatch>
+VULKAN_HPP_INLINE void Device::destroyBufferCollectionFUCHSIAX(
+    VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+    const VULKAN_HPP_NAMESPACE::AllocationCallbacks *pAllocator,
+    Dispatch const &d) const VULKAN_HPP_NOEXCEPT {
+  d.vkDestroyBufferCollectionFUCHSIAX(
+      m_device, static_cast<VkBufferCollectionFUCHSIAX>(collection),
+      reinterpret_cast<const VkAllocationCallbacks *>(pAllocator));
+}
+
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+template <typename Dispatch>
+VULKAN_HPP_INLINE void Device::destroyBufferCollectionFUCHSIAX(
+    VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+    Optional<const AllocationCallbacks> allocator,
+    Dispatch const &d) const VULKAN_HPP_NOEXCEPT {
+  d.vkDestroyBufferCollectionFUCHSIAX(
+      m_device, static_cast<VkBufferCollectionFUCHSIAX>(collection),
+      reinterpret_cast<const VkAllocationCallbacks *>(
+          static_cast<const VULKAN_HPP_NAMESPACE::AllocationCallbacks *>(
+              allocator)));
+}
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+template <typename Dispatch>
+VULKAN_HPP_INLINE void
+Device::destroy(VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+                const VULKAN_HPP_NAMESPACE::AllocationCallbacks *pAllocator,
+                Dispatch const &d) const VULKAN_HPP_NOEXCEPT {
+  d.vkDestroyBufferCollectionFUCHSIAX(
+      m_device, static_cast<VkBufferCollectionFUCHSIAX>(collection),
+      reinterpret_cast<const VkAllocationCallbacks *>(pAllocator));
+}
+
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+template <typename Dispatch>
+VULKAN_HPP_INLINE void
+Device::destroy(VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+                Optional<const AllocationCallbacks> allocator,
+                Dispatch const &d) const VULKAN_HPP_NOEXCEPT {
+  d.vkDestroyBufferCollectionFUCHSIAX(
+      m_device, static_cast<VkBufferCollectionFUCHSIAX>(collection),
+      reinterpret_cast<const VkAllocationCallbacks *>(
+          static_cast<const VULKAN_HPP_NAMESPACE::AllocationCallbacks *>(
+              allocator)));
+}
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
 template <typename Dispatch>
 VULKAN_HPP_INLINE void Device::destroyBufferView(
     VULKAN_HPP_NAMESPACE::BufferView bufferView,
@@ -108579,6 +110512,39 @@ VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
 #if defined(VK_USE_PLATFORM_FUCHSIA)
 template <typename Dispatch>
 VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE Result
+Device::getBufferCollectionProperties2FUCHSIAX(
+    VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+    VULKAN_HPP_NAMESPACE::BufferCollectionProperties2FUCHSIAX *pProperties,
+    Dispatch const &d) const VULKAN_HPP_NOEXCEPT {
+  return static_cast<Result>(d.vkGetBufferCollectionProperties2FUCHSIAX(
+      m_device, static_cast<VkBufferCollectionFUCHSIAX>(collection),
+      reinterpret_cast<VkBufferCollectionProperties2FUCHSIAX *>(pProperties)));
+}
+
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+template <typename Dispatch>
+VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
+    typename ResultValueType<
+        VULKAN_HPP_NAMESPACE::BufferCollectionProperties2FUCHSIAX>::type
+    Device::getBufferCollectionProperties2FUCHSIAX(
+        VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+        Dispatch const &d) const {
+  VULKAN_HPP_NAMESPACE::BufferCollectionProperties2FUCHSIAX properties;
+  Result result =
+      static_cast<Result>(d.vkGetBufferCollectionProperties2FUCHSIAX(
+          m_device, static_cast<VkBufferCollectionFUCHSIAX>(collection),
+          reinterpret_cast<VkBufferCollectionProperties2FUCHSIAX *>(
+              &properties)));
+  return createResultValue(result, properties,
+                           VULKAN_HPP_NAMESPACE_STRING
+                           "::Device::getBufferCollectionProperties2FUCHSIAX");
+}
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+template <typename Dispatch>
+VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE Result
 Device::getBufferCollectionPropertiesFUCHSIA(
     VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIA collection,
     VULKAN_HPP_NAMESPACE::BufferCollectionPropertiesFUCHSIA *pProperties,
@@ -108603,6 +110569,37 @@ VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
   return createResultValue(result, properties,
                            VULKAN_HPP_NAMESPACE_STRING
                            "::Device::getBufferCollectionPropertiesFUCHSIA");
+}
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+template <typename Dispatch>
+VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE Result
+Device::getBufferCollectionPropertiesFUCHSIAX(
+    VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+    VULKAN_HPP_NAMESPACE::BufferCollectionPropertiesFUCHSIAX *pProperties,
+    Dispatch const &d) const VULKAN_HPP_NOEXCEPT {
+  return static_cast<Result>(d.vkGetBufferCollectionPropertiesFUCHSIAX(
+      m_device, static_cast<VkBufferCollectionFUCHSIAX>(collection),
+      reinterpret_cast<VkBufferCollectionPropertiesFUCHSIAX *>(pProperties)));
+}
+
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+template <typename Dispatch>
+VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
+    typename ResultValueType<
+        VULKAN_HPP_NAMESPACE::BufferCollectionPropertiesFUCHSIAX>::type
+    Device::getBufferCollectionPropertiesFUCHSIAX(
+        VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+        Dispatch const &d) const {
+  VULKAN_HPP_NAMESPACE::BufferCollectionPropertiesFUCHSIAX properties;
+  Result result = static_cast<Result>(d.vkGetBufferCollectionPropertiesFUCHSIAX(
+      m_device, static_cast<VkBufferCollectionFUCHSIAX>(collection),
+      reinterpret_cast<VkBufferCollectionPropertiesFUCHSIAX *>(&properties)));
+  return createResultValue(result, properties,
+                           VULKAN_HPP_NAMESPACE_STRING
+                           "::Device::getBufferCollectionPropertiesFUCHSIAX");
 }
 #endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
@@ -111735,7 +113732,7 @@ VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
         MemoryOpResultFUCHSIAAllocator &memoryOpResultFUCHSIAAllocator,
         Dispatch const &d) const {
   std::vector<MemoryOpResultFUCHSIA, MemoryOpResultFUCHSIAAllocator> opResults(
-      memoryRanges.size(), memoryOpResultFUCHSIAAllocator);
+      memoryRanges.size(), MemoryOpResultFUCHSIAAllocator);
   Result result = static_cast<Result>(d.vkModifyMemoryRangesFUCHSIA(
       m_device, static_cast<VkMemoryOpFlagsFUCHSIA>(op), memoryRanges.size(),
       reinterpret_cast<const VkMemoryRangeFUCHSIA *>(memoryRanges.data()),
@@ -111752,7 +113749,7 @@ VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
         VULKAN_HPP_NAMESPACE::MemoryOpFlagsFUCHSIA op,
         const VULKAN_HPP_NAMESPACE::MemoryRangeFUCHSIA &memoryRange,
         Dispatch const &d) const {
-  MemoryOpResultFUCHSIA opResult;
+  typename ResultValueType<MemoryOpResultFUCHSIA>::type opResult;
   Result result = static_cast<Result>(d.vkModifyMemoryRangesFUCHSIA(
       m_device, static_cast<VkMemoryOpFlagsFUCHSIA>(op), 1,
       reinterpret_cast<const VkMemoryRangeFUCHSIA *>(&memoryRange),
@@ -112097,6 +114094,40 @@ VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
 #if defined(VK_USE_PLATFORM_FUCHSIA)
 template <typename Dispatch>
 VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE Result
+Device::setBufferCollectionBufferConstraintsFUCHSIAX(
+    VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+    const VULKAN_HPP_NAMESPACE::BufferConstraintsInfoFUCHSIAX
+        *pBufferConstraintsInfo,
+    Dispatch const &d) const VULKAN_HPP_NOEXCEPT {
+  return static_cast<Result>(d.vkSetBufferCollectionBufferConstraintsFUCHSIAX(
+      m_device, static_cast<VkBufferCollectionFUCHSIAX>(collection),
+      reinterpret_cast<const VkBufferConstraintsInfoFUCHSIAX *>(
+          pBufferConstraintsInfo)));
+}
+
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+template <typename Dispatch>
+VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
+    typename ResultValueType<void>::type
+    Device::setBufferCollectionBufferConstraintsFUCHSIAX(
+        VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+        const BufferConstraintsInfoFUCHSIAX &bufferConstraintsInfo,
+        Dispatch const &d) const {
+  Result result =
+      static_cast<Result>(d.vkSetBufferCollectionBufferConstraintsFUCHSIAX(
+          m_device, static_cast<VkBufferCollectionFUCHSIAX>(collection),
+          reinterpret_cast<const VkBufferConstraintsInfoFUCHSIAX *>(
+              &bufferConstraintsInfo)));
+  return createResultValue(
+      result, VULKAN_HPP_NAMESPACE_STRING
+      "::Device::setBufferCollectionBufferConstraintsFUCHSIAX");
+}
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+template <typename Dispatch>
+VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE Result
 Device::setBufferCollectionConstraintsFUCHSIA(
     VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIA collection,
     const VULKAN_HPP_NAMESPACE::ImageCreateInfo *pImageInfo,
@@ -112118,6 +114149,35 @@ VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
       reinterpret_cast<const VkImageCreateInfo *>(&imageInfo)));
   return createResultValue(result, VULKAN_HPP_NAMESPACE_STRING
                            "::Device::setBufferCollectionConstraintsFUCHSIA");
+}
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+template <typename Dispatch>
+VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE Result
+Device::setBufferCollectionConstraintsFUCHSIAX(
+    VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+    const VULKAN_HPP_NAMESPACE::ImageCreateInfo *pImageInfo,
+    Dispatch const &d) const VULKAN_HPP_NOEXCEPT {
+  return static_cast<Result>(d.vkSetBufferCollectionConstraintsFUCHSIAX(
+      m_device, static_cast<VkBufferCollectionFUCHSIAX>(collection),
+      reinterpret_cast<const VkImageCreateInfo *>(pImageInfo)));
+}
+
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+template <typename Dispatch>
+VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
+    typename ResultValueType<void>::type
+    Device::setBufferCollectionConstraintsFUCHSIAX(
+        VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+        const ImageCreateInfo &imageInfo, Dispatch const &d) const {
+  Result result =
+      static_cast<Result>(d.vkSetBufferCollectionConstraintsFUCHSIAX(
+          m_device, static_cast<VkBufferCollectionFUCHSIAX>(collection),
+          reinterpret_cast<const VkImageCreateInfo *>(&imageInfo)));
+  return createResultValue(result, VULKAN_HPP_NAMESPACE_STRING
+                           "::Device::setBufferCollectionConstraintsFUCHSIAX");
 }
 #endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
@@ -112152,6 +114212,40 @@ VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
   return createResultValue(
       result, VULKAN_HPP_NAMESPACE_STRING
       "::Device::setBufferCollectionImageConstraintsFUCHSIA");
+}
+#endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+template <typename Dispatch>
+VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE Result
+Device::setBufferCollectionImageConstraintsFUCHSIAX(
+    VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+    const VULKAN_HPP_NAMESPACE::ImageConstraintsInfoFUCHSIAX
+        *pImageConstraintsInfo,
+    Dispatch const &d) const VULKAN_HPP_NOEXCEPT {
+  return static_cast<Result>(d.vkSetBufferCollectionImageConstraintsFUCHSIAX(
+      m_device, static_cast<VkBufferCollectionFUCHSIAX>(collection),
+      reinterpret_cast<const VkImageConstraintsInfoFUCHSIAX *>(
+          pImageConstraintsInfo)));
+}
+
+#ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
+template <typename Dispatch>
+VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
+    typename ResultValueType<void>::type
+    Device::setBufferCollectionImageConstraintsFUCHSIAX(
+        VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX collection,
+        const ImageConstraintsInfoFUCHSIAX &imageConstraintsInfo,
+        Dispatch const &d) const {
+  Result result =
+      static_cast<Result>(d.vkSetBufferCollectionImageConstraintsFUCHSIAX(
+          m_device, static_cast<VkBufferCollectionFUCHSIAX>(collection),
+          reinterpret_cast<const VkImageConstraintsInfoFUCHSIAX *>(
+              &imageConstraintsInfo)));
+  return createResultValue(
+      result, VULKAN_HPP_NAMESPACE_STRING
+      "::Device::setBufferCollectionImageConstraintsFUCHSIAX");
 }
 #endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
@@ -118147,7 +120241,20 @@ struct StructExtends<BufferCollectionBufferCreateInfoFUCHSIA,
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 #if defined(VK_USE_PLATFORM_FUCHSIA)
 template <>
+struct StructExtends<BufferCollectionBufferCreateInfoFUCHSIAX,
+                     BufferCreateInfo> {
+  enum { value = true };
+};
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+template <>
 struct StructExtends<BufferCollectionImageCreateInfoFUCHSIA, ImageCreateInfo> {
+  enum { value = true };
+};
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+template <>
+struct StructExtends<BufferCollectionImageCreateInfoFUCHSIAX, ImageCreateInfo> {
   enum { value = true };
 };
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
@@ -118426,6 +120533,12 @@ struct StructExtends<ImportAndroidHardwareBufferInfoANDROID,
 #if defined(VK_USE_PLATFORM_FUCHSIA)
 template <>
 struct StructExtends<ImportMemoryBufferCollectionFUCHSIA, MemoryAllocateInfo> {
+  enum { value = true };
+};
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+template <>
+struct StructExtends<ImportMemoryBufferCollectionFUCHSIAX, MemoryAllocateInfo> {
   enum { value = true };
 };
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
@@ -120189,6 +122302,11 @@ public:
 #else
   PFN_dummy placeholder_dont_call_vkCreateBufferCollectionFUCHSIA = 0;
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  PFN_vkCreateBufferCollectionFUCHSIAX vkCreateBufferCollectionFUCHSIAX = 0;
+#else
+  PFN_dummy placeholder_dont_call_vkCreateBufferCollectionFUCHSIAX = 0;
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
   PFN_vkCreateBufferView vkCreateBufferView = 0;
   PFN_vkCreateCommandPool vkCreateCommandPool = 0;
   PFN_vkCreateComputePipelines vkCreateComputePipelines = 0;
@@ -120301,6 +122419,11 @@ public:
 #else
   PFN_dummy placeholder_dont_call_vkDestroyBufferCollectionFUCHSIA = 0;
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  PFN_vkDestroyBufferCollectionFUCHSIAX vkDestroyBufferCollectionFUCHSIAX = 0;
+#else
+  PFN_dummy placeholder_dont_call_vkDestroyBufferCollectionFUCHSIAX = 0;
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
   PFN_vkDestroyBufferView vkDestroyBufferView = 0;
   PFN_vkDestroyCommandPool vkDestroyCommandPool = 0;
   PFN_vkDestroyDebugReportCallbackEXT vkDestroyDebugReportCallbackEXT = 0;
@@ -120373,10 +122496,22 @@ public:
   PFN_dummy placeholder_dont_call_vkGetBufferCollectionProperties2FUCHSIA = 0;
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 #if defined(VK_USE_PLATFORM_FUCHSIA)
+  PFN_vkGetBufferCollectionProperties2FUCHSIAX
+      vkGetBufferCollectionProperties2FUCHSIAX = 0;
+#else
+  PFN_dummy placeholder_dont_call_vkGetBufferCollectionProperties2FUCHSIAX = 0;
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
   PFN_vkGetBufferCollectionPropertiesFUCHSIA
       vkGetBufferCollectionPropertiesFUCHSIA = 0;
 #else
   PFN_dummy placeholder_dont_call_vkGetBufferCollectionPropertiesFUCHSIA = 0;
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  PFN_vkGetBufferCollectionPropertiesFUCHSIAX
+      vkGetBufferCollectionPropertiesFUCHSIAX = 0;
+#else
+  PFN_dummy placeholder_dont_call_vkGetBufferCollectionPropertiesFUCHSIAX = 0;
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
   PFN_vkGetBufferDeviceAddressEXT vkGetBufferDeviceAddressEXT = 0;
   PFN_vkGetBufferDeviceAddressKHR vkGetBufferDeviceAddressKHR = 0;
@@ -120737,10 +122872,23 @@ public:
       placeholder_dont_call_vkSetBufferCollectionBufferConstraintsFUCHSIA = 0;
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 #if defined(VK_USE_PLATFORM_FUCHSIA)
+  PFN_vkSetBufferCollectionBufferConstraintsFUCHSIAX
+      vkSetBufferCollectionBufferConstraintsFUCHSIAX = 0;
+#else
+  PFN_dummy
+      placeholder_dont_call_vkSetBufferCollectionBufferConstraintsFUCHSIAX = 0;
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
   PFN_vkSetBufferCollectionConstraintsFUCHSIA
       vkSetBufferCollectionConstraintsFUCHSIA = 0;
 #else
   PFN_dummy placeholder_dont_call_vkSetBufferCollectionConstraintsFUCHSIA = 0;
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  PFN_vkSetBufferCollectionConstraintsFUCHSIAX
+      vkSetBufferCollectionConstraintsFUCHSIAX = 0;
+#else
+  PFN_dummy placeholder_dont_call_vkSetBufferCollectionConstraintsFUCHSIAX = 0;
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 #if defined(VK_USE_PLATFORM_FUCHSIA)
   PFN_vkSetBufferCollectionImageConstraintsFUCHSIA
@@ -120748,6 +122896,13 @@ public:
 #else
   PFN_dummy placeholder_dont_call_vkSetBufferCollectionImageConstraintsFUCHSIA =
       0;
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+  PFN_vkSetBufferCollectionImageConstraintsFUCHSIAX
+      vkSetBufferCollectionImageConstraintsFUCHSIAX = 0;
+#else
+  PFN_dummy
+      placeholder_dont_call_vkSetBufferCollectionImageConstraintsFUCHSIAX = 0;
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
   PFN_vkSetDebugUtilsObjectNameEXT vkSetDebugUtilsObjectNameEXT = 0;
   PFN_vkSetDebugUtilsObjectTagEXT vkSetDebugUtilsObjectTagEXT = 0;
@@ -120837,14 +122992,14 @@ public:
   // This interface does not require a linked vulkan library.
   DispatchLoaderDynamic(
       VkInstance instance, PFN_vkGetInstanceProcAddr getInstanceProcAddr,
-      VkDevice device = {},
+      VkDevice device = VK_NULL_HANDLE,
       PFN_vkGetDeviceProcAddr getDeviceProcAddr = nullptr) VULKAN_HPP_NOEXCEPT {
     init(instance, getInstanceProcAddr, device, getDeviceProcAddr);
   }
 
   // This interface does not require a linked vulkan library.
   void init(VkInstance instance, PFN_vkGetInstanceProcAddr getInstanceProcAddr,
-            VkDevice device = {},
+            VkDevice device = VK_NULL_HANDLE,
             PFN_vkGetDeviceProcAddr /*getDeviceProcAddr*/ = nullptr)
       VULKAN_HPP_NOEXCEPT {
     VULKAN_HPP_ASSERT(instance && getInstanceProcAddr);
@@ -121556,6 +123711,10 @@ public:
     vkCreateBufferCollectionFUCHSIA = PFN_vkCreateBufferCollectionFUCHSIA(
         vkGetInstanceProcAddr(instance, "vkCreateBufferCollectionFUCHSIA"));
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+    vkCreateBufferCollectionFUCHSIAX = PFN_vkCreateBufferCollectionFUCHSIAX(
+        vkGetInstanceProcAddr(instance, "vkCreateBufferCollectionFUCHSIAX"));
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
     vkCreateBufferView = PFN_vkCreateBufferView(
         vkGetInstanceProcAddr(instance, "vkCreateBufferView"));
     vkCreateCommandPool = PFN_vkCreateCommandPool(
@@ -121642,6 +123801,10 @@ public:
 #if defined(VK_USE_PLATFORM_FUCHSIA)
     vkDestroyBufferCollectionFUCHSIA = PFN_vkDestroyBufferCollectionFUCHSIA(
         vkGetInstanceProcAddr(instance, "vkDestroyBufferCollectionFUCHSIA"));
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+    vkDestroyBufferCollectionFUCHSIAX = PFN_vkDestroyBufferCollectionFUCHSIAX(
+        vkGetInstanceProcAddr(instance, "vkDestroyBufferCollectionFUCHSIAX"));
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
     vkDestroyBufferView = PFN_vkDestroyBufferView(
         vkGetInstanceProcAddr(instance, "vkDestroyBufferView"));
@@ -121739,9 +123902,19 @@ public:
             instance, "vkGetBufferCollectionProperties2FUCHSIA"));
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 #if defined(VK_USE_PLATFORM_FUCHSIA)
+    vkGetBufferCollectionProperties2FUCHSIAX =
+        PFN_vkGetBufferCollectionProperties2FUCHSIAX(vkGetInstanceProcAddr(
+            instance, "vkGetBufferCollectionProperties2FUCHSIAX"));
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
     vkGetBufferCollectionPropertiesFUCHSIA =
         PFN_vkGetBufferCollectionPropertiesFUCHSIA(vkGetInstanceProcAddr(
             instance, "vkGetBufferCollectionPropertiesFUCHSIA"));
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+    vkGetBufferCollectionPropertiesFUCHSIAX =
+        PFN_vkGetBufferCollectionPropertiesFUCHSIAX(vkGetInstanceProcAddr(
+            instance, "vkGetBufferCollectionPropertiesFUCHSIAX"));
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
     vkGetBufferDeviceAddressEXT = PFN_vkGetBufferDeviceAddressEXT(
         vkGetInstanceProcAddr(instance, "vkGetBufferDeviceAddressEXT"));
@@ -122051,14 +124224,30 @@ public:
             instance, "vkSetBufferCollectionBufferConstraintsFUCHSIA"));
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 #if defined(VK_USE_PLATFORM_FUCHSIA)
+    vkSetBufferCollectionBufferConstraintsFUCHSIAX =
+        PFN_vkSetBufferCollectionBufferConstraintsFUCHSIAX(
+            vkGetInstanceProcAddr(
+                instance, "vkSetBufferCollectionBufferConstraintsFUCHSIAX"));
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
     vkSetBufferCollectionConstraintsFUCHSIA =
         PFN_vkSetBufferCollectionConstraintsFUCHSIA(vkGetInstanceProcAddr(
             instance, "vkSetBufferCollectionConstraintsFUCHSIA"));
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 #if defined(VK_USE_PLATFORM_FUCHSIA)
+    vkSetBufferCollectionConstraintsFUCHSIAX =
+        PFN_vkSetBufferCollectionConstraintsFUCHSIAX(vkGetInstanceProcAddr(
+            instance, "vkSetBufferCollectionConstraintsFUCHSIAX"));
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
     vkSetBufferCollectionImageConstraintsFUCHSIA =
         PFN_vkSetBufferCollectionImageConstraintsFUCHSIA(vkGetInstanceProcAddr(
             instance, "vkSetBufferCollectionImageConstraintsFUCHSIA"));
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+    vkSetBufferCollectionImageConstraintsFUCHSIAX =
+        PFN_vkSetBufferCollectionImageConstraintsFUCHSIAX(vkGetInstanceProcAddr(
+            instance, "vkSetBufferCollectionImageConstraintsFUCHSIAX"));
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
     vkSetDebugUtilsObjectNameEXT = PFN_vkSetDebugUtilsObjectNameEXT(
         vkGetInstanceProcAddr(instance, "vkSetDebugUtilsObjectNameEXT"));
@@ -122475,6 +124664,10 @@ public:
     vkCreateBufferCollectionFUCHSIA = PFN_vkCreateBufferCollectionFUCHSIA(
         vkGetDeviceProcAddr(device, "vkCreateBufferCollectionFUCHSIA"));
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+    vkCreateBufferCollectionFUCHSIAX = PFN_vkCreateBufferCollectionFUCHSIAX(
+        vkGetDeviceProcAddr(device, "vkCreateBufferCollectionFUCHSIAX"));
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
     vkCreateBufferView = PFN_vkCreateBufferView(
         vkGetDeviceProcAddr(device, "vkCreateBufferView"));
     vkCreateCommandPool = PFN_vkCreateCommandPool(
@@ -122561,6 +124754,10 @@ public:
 #if defined(VK_USE_PLATFORM_FUCHSIA)
     vkDestroyBufferCollectionFUCHSIA = PFN_vkDestroyBufferCollectionFUCHSIA(
         vkGetDeviceProcAddr(device, "vkDestroyBufferCollectionFUCHSIA"));
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+    vkDestroyBufferCollectionFUCHSIAX = PFN_vkDestroyBufferCollectionFUCHSIAX(
+        vkGetDeviceProcAddr(device, "vkDestroyBufferCollectionFUCHSIAX"));
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
     vkDestroyBufferView = PFN_vkDestroyBufferView(
         vkGetDeviceProcAddr(device, "vkDestroyBufferView"));
@@ -122657,9 +124854,19 @@ public:
             device, "vkGetBufferCollectionProperties2FUCHSIA"));
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 #if defined(VK_USE_PLATFORM_FUCHSIA)
+    vkGetBufferCollectionProperties2FUCHSIAX =
+        PFN_vkGetBufferCollectionProperties2FUCHSIAX(vkGetDeviceProcAddr(
+            device, "vkGetBufferCollectionProperties2FUCHSIAX"));
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
     vkGetBufferCollectionPropertiesFUCHSIA =
         PFN_vkGetBufferCollectionPropertiesFUCHSIA(vkGetDeviceProcAddr(
             device, "vkGetBufferCollectionPropertiesFUCHSIA"));
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+    vkGetBufferCollectionPropertiesFUCHSIAX =
+        PFN_vkGetBufferCollectionPropertiesFUCHSIAX(vkGetDeviceProcAddr(
+            device, "vkGetBufferCollectionPropertiesFUCHSIAX"));
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
     vkGetBufferDeviceAddressEXT = PFN_vkGetBufferDeviceAddressEXT(
         vkGetDeviceProcAddr(device, "vkGetBufferDeviceAddressEXT"));
@@ -122968,14 +125175,29 @@ public:
             device, "vkSetBufferCollectionBufferConstraintsFUCHSIA"));
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 #if defined(VK_USE_PLATFORM_FUCHSIA)
+    vkSetBufferCollectionBufferConstraintsFUCHSIAX =
+        PFN_vkSetBufferCollectionBufferConstraintsFUCHSIAX(vkGetDeviceProcAddr(
+            device, "vkSetBufferCollectionBufferConstraintsFUCHSIAX"));
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
     vkSetBufferCollectionConstraintsFUCHSIA =
         PFN_vkSetBufferCollectionConstraintsFUCHSIA(vkGetDeviceProcAddr(
             device, "vkSetBufferCollectionConstraintsFUCHSIA"));
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 #if defined(VK_USE_PLATFORM_FUCHSIA)
+    vkSetBufferCollectionConstraintsFUCHSIAX =
+        PFN_vkSetBufferCollectionConstraintsFUCHSIAX(vkGetDeviceProcAddr(
+            device, "vkSetBufferCollectionConstraintsFUCHSIAX"));
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
     vkSetBufferCollectionImageConstraintsFUCHSIA =
         PFN_vkSetBufferCollectionImageConstraintsFUCHSIA(vkGetDeviceProcAddr(
             device, "vkSetBufferCollectionImageConstraintsFUCHSIA"));
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+    vkSetBufferCollectionImageConstraintsFUCHSIAX =
+        PFN_vkSetBufferCollectionImageConstraintsFUCHSIAX(vkGetDeviceProcAddr(
+            device, "vkSetBufferCollectionImageConstraintsFUCHSIAX"));
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
     vkSetDebugUtilsObjectNameEXT = PFN_vkSetDebugUtilsObjectNameEXT(
         vkGetDeviceProcAddr(device, "vkSetDebugUtilsObjectNameEXT"));
@@ -123068,6 +125290,17 @@ template <> struct hash<VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIA> {
                  &bufferCollectionFUCHSIA) const VULKAN_HPP_NOEXCEPT {
     return std::hash<VkBufferCollectionFUCHSIA>{}(
         static_cast<VkBufferCollectionFUCHSIA>(bufferCollectionFUCHSIA));
+  }
+};
+#endif /*VK_USE_PLATFORM_FUCHSIA*/
+
+#if defined(VK_USE_PLATFORM_FUCHSIA)
+template <> struct hash<VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX> {
+  std::size_t
+  operator()(VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX const
+                 &bufferCollectionFUCHSIAX) const VULKAN_HPP_NOEXCEPT {
+    return std::hash<VkBufferCollectionFUCHSIAX>{}(
+        static_cast<VkBufferCollectionFUCHSIAX>(bufferCollectionFUCHSIAX));
   }
 };
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
