@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb6ea5a_c7095d10",
+        "filename": "registry/vk.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 15342,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2021-05-20T20:23:33Z",
+      "side": 1,
+      "message": "I somehow missed this, but why did you call this VK_FUCHSIA_buffer_collection_x? It should be VK_FUCHSIAX_buffer_collection.",
+      "revId": "a18ea172f30069ace4814d7d752c0f163b12ac94",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
