@@ -16,6 +16,24 @@
       "message": "\u003e Patch Set 5:\n\u003e \n\u003e The hpp generator requires a separate vendor tag (FUCHSIAX in this case) to be defined for the extension if named VK_FUCHSIAX_...\n\nWould that cause it a problem? It seems like that might fix the issues with long names like eVkImageConstraintsInfoCpuReadRarelyFuchsiax that you mentioned.",
       "revId": "96ae2991b1354bc00b73e8fc6dd68dfe94fe2b03",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e65034_2a845269",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31884
+      },
+      "writtenOn": "2021-05-20T20:50:08Z",
+      "side": 1,
+      "message": "I tried that very solution yesterday and it didn\u0027t fix the long enum name problem.  Best guess is that given that it doesn\u0027t solve that problem, it seemed the most architecturally conformant (although less name conformant) to use the _x suffix rather than the FUCHSIAX extension name.  Seems to me that declaring a separate vendor name may cause other unforeseen problems in the ecosystem.",
+      "parentUuid": "003f46bf_0bc9eb48",
+      "revId": "96ae2991b1354bc00b73e8fc6dd68dfe94fe2b03",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
