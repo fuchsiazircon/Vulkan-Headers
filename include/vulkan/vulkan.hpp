@@ -14211,36 +14211,26 @@ to_string(ImageFormatConstraintsFlagBitsFUCHSIAX) {
 
 enum class
     ImageConstraintsInfoFlagBitsFUCHSIAX : VkImageConstraintsInfoFlagsFUCHSIAX {
-      eVkImageConstraintsInfoCpuReadRarelyFuchsiax =
-          VK_IMAGE_CONSTRAINTS_INFO_CPU_READ_RARELY_FUCHSIAX,
-      eVkImageConstraintsInfoCpuReadOftenFuchsiax =
-          VK_IMAGE_CONSTRAINTS_INFO_CPU_READ_OFTEN_FUCHSIAX,
-      eVkImageConstraintsInfoCpuWriteRarelyFuchsiax =
-          VK_IMAGE_CONSTRAINTS_INFO_CPU_WRITE_RARELY_FUCHSIAX,
-      eVkImageConstraintsInfoCpuWriteOftenFuchsiax =
-          VK_IMAGE_CONSTRAINTS_INFO_CPU_WRITE_OFTEN_FUCHSIAX,
-      eVkImageConstraintsInfoProtectedOptionalFuchsiax =
-          VK_IMAGE_CONSTRAINTS_INFO_PROTECTED_OPTIONAL_FUCHSIAX
+      eCpuReadRarely = VK_IMAGE_CONSTRAINTS_INFO_CPU_READ_RARELY_FUCHSIAX,
+      eCpuReadOften = VK_IMAGE_CONSTRAINTS_INFO_CPU_READ_OFTEN_FUCHSIAX,
+      eCpuWriteRarely = VK_IMAGE_CONSTRAINTS_INFO_CPU_WRITE_RARELY_FUCHSIAX,
+      eCpuWriteOften = VK_IMAGE_CONSTRAINTS_INFO_CPU_WRITE_OFTEN_FUCHSIAX,
+      eProtectedOptional = VK_IMAGE_CONSTRAINTS_INFO_PROTECTED_OPTIONAL_FUCHSIAX
     };
 
 VULKAN_HPP_INLINE std::string
 to_string(ImageConstraintsInfoFlagBitsFUCHSIAX value) {
   switch (value) {
-  case ImageConstraintsInfoFlagBitsFUCHSIAX::
-      eVkImageConstraintsInfoCpuReadRarelyFuchsiax:
-    return "VkImageConstraintsInfoCpuReadRarelyFuchsiax";
-  case ImageConstraintsInfoFlagBitsFUCHSIAX::
-      eVkImageConstraintsInfoCpuReadOftenFuchsiax:
-    return "VkImageConstraintsInfoCpuReadOftenFuchsiax";
-  case ImageConstraintsInfoFlagBitsFUCHSIAX::
-      eVkImageConstraintsInfoCpuWriteRarelyFuchsiax:
-    return "VkImageConstraintsInfoCpuWriteRarelyFuchsiax";
-  case ImageConstraintsInfoFlagBitsFUCHSIAX::
-      eVkImageConstraintsInfoCpuWriteOftenFuchsiax:
-    return "VkImageConstraintsInfoCpuWriteOftenFuchsiax";
-  case ImageConstraintsInfoFlagBitsFUCHSIAX::
-      eVkImageConstraintsInfoProtectedOptionalFuchsiax:
-    return "VkImageConstraintsInfoProtectedOptionalFuchsiax";
+  case ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuReadRarely:
+    return "CpuReadRarely";
+  case ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuReadOften:
+    return "CpuReadOften";
+  case ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuWriteRarely:
+    return "CpuWriteRarely";
+  case ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuWriteOften:
+    return "CpuWriteOften";
+  case ImageConstraintsInfoFlagBitsFUCHSIAX::eProtectedOptional:
+    return "ProtectedOptional";
   default:
     return "invalid ( " +
            VULKAN_HPP_NAMESPACE::toHexString(static_cast<uint32_t>(value)) +
@@ -19510,16 +19500,11 @@ using ImageConstraintsInfoFlagsFUCHSIAX =
 
 template <> struct FlagTraits<ImageConstraintsInfoFlagBitsFUCHSIAX> {
   enum : VkFlags {
-    allFlags = VkFlags(ImageConstraintsInfoFlagBitsFUCHSIAX::
-                           eVkImageConstraintsInfoCpuReadRarelyFuchsiax) |
-               VkFlags(ImageConstraintsInfoFlagBitsFUCHSIAX::
-                           eVkImageConstraintsInfoCpuReadOftenFuchsiax) |
-               VkFlags(ImageConstraintsInfoFlagBitsFUCHSIAX::
-                           eVkImageConstraintsInfoCpuWriteRarelyFuchsiax) |
-               VkFlags(ImageConstraintsInfoFlagBitsFUCHSIAX::
-                           eVkImageConstraintsInfoCpuWriteOftenFuchsiax) |
-               VkFlags(ImageConstraintsInfoFlagBitsFUCHSIAX::
-                           eVkImageConstraintsInfoProtectedOptionalFuchsiax)
+    allFlags = VkFlags(ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuReadRarely) |
+               VkFlags(ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuReadOften) |
+               VkFlags(ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuWriteRarely) |
+               VkFlags(ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuWriteOften) |
+               VkFlags(ImageConstraintsInfoFlagBitsFUCHSIAX::eProtectedOptional)
   };
 };
 
@@ -19552,21 +19537,16 @@ to_string(ImageConstraintsInfoFlagsFUCHSIAX value) {
     return "{}";
   std::string result;
 
-  if (value & ImageConstraintsInfoFlagBitsFUCHSIAX::
-                  eVkImageConstraintsInfoCpuReadRarelyFuchsiax)
-    result += "VkImageConstraintsInfoCpuReadRarelyFuchsiax | ";
-  if (value & ImageConstraintsInfoFlagBitsFUCHSIAX::
-                  eVkImageConstraintsInfoCpuReadOftenFuchsiax)
-    result += "VkImageConstraintsInfoCpuReadOftenFuchsiax | ";
-  if (value & ImageConstraintsInfoFlagBitsFUCHSIAX::
-                  eVkImageConstraintsInfoCpuWriteRarelyFuchsiax)
-    result += "VkImageConstraintsInfoCpuWriteRarelyFuchsiax | ";
-  if (value & ImageConstraintsInfoFlagBitsFUCHSIAX::
-                  eVkImageConstraintsInfoCpuWriteOftenFuchsiax)
-    result += "VkImageConstraintsInfoCpuWriteOftenFuchsiax | ";
-  if (value & ImageConstraintsInfoFlagBitsFUCHSIAX::
-                  eVkImageConstraintsInfoProtectedOptionalFuchsiax)
-    result += "VkImageConstraintsInfoProtectedOptionalFuchsiax | ";
+  if (value & ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuReadRarely)
+    result += "CpuReadRarely | ";
+  if (value & ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuReadOften)
+    result += "CpuReadOften | ";
+  if (value & ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuWriteRarely)
+    result += "CpuWriteRarely | ";
+  if (value & ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuWriteOften)
+    result += "CpuWriteOften | ";
+  if (value & ImageConstraintsInfoFlagBitsFUCHSIAX::eProtectedOptional)
+    result += "ProtectedOptional | ";
   return "{ " + result.substr(0, result.size() - 3) + " }";
 }
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
