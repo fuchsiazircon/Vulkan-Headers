@@ -19,8 +19,8 @@ vullkan_hpp_path=$2
 cd $vulkan_docs_path/xml
 cp -v $headers_path/registry/vk.xml .
 make
-cp -v ../gen/include/vulkan/vulkan_core.h $headers_path/include/vulkan
-cp -v ../gen/include/vulkan/vulkan_fuchsia.h $headers_path/include/vulkan
+cp -v ${vulkan_docs_path}/gen/include/vulkan/vulkan_core.h $headers_path/include/vulkan
+cp -v ${vulkan_docs_path}/gen/include/vulkan/vulkan_fuchsia.h $headers_path/include/vulkan
 
 cd $vullkan_hpp_path
 ./VulkanHppGenerator $headers_path/registry/vk.xml
