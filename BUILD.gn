@@ -24,6 +24,9 @@ config("vulkan_headers_config") {
   if (defined(vulkan_use_x11) && vulkan_use_x11) {
     defines = [ "VK_USE_PLATFORM_XCB_KHR" ]
   }
+  if (defined(vulkan_use_wayland) && vulkan_use_wayland) {
+    defines = [ "VK_USE_PLATFORM_WAYLAND_KHR" ]
+  }
   if (is_android) {
     defines = [ "VK_USE_PLATFORM_ANDROID_KHR" ]
   }
@@ -38,6 +41,10 @@ config("vulkan_headers_config") {
   }
 }
 
+config("no_nodiscard_warnings") {
+  defines = [ "VULKAN_HPP_NO_NODISCARD_WARNINGS" ]
+}
+
 # Vulkan headers only, no compiled sources.
 source_set("vulkan_headers") {
   sources = [
@@ -50,6 +57,11 @@ source_set("vulkan_headers") {
     "include/vulkan/vulkan_core.h",
     "include/vulkan/vulkan_screen.h",
   ]
-  public_configs = [ ":vulkan_headers_config" ]
+  public_configs = [
+    ":vulkan_headers_config",
+    ":no_nodiscard_warnings",
+  ]
+  if (defined(vulkan_use_wayland) && vulkan_use_wayland) {
+    public_deps = [ "//third_party/wayland:client" ]
+  }
 }
-
