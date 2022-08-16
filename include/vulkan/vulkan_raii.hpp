@@ -1090,24 +1090,6 @@ namespace VULKAN_HPP_NAMESPACE
 #  endif /*VK_USE_PLATFORM_FUCHSIA*/
 
 #  if defined( VK_USE_PLATFORM_FUCHSIA )
-        //=== VK_FUCHSIA_buffer_collection_x ===
-        vkCreateBufferCollectionFUCHSIAX =
-          PFN_vkCreateBufferCollectionFUCHSIAX( vkGetDeviceProcAddr( device, "vkCreateBufferCollectionFUCHSIAX" ) );
-        vkSetBufferCollectionConstraintsFUCHSIAX = PFN_vkSetBufferCollectionConstraintsFUCHSIAX(
-          vkGetDeviceProcAddr( device, "vkSetBufferCollectionConstraintsFUCHSIAX" ) );
-        vkSetBufferCollectionImageConstraintsFUCHSIAX = PFN_vkSetBufferCollectionImageConstraintsFUCHSIAX(
-          vkGetDeviceProcAddr( device, "vkSetBufferCollectionImageConstraintsFUCHSIAX" ) );
-        vkSetBufferCollectionBufferConstraintsFUCHSIAX = PFN_vkSetBufferCollectionBufferConstraintsFUCHSIAX(
-          vkGetDeviceProcAddr( device, "vkSetBufferCollectionBufferConstraintsFUCHSIAX" ) );
-        vkDestroyBufferCollectionFUCHSIAX =
-          PFN_vkDestroyBufferCollectionFUCHSIAX( vkGetDeviceProcAddr( device, "vkDestroyBufferCollectionFUCHSIAX" ) );
-        vkGetBufferCollectionPropertiesFUCHSIAX = PFN_vkGetBufferCollectionPropertiesFUCHSIAX(
-          vkGetDeviceProcAddr( device, "vkGetBufferCollectionPropertiesFUCHSIAX" ) );
-        vkGetBufferCollectionProperties2FUCHSIAX = PFN_vkGetBufferCollectionProperties2FUCHSIAX(
-          vkGetDeviceProcAddr( device, "vkGetBufferCollectionProperties2FUCHSIAX" ) );
-#  endif /*VK_USE_PLATFORM_FUCHSIA*/
-
-#  if defined( VK_USE_PLATFORM_FUCHSIA )
         //=== VK_FUCHSIA_compact_image ===
         vkTrimCompactImageDeviceMemoryFUCHSIA = PFN_vkTrimCompactImageDeviceMemoryFUCHSIA(
           vkGetDeviceProcAddr( device, "vkTrimCompactImageDeviceMemoryFUCHSIA" ) );
@@ -1916,25 +1898,6 @@ namespace VULKAN_HPP_NAMESPACE
 #  endif /*VK_USE_PLATFORM_FUCHSIA*/
 
 #  if defined( VK_USE_PLATFORM_FUCHSIA )
-      //=== VK_FUCHSIA_buffer_collection_x ===
-      PFN_vkCreateBufferCollectionFUCHSIAX               vkCreateBufferCollectionFUCHSIAX               = 0;
-      PFN_vkSetBufferCollectionConstraintsFUCHSIAX       vkSetBufferCollectionConstraintsFUCHSIAX       = 0;
-      PFN_vkSetBufferCollectionImageConstraintsFUCHSIAX  vkSetBufferCollectionImageConstraintsFUCHSIAX  = 0;
-      PFN_vkSetBufferCollectionBufferConstraintsFUCHSIAX vkSetBufferCollectionBufferConstraintsFUCHSIAX = 0;
-      PFN_vkDestroyBufferCollectionFUCHSIAX              vkDestroyBufferCollectionFUCHSIAX              = 0;
-      PFN_vkGetBufferCollectionPropertiesFUCHSIAX        vkGetBufferCollectionPropertiesFUCHSIAX        = 0;
-      PFN_vkGetBufferCollectionProperties2FUCHSIAX       vkGetBufferCollectionProperties2FUCHSIAX       = 0;
-#  else
-      PFN_dummy vkCreateBufferCollectionFUCHSIAX_placeholder                  = 0;
-      PFN_dummy vkSetBufferCollectionConstraintsFUCHSIAX_placeholder          = 0;
-      PFN_dummy vkSetBufferCollectionImageConstraintsFUCHSIAX_placeholder     = 0;
-      PFN_dummy vkSetBufferCollectionBufferConstraintsFUCHSIAX_placeholder    = 0;
-      PFN_dummy vkDestroyBufferCollectionFUCHSIAX_placeholder                 = 0;
-      PFN_dummy vkGetBufferCollectionPropertiesFUCHSIAX_placeholder           = 0;
-      PFN_dummy vkGetBufferCollectionProperties2FUCHSIAX_placeholder          = 0;
-#  endif /*VK_USE_PLATFORM_FUCHSIA*/
-
-#  if defined( VK_USE_PLATFORM_FUCHSIA )
       //=== VK_FUCHSIA_compact_image ===
       PFN_vkTrimCompactImageDeviceMemoryFUCHSIA vkTrimCompactImageDeviceMemoryFUCHSIA = 0;
 #  else
@@ -2363,11 +2326,6 @@ namespace VULKAN_HPP_NAMESPACE
 #  if defined( VK_USE_PLATFORM_FUCHSIA )
     //=== VK_FUCHSIA_buffer_collection ===
     class BufferCollectionFUCHSIA;
-#  endif /*VK_USE_PLATFORM_FUCHSIA*/
-
-#  if defined( VK_USE_PLATFORM_FUCHSIA )
-    //=== VK_FUCHSIA_buffer_collection_x ===
-    class BufferCollectionFUCHSIAX;
 #  endif /*VK_USE_PLATFORM_FUCHSIA*/
 
     //====================
@@ -3857,14 +3815,6 @@ namespace VULKAN_HPP_NAMESPACE
         VULKAN_HPP_NAMESPACE::Optional<const VULKAN_HPP_NAMESPACE::AllocationCallbacks> allocator = nullptr ) const;
 #  endif /*VK_USE_PLATFORM_FUCHSIA*/
 
-#  if defined( VK_USE_PLATFORM_FUCHSIA )
-      //=== VK_FUCHSIA_buffer_collection_x ===
-
-      VULKAN_HPP_NODISCARD VULKAN_HPP_RAII_NAMESPACE::BufferCollectionFUCHSIAX createBufferCollectionFUCHSIAX(
-        VULKAN_HPP_NAMESPACE::BufferCollectionCreateInfoFUCHSIAX const &                importInfo,
-        VULKAN_HPP_NAMESPACE::Optional<const VULKAN_HPP_NAMESPACE::AllocationCallbacks> allocator = nullptr ) const;
-#  endif /*VK_USE_PLATFORM_FUCHSIA*/
-
       //=== VK_NV_external_memory_rdma ===
 
       VULKAN_HPP_NODISCARD VULKAN_HPP_NAMESPACE::RemoteAddressNV getMemoryRemoteAddressNV(
@@ -4308,119 +4258,6 @@ namespace VULKAN_HPP_NAMESPACE
     private:
       VULKAN_HPP_NAMESPACE::Device                                              m_device     = {};
       VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIA                             m_collection = {};
-      const VULKAN_HPP_NAMESPACE::AllocationCallbacks *                         m_allocator  = nullptr;
-      VULKAN_HPP_NAMESPACE::VULKAN_HPP_RAII_NAMESPACE::DeviceDispatcher const * m_dispatcher = nullptr;
-    };
-#  endif /*VK_USE_PLATFORM_FUCHSIA*/
-
-#  if defined( VK_USE_PLATFORM_FUCHSIA )
-    class BufferCollectionFUCHSIAX
-    {
-    public:
-      using CType = VkBufferCollectionFUCHSIAX;
-
-      static VULKAN_HPP_CONST_OR_CONSTEXPR VULKAN_HPP_NAMESPACE::ObjectType objectType =
-        VULKAN_HPP_NAMESPACE::ObjectType::eBufferCollectionFUCHSIAX;
-      static VULKAN_HPP_CONST_OR_CONSTEXPR VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT debugReportObjectType =
-        VULKAN_HPP_NAMESPACE::DebugReportObjectTypeEXT::eBufferCollectionFUCHSIAX;
-
-    public:
-      BufferCollectionFUCHSIAX(
-        VULKAN_HPP_NAMESPACE::VULKAN_HPP_RAII_NAMESPACE::Device const &                 device,
-        VULKAN_HPP_NAMESPACE::BufferCollectionCreateInfoFUCHSIAX const &                importInfo,
-        VULKAN_HPP_NAMESPACE::Optional<const VULKAN_HPP_NAMESPACE::AllocationCallbacks> allocator = nullptr )
-        : m_device( *device )
-        , m_allocator( static_cast<const VULKAN_HPP_NAMESPACE::AllocationCallbacks *>( allocator ) )
-        , m_dispatcher( device.getDispatcher() )
-      {
-        VULKAN_HPP_NAMESPACE::Result result =
-          static_cast<VULKAN_HPP_NAMESPACE::Result>( device.getDispatcher()->vkCreateBufferCollectionFUCHSIAX(
-            static_cast<VkDevice>( *device ),
-            reinterpret_cast<const VkBufferCollectionCreateInfoFUCHSIAX *>( &importInfo ),
-            reinterpret_cast<const VkAllocationCallbacks *>( m_allocator ),
-            reinterpret_cast<VkBufferCollectionFUCHSIAX *>( &m_collection ) ) );
-        if ( result != VULKAN_HPP_NAMESPACE::Result::eSuccess )
-        {
-          throwResultException( result, "vkCreateBufferCollectionFUCHSIAX" );
-        }
-      }
-
-      BufferCollectionFUCHSIAX(
-        VULKAN_HPP_NAMESPACE::VULKAN_HPP_RAII_NAMESPACE::Device const &                 device,
-        VkBufferCollectionFUCHSIAX                                                      collection,
-        VULKAN_HPP_NAMESPACE::Optional<const VULKAN_HPP_NAMESPACE::AllocationCallbacks> allocator = nullptr )
-        : m_device( *device )
-        , m_collection( collection )
-        , m_allocator( static_cast<const VULKAN_HPP_NAMESPACE::AllocationCallbacks *>( allocator ) )
-        , m_dispatcher( device.getDispatcher() )
-      {}
-
-      BufferCollectionFUCHSIAX( std::nullptr_t ) {}
-
-      ~BufferCollectionFUCHSIAX()
-      {
-        if ( m_collection )
-        {
-          getDispatcher()->vkDestroyBufferCollectionFUCHSIAX(
-            static_cast<VkDevice>( m_device ),
-            static_cast<VkBufferCollectionFUCHSIAX>( m_collection ),
-            reinterpret_cast<const VkAllocationCallbacks *>( m_allocator ) );
-        }
-      }
-
-      BufferCollectionFUCHSIAX()                                   = delete;
-      BufferCollectionFUCHSIAX( BufferCollectionFUCHSIAX const & ) = delete;
-      BufferCollectionFUCHSIAX( BufferCollectionFUCHSIAX && rhs ) VULKAN_HPP_NOEXCEPT
-        : m_device( VULKAN_HPP_NAMESPACE::VULKAN_HPP_RAII_NAMESPACE::exchange( rhs.m_device, {} ) )
-        , m_collection( VULKAN_HPP_NAMESPACE::VULKAN_HPP_RAII_NAMESPACE::exchange( rhs.m_collection, {} ) )
-        , m_allocator( VULKAN_HPP_NAMESPACE::VULKAN_HPP_RAII_NAMESPACE::exchange( rhs.m_allocator, {} ) )
-        , m_dispatcher( VULKAN_HPP_NAMESPACE::VULKAN_HPP_RAII_NAMESPACE::exchange( rhs.m_dispatcher, nullptr ) )
-      {}
-      BufferCollectionFUCHSIAX & operator=( BufferCollectionFUCHSIAX const & ) = delete;
-      BufferCollectionFUCHSIAX & operator=( BufferCollectionFUCHSIAX && rhs ) VULKAN_HPP_NOEXCEPT
-      {
-        if ( this != &rhs )
-        {
-          m_device     = VULKAN_HPP_NAMESPACE::VULKAN_HPP_RAII_NAMESPACE::exchange( rhs.m_device, {} );
-          m_collection = VULKAN_HPP_NAMESPACE::VULKAN_HPP_RAII_NAMESPACE::exchange( rhs.m_collection, {} );
-          m_allocator  = VULKAN_HPP_NAMESPACE::VULKAN_HPP_RAII_NAMESPACE::exchange( rhs.m_allocator, {} );
-          m_dispatcher = VULKAN_HPP_NAMESPACE::VULKAN_HPP_RAII_NAMESPACE::exchange( rhs.m_dispatcher, nullptr );
-        }
-        return *this;
-      }
-
-      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX const & operator*() const VULKAN_HPP_NOEXCEPT
-      {
-        return m_collection;
-      }
-
-      VULKAN_HPP_NAMESPACE::Device getDevice() const
-      {
-        return m_device;
-      }
-
-      VULKAN_HPP_NAMESPACE::VULKAN_HPP_RAII_NAMESPACE::DeviceDispatcher const * getDispatcher() const
-      {
-        VULKAN_HPP_ASSERT( m_dispatcher->getVkHeaderVersion() == VK_HEADER_VERSION );
-        return m_dispatcher;
-      }
-
-      //=== VK_FUCHSIA_buffer_collection_x ===
-
-      void setConstraints( const VULKAN_HPP_NAMESPACE::ImageCreateInfo & imageInfo ) const;
-
-      void setImageConstraints( const VULKAN_HPP_NAMESPACE::ImageConstraintsInfoFUCHSIAX & imageConstraintsInfo ) const;
-
-      void
-        setBufferConstraints( const VULKAN_HPP_NAMESPACE::BufferConstraintsInfoFUCHSIAX & bufferConstraintsInfo ) const;
-
-      VULKAN_HPP_NODISCARD VULKAN_HPP_NAMESPACE::BufferCollectionPropertiesFUCHSIAX getProperties() const;
-
-      VULKAN_HPP_NODISCARD VULKAN_HPP_NAMESPACE::BufferCollectionProperties2FUCHSIAX getProperties2() const;
-
-    private:
-      VULKAN_HPP_NAMESPACE::Device                                              m_device     = {};
-      VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX                            m_collection = {};
       const VULKAN_HPP_NAMESPACE::AllocationCallbacks *                         m_allocator  = nullptr;
       VULKAN_HPP_NAMESPACE::VULKAN_HPP_RAII_NAMESPACE::DeviceDispatcher const * m_dispatcher = nullptr;
     };
@@ -17501,112 +17338,6 @@ namespace VULKAN_HPP_NAMESPACE
       if ( result != VULKAN_HPP_NAMESPACE::Result::eSuccess )
       {
         throwResultException( result, VULKAN_HPP_NAMESPACE_STRING "::BufferCollectionFUCHSIA::getProperties" );
-      }
-      return properties;
-    }
-#  endif /*VK_USE_PLATFORM_FUCHSIA*/
-
-#  if defined( VK_USE_PLATFORM_FUCHSIA )
-    //=== VK_FUCHSIA_buffer_collection_x ===
-
-    VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE VULKAN_HPP_RAII_NAMESPACE::BufferCollectionFUCHSIAX
-                                           Device::createBufferCollectionFUCHSIAX(
-        VULKAN_HPP_NAMESPACE::BufferCollectionCreateInfoFUCHSIAX const &                importInfo,
-        VULKAN_HPP_NAMESPACE::Optional<const VULKAN_HPP_NAMESPACE::AllocationCallbacks> allocator ) const
-    {
-      return VULKAN_HPP_RAII_NAMESPACE::BufferCollectionFUCHSIAX( *this, importInfo, allocator );
-    }
-
-    VULKAN_HPP_INLINE void
-      BufferCollectionFUCHSIAX::setConstraints( const VULKAN_HPP_NAMESPACE::ImageCreateInfo & imageInfo ) const
-    {
-      VULKAN_HPP_ASSERT(
-        getDispatcher()->vkSetBufferCollectionConstraintsFUCHSIAX &&
-        "Function <vkSetBufferCollectionConstraintsFUCHSIAX> needs extension <VK_FUCHSIA_buffer_collection_x> enabled!" );
-
-      VULKAN_HPP_NAMESPACE::Result result =
-        static_cast<VULKAN_HPP_NAMESPACE::Result>( getDispatcher()->vkSetBufferCollectionConstraintsFUCHSIAX(
-          static_cast<VkDevice>( m_device ),
-          static_cast<VkBufferCollectionFUCHSIAX>( m_collection ),
-          reinterpret_cast<const VkImageCreateInfo *>( &imageInfo ) ) );
-      if ( result != VULKAN_HPP_NAMESPACE::Result::eSuccess )
-      {
-        throwResultException( result, VULKAN_HPP_NAMESPACE_STRING "::BufferCollectionFUCHSIAX::setConstraints" );
-      }
-    }
-
-    VULKAN_HPP_INLINE void BufferCollectionFUCHSIAX::setImageConstraints(
-      const VULKAN_HPP_NAMESPACE::ImageConstraintsInfoFUCHSIAX & imageConstraintsInfo ) const
-    {
-      VULKAN_HPP_ASSERT(
-        getDispatcher()->vkSetBufferCollectionImageConstraintsFUCHSIAX &&
-        "Function <vkSetBufferCollectionImageConstraintsFUCHSIAX> needs extension <VK_FUCHSIA_buffer_collection_x> enabled!" );
-
-      VULKAN_HPP_NAMESPACE::Result result =
-        static_cast<VULKAN_HPP_NAMESPACE::Result>( getDispatcher()->vkSetBufferCollectionImageConstraintsFUCHSIAX(
-          static_cast<VkDevice>( m_device ),
-          static_cast<VkBufferCollectionFUCHSIAX>( m_collection ),
-          reinterpret_cast<const VkImageConstraintsInfoFUCHSIAX *>( &imageConstraintsInfo ) ) );
-      if ( result != VULKAN_HPP_NAMESPACE::Result::eSuccess )
-      {
-        throwResultException( result, VULKAN_HPP_NAMESPACE_STRING "::BufferCollectionFUCHSIAX::setImageConstraints" );
-      }
-    }
-
-    VULKAN_HPP_INLINE void BufferCollectionFUCHSIAX::setBufferConstraints(
-      const VULKAN_HPP_NAMESPACE::BufferConstraintsInfoFUCHSIAX & bufferConstraintsInfo ) const
-    {
-      VULKAN_HPP_ASSERT(
-        getDispatcher()->vkSetBufferCollectionBufferConstraintsFUCHSIAX &&
-        "Function <vkSetBufferCollectionBufferConstraintsFUCHSIAX> needs extension <VK_FUCHSIA_buffer_collection_x> enabled!" );
-
-      VULKAN_HPP_NAMESPACE::Result result =
-        static_cast<VULKAN_HPP_NAMESPACE::Result>( getDispatcher()->vkSetBufferCollectionBufferConstraintsFUCHSIAX(
-          static_cast<VkDevice>( m_device ),
-          static_cast<VkBufferCollectionFUCHSIAX>( m_collection ),
-          reinterpret_cast<const VkBufferConstraintsInfoFUCHSIAX *>( &bufferConstraintsInfo ) ) );
-      if ( result != VULKAN_HPP_NAMESPACE::Result::eSuccess )
-      {
-        throwResultException( result, VULKAN_HPP_NAMESPACE_STRING "::BufferCollectionFUCHSIAX::setBufferConstraints" );
-      }
-    }
-
-    VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE VULKAN_HPP_NAMESPACE::BufferCollectionPropertiesFUCHSIAX
-                                           BufferCollectionFUCHSIAX::getProperties() const
-    {
-      VULKAN_HPP_ASSERT(
-        getDispatcher()->vkGetBufferCollectionPropertiesFUCHSIAX &&
-        "Function <vkGetBufferCollectionPropertiesFUCHSIAX> needs extension <VK_FUCHSIA_buffer_collection_x> enabled!" );
-
-      VULKAN_HPP_NAMESPACE::BufferCollectionPropertiesFUCHSIAX properties;
-      VULKAN_HPP_NAMESPACE::Result                             result =
-        static_cast<VULKAN_HPP_NAMESPACE::Result>( getDispatcher()->vkGetBufferCollectionPropertiesFUCHSIAX(
-          static_cast<VkDevice>( m_device ),
-          static_cast<VkBufferCollectionFUCHSIAX>( m_collection ),
-          reinterpret_cast<VkBufferCollectionPropertiesFUCHSIAX *>( &properties ) ) );
-      if ( result != VULKAN_HPP_NAMESPACE::Result::eSuccess )
-      {
-        throwResultException( result, VULKAN_HPP_NAMESPACE_STRING "::BufferCollectionFUCHSIAX::getProperties" );
-      }
-      return properties;
-    }
-
-    VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE VULKAN_HPP_NAMESPACE::BufferCollectionProperties2FUCHSIAX
-                                           BufferCollectionFUCHSIAX::getProperties2() const
-    {
-      VULKAN_HPP_ASSERT(
-        getDispatcher()->vkGetBufferCollectionProperties2FUCHSIAX &&
-        "Function <vkGetBufferCollectionProperties2FUCHSIAX> needs extension <VK_FUCHSIA_buffer_collection_x> enabled!" );
-
-      VULKAN_HPP_NAMESPACE::BufferCollectionProperties2FUCHSIAX properties;
-      VULKAN_HPP_NAMESPACE::Result                              result =
-        static_cast<VULKAN_HPP_NAMESPACE::Result>( getDispatcher()->vkGetBufferCollectionProperties2FUCHSIAX(
-          static_cast<VkDevice>( m_device ),
-          static_cast<VkBufferCollectionFUCHSIAX>( m_collection ),
-          reinterpret_cast<VkBufferCollectionProperties2FUCHSIAX *>( &properties ) ) );
-      if ( result != VULKAN_HPP_NAMESPACE::Result::eSuccess )
-      {
-        throwResultException( result, VULKAN_HPP_NAMESPACE_STRING "::BufferCollectionFUCHSIAX::getProperties2" );
       }
       return properties;
     }

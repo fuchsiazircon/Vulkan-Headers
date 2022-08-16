@@ -872,16 +872,6 @@ namespace VULKAN_HPP_NAMESPACE
     eImageFormatConstraintsInfoFUCHSIA            = VK_STRUCTURE_TYPE_IMAGE_FORMAT_CONSTRAINTS_INFO_FUCHSIA,
     eSysmemColorSpaceFUCHSIA                      = VK_STRUCTURE_TYPE_SYSMEM_COLOR_SPACE_FUCHSIA,
     eBufferCollectionConstraintsInfoFUCHSIA       = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_CONSTRAINTS_INFO_FUCHSIA,
-    eBufferCollectionCreateInfoFUCHSIAX           = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_CREATE_INFO_FUCHSIAX,
-    eImportMemoryBufferCollectionFUCHSIAX         = VK_STRUCTURE_TYPE_IMPORT_MEMORY_BUFFER_COLLECTION_FUCHSIAX,
-    eBufferCollectionImageCreateInfoFUCHSIAX      = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_IMAGE_CREATE_INFO_FUCHSIAX,
-    eBufferCollectionPropertiesFUCHSIAX           = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_PROPERTIES_FUCHSIAX,
-    eBufferConstraintsInfoFUCHSIAX                = VK_STRUCTURE_TYPE_BUFFER_CONSTRAINTS_INFO_FUCHSIAX,
-    eBufferCollectionBufferCreateInfoFUCHSIAX     = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_BUFFER_CREATE_INFO_FUCHSIAX,
-    eImageConstraintsInfoFUCHSIAX                 = VK_STRUCTURE_TYPE_IMAGE_CONSTRAINTS_INFO_FUCHSIAX,
-    eImageFormatConstraintsInfoFUCHSIAX           = VK_STRUCTURE_TYPE_IMAGE_FORMAT_CONSTRAINTS_INFO_FUCHSIAX,
-    eBufferCollectionProperties2FUCHSIAX          = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_PROPERTIES2_FUCHSIAX,
-    eSysmemColorSpaceFUCHSIAX                     = VK_STRUCTURE_TYPE_SYSMEM_COLOR_SPACE_FUCHSIAX,
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
     eSubpassShadingPipelineCreateInfoHUAWEI       = VK_STRUCTURE_TYPE_SUBPASS_SHADING_PIPELINE_CREATE_INFO_HUAWEI,
     ePhysicalDeviceSubpassShadingFeaturesHUAWEI   = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SUBPASS_SHADING_FEATURES_HUAWEI,
@@ -1841,16 +1831,6 @@ namespace VULKAN_HPP_NAMESPACE
       case StructureType::eImageFormatConstraintsInfoFUCHSIA: return "ImageFormatConstraintsInfoFUCHSIA";
       case StructureType::eSysmemColorSpaceFUCHSIA: return "SysmemColorSpaceFUCHSIA";
       case StructureType::eBufferCollectionConstraintsInfoFUCHSIA: return "BufferCollectionConstraintsInfoFUCHSIA";
-      case StructureType::eBufferCollectionCreateInfoFUCHSIAX: return "BufferCollectionCreateInfoFUCHSIAX";
-      case StructureType::eImportMemoryBufferCollectionFUCHSIAX: return "ImportMemoryBufferCollectionFUCHSIAX";
-      case StructureType::eBufferCollectionImageCreateInfoFUCHSIAX: return "BufferCollectionImageCreateInfoFUCHSIAX";
-      case StructureType::eBufferCollectionPropertiesFUCHSIAX: return "BufferCollectionPropertiesFUCHSIAX";
-      case StructureType::eBufferConstraintsInfoFUCHSIAX: return "BufferConstraintsInfoFUCHSIAX";
-      case StructureType::eBufferCollectionBufferCreateInfoFUCHSIAX: return "BufferCollectionBufferCreateInfoFUCHSIAX";
-      case StructureType::eImageConstraintsInfoFUCHSIAX: return "ImageConstraintsInfoFUCHSIAX";
-      case StructureType::eImageFormatConstraintsInfoFUCHSIAX: return "ImageFormatConstraintsInfoFUCHSIAX";
-      case StructureType::eBufferCollectionProperties2FUCHSIAX: return "BufferCollectionProperties2FUCHSIAX";
-      case StructureType::eSysmemColorSpaceFUCHSIAX: return "SysmemColorSpaceFUCHSIAX";
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
       case StructureType::eSubpassShadingPipelineCreateInfoHUAWEI: return "SubpassShadingPipelineCreateInfoHUAWEI";
       case StructureType::ePhysicalDeviceSubpassShadingFeaturesHUAWEI:
@@ -1939,8 +1919,7 @@ namespace VULKAN_HPP_NAMESPACE
     eIndirectCommandsLayoutNV      = VK_OBJECT_TYPE_INDIRECT_COMMANDS_LAYOUT_NV,
     ePrivateDataSlotEXT            = VK_OBJECT_TYPE_PRIVATE_DATA_SLOT_EXT,
 #if defined( VK_USE_PLATFORM_FUCHSIA )
-    eBufferCollectionFUCHSIA  = VK_OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIA,
-    eBufferCollectionFUCHSIAX = VK_OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIAX,
+    eBufferCollectionFUCHSIA = VK_OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIA,
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
     eDescriptorUpdateTemplateKHR = VK_OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE_KHR,
     eSamplerYcbcrConversionKHR   = VK_OBJECT_TYPE_SAMPLER_YCBCR_CONVERSION_KHR
@@ -1999,7 +1978,6 @@ namespace VULKAN_HPP_NAMESPACE
       case ObjectType::ePrivateDataSlotEXT: return "PrivateDataSlotEXT";
 #if defined( VK_USE_PLATFORM_FUCHSIA )
       case ObjectType::eBufferCollectionFUCHSIA: return "BufferCollectionFUCHSIA";
-      case ObjectType::eBufferCollectionFUCHSIAX: return "BufferCollectionFUCHSIAX";
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
       default: return "invalid ( " + VULKAN_HPP_NAMESPACE::toHexString( static_cast<uint32_t>( value ) ) + " )";
     }
@@ -5730,8 +5708,7 @@ namespace VULKAN_HPP_NAMESPACE
     eAccelerationStructureKHR = VK_DEBUG_REPORT_OBJECT_TYPE_ACCELERATION_STRUCTURE_KHR_EXT,
     eAccelerationStructureNV  = VK_DEBUG_REPORT_OBJECT_TYPE_ACCELERATION_STRUCTURE_NV_EXT,
 #if defined( VK_USE_PLATFORM_FUCHSIA )
-    eBufferCollectionFUCHSIA  = VK_DEBUG_REPORT_OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIA_EXT,
-    eBufferCollectionFUCHSIAX = VK_DEBUG_REPORT_OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIAX_EXT,
+    eBufferCollectionFUCHSIA = VK_DEBUG_REPORT_OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIA_EXT,
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
     eDebugReport                 = VK_DEBUG_REPORT_OBJECT_TYPE_DEBUG_REPORT_EXT,
     eDescriptorUpdateTemplateKHR = VK_DEBUG_REPORT_OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE_KHR_EXT,
@@ -5783,7 +5760,6 @@ namespace VULKAN_HPP_NAMESPACE
       case DebugReportObjectTypeEXT::eAccelerationStructureNV: return "AccelerationStructureNV";
 #if defined( VK_USE_PLATFORM_FUCHSIA )
       case DebugReportObjectTypeEXT::eBufferCollectionFUCHSIA: return "BufferCollectionFUCHSIA";
-      case DebugReportObjectTypeEXT::eBufferCollectionFUCHSIAX: return "BufferCollectionFUCHSIAX";
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
       default: return "invalid ( " + VULKAN_HPP_NAMESPACE::toHexString( static_cast<uint32_t>( value ) ) + " )";
     }
@@ -8289,41 +8265,6 @@ namespace VULKAN_HPP_NAMESPACE
   VULKAN_HPP_INLINE std::string to_string( ImageFormatConstraintsFlagBitsFUCHSIA )
   {
     return "(void)";
-  }
-#endif /*VK_USE_PLATFORM_FUCHSIA*/
-
-#if defined( VK_USE_PLATFORM_FUCHSIA )
-  //=== VK_FUCHSIA_buffer_collection_x ===
-
-  enum class ImageFormatConstraintsFlagBitsFUCHSIAX : VkImageFormatConstraintsFlagsFUCHSIAX
-  {
-  };
-
-  VULKAN_HPP_INLINE std::string to_string( ImageFormatConstraintsFlagBitsFUCHSIAX )
-  {
-    return "(void)";
-  }
-
-  enum class ImageConstraintsInfoFlagBitsFUCHSIAX : VkImageConstraintsInfoFlagsFUCHSIAX
-  {
-    eCpuReadRarely     = VK_IMAGE_CONSTRAINTS_INFO_CPU_READ_RARELY_FUCHSIAX,
-    eCpuReadOften      = VK_IMAGE_CONSTRAINTS_INFO_CPU_READ_OFTEN_FUCHSIAX,
-    eCpuWriteRarely    = VK_IMAGE_CONSTRAINTS_INFO_CPU_WRITE_RARELY_FUCHSIAX,
-    eCpuWriteOften     = VK_IMAGE_CONSTRAINTS_INFO_CPU_WRITE_OFTEN_FUCHSIAX,
-    eProtectedOptional = VK_IMAGE_CONSTRAINTS_INFO_PROTECTED_OPTIONAL_FUCHSIAX
-  };
-
-  VULKAN_HPP_INLINE std::string to_string( ImageConstraintsInfoFlagBitsFUCHSIAX value )
-  {
-    switch ( value )
-    {
-      case ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuReadRarely: return "CpuReadRarely";
-      case ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuReadOften: return "CpuReadOften";
-      case ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuWriteRarely: return "CpuWriteRarely";
-      case ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuWriteOften: return "CpuWriteOften";
-      case ImageConstraintsInfoFlagBitsFUCHSIAX::eProtectedOptional: return "ProtectedOptional";
-      default: return "invalid ( " + VULKAN_HPP_NAMESPACE::toHexString( static_cast<uint32_t>( value ) ) + " )";
-    }
   }
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
@@ -15175,76 +15116,6 @@ namespace VULKAN_HPP_NAMESPACE
     if ( value & ImageConstraintsInfoFlagBitsFUCHSIA::eCpuWriteOften )
       result += "CpuWriteOften | ";
     if ( value & ImageConstraintsInfoFlagBitsFUCHSIA::eProtectedOptional )
-      result += "ProtectedOptional | ";
-
-    return "{ " + result.substr( 0, result.size() - 3 ) + " }";
-  }
-#endif /*VK_USE_PLATFORM_FUCHSIA*/
-
-#if defined( VK_USE_PLATFORM_FUCHSIA )
-  //=== VK_FUCHSIA_buffer_collection_x ===
-
-  using ImageFormatConstraintsFlagsFUCHSIAX = Flags<ImageFormatConstraintsFlagBitsFUCHSIAX>;
-
-  VULKAN_HPP_INLINE std::string to_string( ImageFormatConstraintsFlagsFUCHSIAX )
-  {
-    return "{}";
-  }
-
-  using ImageConstraintsInfoFlagsFUCHSIAX = Flags<ImageConstraintsInfoFlagBitsFUCHSIAX>;
-
-  template <>
-  struct FlagTraits<ImageConstraintsInfoFlagBitsFUCHSIAX>
-  {
-    enum : VkFlags
-    {
-      allFlags = VkFlags( ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuReadRarely ) |
-                 VkFlags( ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuReadOften ) |
-                 VkFlags( ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuWriteRarely ) |
-                 VkFlags( ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuWriteOften ) |
-                 VkFlags( ImageConstraintsInfoFlagBitsFUCHSIAX::eProtectedOptional )
-    };
-  };
-
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR ImageConstraintsInfoFlagsFUCHSIAX operator|(
-    ImageConstraintsInfoFlagBitsFUCHSIAX bit0, ImageConstraintsInfoFlagBitsFUCHSIAX bit1 ) VULKAN_HPP_NOEXCEPT
-  {
-    return ImageConstraintsInfoFlagsFUCHSIAX( bit0 ) | bit1;
-  }
-
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR ImageConstraintsInfoFlagsFUCHSIAX operator&(
-    ImageConstraintsInfoFlagBitsFUCHSIAX bit0, ImageConstraintsInfoFlagBitsFUCHSIAX bit1 ) VULKAN_HPP_NOEXCEPT
-  {
-    return ImageConstraintsInfoFlagsFUCHSIAX( bit0 ) & bit1;
-  }
-
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR ImageConstraintsInfoFlagsFUCHSIAX operator^(
-    ImageConstraintsInfoFlagBitsFUCHSIAX bit0, ImageConstraintsInfoFlagBitsFUCHSIAX bit1 ) VULKAN_HPP_NOEXCEPT
-  {
-    return ImageConstraintsInfoFlagsFUCHSIAX( bit0 ) ^ bit1;
-  }
-
-  VULKAN_HPP_INLINE VULKAN_HPP_CONSTEXPR ImageConstraintsInfoFlagsFUCHSIAX
-    operator~( ImageConstraintsInfoFlagBitsFUCHSIAX bits ) VULKAN_HPP_NOEXCEPT
-  {
-    return ~( ImageConstraintsInfoFlagsFUCHSIAX( bits ) );
-  }
-
-  VULKAN_HPP_INLINE std::string to_string( ImageConstraintsInfoFlagsFUCHSIAX value )
-  {
-    if ( !value )
-      return "{}";
-
-    std::string result;
-    if ( value & ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuReadRarely )
-      result += "CpuReadRarely | ";
-    if ( value & ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuReadOften )
-      result += "CpuReadOften | ";
-    if ( value & ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuWriteRarely )
-      result += "CpuWriteRarely | ";
-    if ( value & ImageConstraintsInfoFlagBitsFUCHSIAX::eCpuWriteOften )
-      result += "CpuWriteOften | ";
-    if ( value & ImageConstraintsInfoFlagBitsFUCHSIAX::eProtectedOptional )
       result += "ProtectedOptional | ";
 
     return "{ " + result.substr( 0, result.size() - 3 ) + " }";
