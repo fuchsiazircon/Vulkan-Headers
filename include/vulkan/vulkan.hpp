@@ -5547,64 +5547,6 @@ namespace VULKAN_HPP_NAMESPACE
     }
 #  endif /*VK_USE_PLATFORM_FUCHSIA*/
 
-#  if defined( VK_USE_PLATFORM_FUCHSIA )
-    //=== VK_FUCHSIA_buffer_collection_x ===
-
-    VkResult vkCreateBufferCollectionFUCHSIAX( VkDevice                                     device,
-                                               const VkBufferCollectionCreateInfoFUCHSIAX * pImportInfo,
-                                               const VkAllocationCallbacks *                pAllocator,
-                                               VkBufferCollectionFUCHSIAX * pCollection ) const VULKAN_HPP_NOEXCEPT
-    {
-      return ::vkCreateBufferCollectionFUCHSIAX( device, pImportInfo, pAllocator, pCollection );
-    }
-
-    VkResult vkSetBufferCollectionConstraintsFUCHSIAX( VkDevice                   device,
-                                                       VkBufferCollectionFUCHSIAX collection,
-                                                       const VkImageCreateInfo *  pImageInfo ) const VULKAN_HPP_NOEXCEPT
-    {
-      return ::vkSetBufferCollectionConstraintsFUCHSIAX( device, collection, pImageInfo );
-    }
-
-    VkResult vkSetBufferCollectionImageConstraintsFUCHSIAX(
-      VkDevice                               device,
-      VkBufferCollectionFUCHSIAX             collection,
-      const VkImageConstraintsInfoFUCHSIAX * pImageConstraintsInfo ) const VULKAN_HPP_NOEXCEPT
-    {
-      return ::vkSetBufferCollectionImageConstraintsFUCHSIAX( device, collection, pImageConstraintsInfo );
-    }
-
-    VkResult vkSetBufferCollectionBufferConstraintsFUCHSIAX(
-      VkDevice                                device,
-      VkBufferCollectionFUCHSIAX              collection,
-      const VkBufferConstraintsInfoFUCHSIAX * pBufferConstraintsInfo ) const VULKAN_HPP_NOEXCEPT
-    {
-      return ::vkSetBufferCollectionBufferConstraintsFUCHSIAX( device, collection, pBufferConstraintsInfo );
-    }
-
-    void vkDestroyBufferCollectionFUCHSIAX( VkDevice                      device,
-                                            VkBufferCollectionFUCHSIAX    collection,
-                                            const VkAllocationCallbacks * pAllocator ) const VULKAN_HPP_NOEXCEPT
-    {
-      return ::vkDestroyBufferCollectionFUCHSIAX( device, collection, pAllocator );
-    }
-
-    VkResult vkGetBufferCollectionPropertiesFUCHSIAX( VkDevice                               device,
-                                                      VkBufferCollectionFUCHSIAX             collection,
-                                                      VkBufferCollectionPropertiesFUCHSIAX * pProperties ) const
-      VULKAN_HPP_NOEXCEPT
-    {
-      return ::vkGetBufferCollectionPropertiesFUCHSIAX( device, collection, pProperties );
-    }
-
-    VkResult vkGetBufferCollectionProperties2FUCHSIAX( VkDevice                                device,
-                                                       VkBufferCollectionFUCHSIAX              collection,
-                                                       VkBufferCollectionProperties2FUCHSIAX * pProperties ) const
-      VULKAN_HPP_NOEXCEPT
-    {
-      return ::vkGetBufferCollectionProperties2FUCHSIAX( device, collection, pProperties );
-    }
-#  endif /*VK_USE_PLATFORM_FUCHSIA*/
-
     //=== VK_HUAWEI_subpass_shading ===
 
     VkResult vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI( VkDevice     device,
@@ -10925,34 +10867,6 @@ namespace VULKAN_HPP_NAMESPACE
   };
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
-#if defined( VK_USE_PLATFORM_FUCHSIA )
-  //=== VK_FUCHSIA_buffer_collection_x ===
-  template <>
-  struct StructExtends<ImportMemoryBufferCollectionFUCHSIAX, MemoryAllocateInfo>
-  {
-    enum
-    {
-      value = true
-    };
-  };
-  template <>
-  struct StructExtends<BufferCollectionImageCreateInfoFUCHSIAX, ImageCreateInfo>
-  {
-    enum
-    {
-      value = true
-    };
-  };
-  template <>
-  struct StructExtends<BufferCollectionBufferCreateInfoFUCHSIAX, BufferCreateInfo>
-  {
-    enum
-    {
-      value = true
-    };
-  };
-#endif /*VK_USE_PLATFORM_FUCHSIA*/
-
   //=== VK_HUAWEI_subpass_shading ===
   template <>
   struct StructExtends<SubpassShadingPipelineCreateInfoHUAWEI, ComputePipelineCreateInfo>
@@ -12147,25 +12061,6 @@ namespace VULKAN_HPP_NAMESPACE
     PFN_dummy vkSetBufferCollectionBufferConstraintsFUCHSIA_placeholder     = 0;
     PFN_dummy vkDestroyBufferCollectionFUCHSIA_placeholder                  = 0;
     PFN_dummy vkGetBufferCollectionPropertiesFUCHSIA_placeholder            = 0;
-#endif /*VK_USE_PLATFORM_FUCHSIA*/
-
-#if defined( VK_USE_PLATFORM_FUCHSIA )
-    //=== VK_FUCHSIA_buffer_collection_x ===
-    PFN_vkCreateBufferCollectionFUCHSIAX               vkCreateBufferCollectionFUCHSIAX               = 0;
-    PFN_vkSetBufferCollectionConstraintsFUCHSIAX       vkSetBufferCollectionConstraintsFUCHSIAX       = 0;
-    PFN_vkSetBufferCollectionImageConstraintsFUCHSIAX  vkSetBufferCollectionImageConstraintsFUCHSIAX  = 0;
-    PFN_vkSetBufferCollectionBufferConstraintsFUCHSIAX vkSetBufferCollectionBufferConstraintsFUCHSIAX = 0;
-    PFN_vkDestroyBufferCollectionFUCHSIAX              vkDestroyBufferCollectionFUCHSIAX              = 0;
-    PFN_vkGetBufferCollectionPropertiesFUCHSIAX        vkGetBufferCollectionPropertiesFUCHSIAX        = 0;
-    PFN_vkGetBufferCollectionProperties2FUCHSIAX       vkGetBufferCollectionProperties2FUCHSIAX       = 0;
-#else
-    PFN_dummy vkCreateBufferCollectionFUCHSIAX_placeholder                  = 0;
-    PFN_dummy vkSetBufferCollectionConstraintsFUCHSIAX_placeholder          = 0;
-    PFN_dummy vkSetBufferCollectionImageConstraintsFUCHSIAX_placeholder     = 0;
-    PFN_dummy vkSetBufferCollectionBufferConstraintsFUCHSIAX_placeholder    = 0;
-    PFN_dummy vkDestroyBufferCollectionFUCHSIAX_placeholder                 = 0;
-    PFN_dummy vkGetBufferCollectionPropertiesFUCHSIAX_placeholder           = 0;
-    PFN_dummy vkGetBufferCollectionProperties2FUCHSIAX_placeholder          = 0;
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
     //=== VK_HUAWEI_subpass_shading ===
@@ -13480,24 +13375,6 @@ namespace VULKAN_HPP_NAMESPACE
         vkGetInstanceProcAddr( instance, "vkGetBufferCollectionPropertiesFUCHSIA" ) );
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
-#if defined( VK_USE_PLATFORM_FUCHSIA )
-      //=== VK_FUCHSIA_buffer_collection_x ===
-      vkCreateBufferCollectionFUCHSIAX =
-        PFN_vkCreateBufferCollectionFUCHSIAX( vkGetInstanceProcAddr( instance, "vkCreateBufferCollectionFUCHSIAX" ) );
-      vkSetBufferCollectionConstraintsFUCHSIAX = PFN_vkSetBufferCollectionConstraintsFUCHSIAX(
-        vkGetInstanceProcAddr( instance, "vkSetBufferCollectionConstraintsFUCHSIAX" ) );
-      vkSetBufferCollectionImageConstraintsFUCHSIAX = PFN_vkSetBufferCollectionImageConstraintsFUCHSIAX(
-        vkGetInstanceProcAddr( instance, "vkSetBufferCollectionImageConstraintsFUCHSIAX" ) );
-      vkSetBufferCollectionBufferConstraintsFUCHSIAX = PFN_vkSetBufferCollectionBufferConstraintsFUCHSIAX(
-        vkGetInstanceProcAddr( instance, "vkSetBufferCollectionBufferConstraintsFUCHSIAX" ) );
-      vkDestroyBufferCollectionFUCHSIAX =
-        PFN_vkDestroyBufferCollectionFUCHSIAX( vkGetInstanceProcAddr( instance, "vkDestroyBufferCollectionFUCHSIAX" ) );
-      vkGetBufferCollectionPropertiesFUCHSIAX = PFN_vkGetBufferCollectionPropertiesFUCHSIAX(
-        vkGetInstanceProcAddr( instance, "vkGetBufferCollectionPropertiesFUCHSIAX" ) );
-      vkGetBufferCollectionProperties2FUCHSIAX = PFN_vkGetBufferCollectionProperties2FUCHSIAX(
-        vkGetInstanceProcAddr( instance, "vkGetBufferCollectionProperties2FUCHSIAX" ) );
-#endif /*VK_USE_PLATFORM_FUCHSIA*/
-
       //=== VK_HUAWEI_subpass_shading ===
       vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI = PFN_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(
         vkGetInstanceProcAddr( instance, "vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI" ) );
@@ -14406,24 +14283,6 @@ namespace VULKAN_HPP_NAMESPACE
         vkGetDeviceProcAddr( device, "vkGetBufferCollectionPropertiesFUCHSIA" ) );
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
 
-#if defined( VK_USE_PLATFORM_FUCHSIA )
-      //=== VK_FUCHSIA_buffer_collection_x ===
-      vkCreateBufferCollectionFUCHSIAX =
-        PFN_vkCreateBufferCollectionFUCHSIAX( vkGetDeviceProcAddr( device, "vkCreateBufferCollectionFUCHSIAX" ) );
-      vkSetBufferCollectionConstraintsFUCHSIAX = PFN_vkSetBufferCollectionConstraintsFUCHSIAX(
-        vkGetDeviceProcAddr( device, "vkSetBufferCollectionConstraintsFUCHSIAX" ) );
-      vkSetBufferCollectionImageConstraintsFUCHSIAX = PFN_vkSetBufferCollectionImageConstraintsFUCHSIAX(
-        vkGetDeviceProcAddr( device, "vkSetBufferCollectionImageConstraintsFUCHSIAX" ) );
-      vkSetBufferCollectionBufferConstraintsFUCHSIAX = PFN_vkSetBufferCollectionBufferConstraintsFUCHSIAX(
-        vkGetDeviceProcAddr( device, "vkSetBufferCollectionBufferConstraintsFUCHSIAX" ) );
-      vkDestroyBufferCollectionFUCHSIAX =
-        PFN_vkDestroyBufferCollectionFUCHSIAX( vkGetDeviceProcAddr( device, "vkDestroyBufferCollectionFUCHSIAX" ) );
-      vkGetBufferCollectionPropertiesFUCHSIAX = PFN_vkGetBufferCollectionPropertiesFUCHSIAX(
-        vkGetDeviceProcAddr( device, "vkGetBufferCollectionPropertiesFUCHSIAX" ) );
-      vkGetBufferCollectionProperties2FUCHSIAX = PFN_vkGetBufferCollectionProperties2FUCHSIAX(
-        vkGetDeviceProcAddr( device, "vkGetBufferCollectionProperties2FUCHSIAX" ) );
-#endif /*VK_USE_PLATFORM_FUCHSIA*/
-
       //=== VK_HUAWEI_subpass_shading ===
       vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI = PFN_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(
         vkGetDeviceProcAddr( device, "vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI" ) );
@@ -14956,21 +14815,6 @@ namespace std
     {
       return std::hash<VkBufferCollectionFUCHSIA>{}(
         static_cast<VkBufferCollectionFUCHSIA>( bufferCollectionFUCHSIA ) );
-    }
-  };
-#endif /*VK_USE_PLATFORM_FUCHSIA*/
-
-#if defined( VK_USE_PLATFORM_FUCHSIA )
-  //=== VK_FUCHSIA_buffer_collection_x ===
-
-  template <>
-  struct hash<VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX>
-  {
-    std::size_t operator()( VULKAN_HPP_NAMESPACE::BufferCollectionFUCHSIAX const & bufferCollectionFUCHSIAX ) const
-      VULKAN_HPP_NOEXCEPT
-    {
-      return std::hash<VkBufferCollectionFUCHSIAX>{}(
-        static_cast<VkBufferCollectionFUCHSIAX>( bufferCollectionFUCHSIAX ) );
     }
   };
 #endif /*VK_USE_PLATFORM_FUCHSIA*/
