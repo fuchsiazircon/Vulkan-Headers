@@ -22,6 +22,30 @@
       },
       "revId": "5aeefcf0bc09e58708b37aafee90015d38378e8d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "974148a8_22ef46af",
+        "filename": "scripts/rebuild.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2022-08-17T17:39:43Z",
+      "side": 1,
+      "message": "I want to ensure that formatting is consistent for all hpp headers. As-is, the script only formats vulkan.hpp.  I\u0027m fine to continue using the .clang-format inside the Vulkan-Hpp repo if you prefer.  \nOr are you suggesting that the script should not do any formatting?  We can remove that, but we need to consider that VulkanHppGenerator itself attempts to apply formatting, which fails if it can\u0027t find the clang-format tool.",
+      "parentUuid": "0eb83c93_8e9ae827",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 128
+      },
+      "revId": "5aeefcf0bc09e58708b37aafee90015d38378e8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
