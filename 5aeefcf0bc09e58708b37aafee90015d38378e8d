@@ -46,6 +46,30 @@
       },
       "revId": "5aeefcf0bc09e58708b37aafee90015d38378e8d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5330c3f2_d5cb4fe8",
+        "filename": "scripts/rebuild.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2022-08-17T17:46:40Z",
+      "side": 1,
+      "message": "I was thinking of letting VulkanHppGenerator handle the code format when I wrote the comments above, but it seems that it hardcodes the clang-format binary location at build time and only finds it from system PATH, which could be a problem for Fuchsia builds.\n\nLet\u0027s keep this command here in rebuild.sh, but we could probably use the .clang-format file from Vulkan-Hpp repository (https://github.com/KhronosGroup/Vulkan-Hpp/blob/master/.clang-format_12) instead.",
+      "parentUuid": "974148a8_22ef46af",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 128
+      },
+      "revId": "5aeefcf0bc09e58708b37aafee90015d38378e8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
