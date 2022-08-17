@@ -70,6 +70,30 @@
       },
       "revId": "5aeefcf0bc09e58708b37aafee90015d38378e8d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14b186f_3be1a564",
+        "filename": "scripts/rebuild.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2022-08-17T17:59:46Z",
+      "side": 1,
+      "message": "I\u0027m using the v1.2.198 branch where the latest style is .clang-format_11.",
+      "parentUuid": "5330c3f2_d5cb4fe8",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 128
+      },
+      "revId": "5aeefcf0bc09e58708b37aafee90015d38378e8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
