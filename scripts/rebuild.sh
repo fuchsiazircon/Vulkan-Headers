@@ -30,5 +30,7 @@ case "$OSTYPE" in
   linux*)   arch="linux-x64" ;;
   *)        echo "Unknown: $OSTYPE"; exit ;;
 esac
-$headers_path/../../prebuilt/third_party/clang/${arch}/bin/clang-format --style=file -i vulkan/vulkan.hpp
+
+echo Formatting...
+$headers_path/../../prebuilt/third_party/clang/${arch}/bin/clang-format --style=file:.clang-format_11 -i vulkan/vulkan*.hpp
 cp -v vulkan/vulkan*.hpp $headers_path/include/vulkan
