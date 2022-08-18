@@ -16,6 +16,24 @@
       "message": "Craig -- could you please verify if libvulkan-goldfish still builds currently after we removed the headers?",
       "revId": "5c90f0f675563d3e056275aebb04293ec34c14e3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417c8512_fa200a57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2022-08-18T21:23:14Z",
+      "side": 1,
+      "message": "*builds correctly",
+      "parentUuid": "624bd764_f088fa01",
+      "revId": "5c90f0f675563d3e056275aebb04293ec34c14e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
