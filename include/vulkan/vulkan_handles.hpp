@@ -1220,14 +1220,6 @@ namespace VULKAN_HPP_NAMESPACE
   struct FormatProperties3KHR;
 
 #if defined( VK_USE_PLATFORM_FUCHSIA )
-  //=== VK_FUCHSIA_memory_control ===
-  struct PhysicalDeviceMemoryControlPropertiesFUCHSIA;
-  struct MemoryRangeFUCHSIA;
-  struct MemoryOpResultFUCHSIA;
-  struct ControlOpsMemoryAllocateInfoFUCHSIA;
-#endif /*VK_USE_PLATFORM_FUCHSIA*/
-
-#if defined( VK_USE_PLATFORM_FUCHSIA )
   //=== VK_FUCHSIA_external_memory ===
   struct ImportMemoryZirconHandleInfoFUCHSIA;
   struct MemoryZirconHandlePropertiesFUCHSIA;
@@ -11751,43 +11743,6 @@ namespace VULKAN_HPP_NAMESPACE
       VULKAN_HPP_NOEXCEPT;
 
 #if defined( VK_USE_PLATFORM_FUCHSIA )
-    //=== VK_FUCHSIA_memory_control ===
-
-    template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    VULKAN_HPP_NODISCARD Result modifyMemoryRangesFUCHSIA(
-      VULKAN_HPP_NAMESPACE::MemoryOpFlagsFUCHSIA       op,
-      uint32_t                                         memoryRangeCount,
-      const VULKAN_HPP_NAMESPACE::MemoryRangeFUCHSIA * pMemoryRanges,
-      VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA *    pOpResults,
-      Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
-#  ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
-    template <typename MemoryOpResultFUCHSIAAllocator = std::allocator<MemoryOpResultFUCHSIA>,
-              typename Dispatch                       = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS typename ResultValueType<
-      std::vector<VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA, MemoryOpResultFUCHSIAAllocator>>::type
-      modifyMemoryRangesFUCHSIA( VULKAN_HPP_NAMESPACE::MemoryOpFlagsFUCHSIA                         op,
-                                 ArrayProxy<const VULKAN_HPP_NAMESPACE::MemoryRangeFUCHSIA> const & memoryRanges,
-                                 Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const;
-    template <
-      typename MemoryOpResultFUCHSIAAllocator = std::allocator<MemoryOpResultFUCHSIA>,
-      typename Dispatch                       = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE,
-      typename B                              = MemoryOpResultFUCHSIAAllocator,
-      typename std::enable_if<std::is_same<typename B::value_type, MemoryOpResultFUCHSIA>::value, int>::type = 0>
-    VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS typename ResultValueType<
-      std::vector<VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA, MemoryOpResultFUCHSIAAllocator>>::type
-      modifyMemoryRangesFUCHSIA( VULKAN_HPP_NAMESPACE::MemoryOpFlagsFUCHSIA                         op,
-                                 ArrayProxy<const VULKAN_HPP_NAMESPACE::MemoryRangeFUCHSIA> const & memoryRanges,
-                                 MemoryOpResultFUCHSIAAllocator & memoryOpResultFUCHSIAAllocator,
-                                 Dispatch const & d               VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const;
-    template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS typename ResultValueType<VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA>::type
-      modifyMemoryRangeFUCHSIA( VULKAN_HPP_NAMESPACE::MemoryOpFlagsFUCHSIA       op,
-                                const VULKAN_HPP_NAMESPACE::MemoryRangeFUCHSIA & memoryRange,
-                                Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const;
-#  endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
-#endif   /*VK_USE_PLATFORM_FUCHSIA*/
-
-#if defined( VK_USE_PLATFORM_FUCHSIA )
     //=== VK_FUCHSIA_external_memory ===
 
     template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
@@ -12032,26 +11987,6 @@ namespace VULKAN_HPP_NAMESPACE
                            SparseImageMemoryRequirements2Allocator &                      sparseImageMemoryRequirements2Allocator,
                            Dispatch const & d                                             VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const;
 #endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
-
-#if defined( VK_USE_PLATFORM_FUCHSIA )
-    //=== VK_FUCHSIA_compact_image ===
-
-#  ifdef VULKAN_HPP_DISABLE_ENHANCED_MODE
-    template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    VULKAN_HPP_NODISCARD Result trimCompactImageMemoryFUCHSIA(
-      VULKAN_HPP_NAMESPACE::Image        image,
-      VULKAN_HPP_NAMESPACE::DeviceMemory memory,
-      VULKAN_HPP_NAMESPACE::DeviceSize   memoryOffset,
-      Dispatch const & d                 VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const VULKAN_HPP_NOEXCEPT;
-#  else
-    template <typename Dispatch = VULKAN_HPP_DEFAULT_DISPATCHER_TYPE>
-    typename ResultValueType<void>::type
-      trimCompactImageMemoryFUCHSIA( VULKAN_HPP_NAMESPACE::Image        image,
-                                     VULKAN_HPP_NAMESPACE::DeviceMemory memory,
-                                     VULKAN_HPP_NAMESPACE::DeviceSize   memoryOffset,
-                                     Dispatch const & d VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT ) const;
-#  endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
-#endif   /*VK_USE_PLATFORM_FUCHSIA*/
 
     VULKAN_HPP_TYPESAFE_EXPLICIT operator VkDevice() const VULKAN_HPP_NOEXCEPT
     {
