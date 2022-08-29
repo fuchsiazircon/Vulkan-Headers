@@ -19144,90 +19144,6 @@ namespace VULKAN_HPP_NAMESPACE
 #endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
 
 #if defined( VK_USE_PLATFORM_FUCHSIA )
-  //=== VK_FUCHSIA_memory_control ===
-
-  template <typename Dispatch>
-  VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE Result
-    Device::modifyMemoryRangesFUCHSIA( VULKAN_HPP_NAMESPACE::MemoryOpFlagsFUCHSIA       op,
-                                       uint32_t                                         memoryRangeCount,
-                                       const VULKAN_HPP_NAMESPACE::MemoryRangeFUCHSIA * pMemoryRanges,
-                                       VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA *    pOpResults,
-                                       Dispatch const &                                 d ) const VULKAN_HPP_NOEXCEPT
-  {
-    VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    return static_cast<Result>(
-      d.vkModifyMemoryRangesFUCHSIA( m_device,
-                                     static_cast<VkMemoryOpFlagsFUCHSIA>( op ),
-                                     memoryRangeCount,
-                                     reinterpret_cast<const VkMemoryRangeFUCHSIA *>( pMemoryRanges ),
-                                     reinterpret_cast<VkMemoryOpResultFUCHSIA *>( pOpResults ) ) );
-  }
-
-#  ifndef VULKAN_HPP_DISABLE_ENHANCED_MODE
-  template <typename MemoryOpResultFUCHSIAAllocator, typename Dispatch>
-  VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE typename ResultValueType<
-    std::vector<VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA, MemoryOpResultFUCHSIAAllocator>>::type
-    Device::modifyMemoryRangesFUCHSIA( VULKAN_HPP_NAMESPACE::MemoryOpFlagsFUCHSIA                         op,
-                                       ArrayProxy<const VULKAN_HPP_NAMESPACE::MemoryRangeFUCHSIA> const & memoryRanges,
-                                       Dispatch const &                                                   d ) const
-  {
-    VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    std::vector<VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA, MemoryOpResultFUCHSIAAllocator> opResults(
-      memoryRanges.size() );
-    Result result = static_cast<Result>(
-      d.vkModifyMemoryRangesFUCHSIA( m_device,
-                                     static_cast<VkMemoryOpFlagsFUCHSIA>( op ),
-                                     memoryRanges.size(),
-                                     reinterpret_cast<const VkMemoryRangeFUCHSIA *>( memoryRanges.data() ),
-                                     reinterpret_cast<VkMemoryOpResultFUCHSIA *>( opResults.data() ) ) );
-    return createResultValue( result, opResults, VULKAN_HPP_NAMESPACE_STRING "::Device::modifyMemoryRangesFUCHSIA" );
-  }
-
-  template <typename MemoryOpResultFUCHSIAAllocator,
-            typename Dispatch,
-            typename B,
-            typename std::enable_if<std::is_same<typename B::value_type, MemoryOpResultFUCHSIA>::value, int>::type>
-  VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE typename ResultValueType<
-    std::vector<VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA, MemoryOpResultFUCHSIAAllocator>>::type
-    Device::modifyMemoryRangesFUCHSIA( VULKAN_HPP_NAMESPACE::MemoryOpFlagsFUCHSIA                         op,
-                                       ArrayProxy<const VULKAN_HPP_NAMESPACE::MemoryRangeFUCHSIA> const & memoryRanges,
-                                       MemoryOpResultFUCHSIAAllocator & memoryOpResultFUCHSIAAllocator,
-                                       Dispatch const &                 d ) const
-  {
-    VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    std::vector<VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA, MemoryOpResultFUCHSIAAllocator> opResults(
-      memoryRanges.size(), memoryOpResultFUCHSIAAllocator );
-    Result result = static_cast<Result>(
-      d.vkModifyMemoryRangesFUCHSIA( m_device,
-                                     static_cast<VkMemoryOpFlagsFUCHSIA>( op ),
-                                     memoryRanges.size(),
-                                     reinterpret_cast<const VkMemoryRangeFUCHSIA *>( memoryRanges.data() ),
-                                     reinterpret_cast<VkMemoryOpResultFUCHSIA *>( opResults.data() ) ) );
-    return createResultValue( result, opResults, VULKAN_HPP_NAMESPACE_STRING "::Device::modifyMemoryRangesFUCHSIA" );
-  }
-
-  template <typename Dispatch>
-  VULKAN_HPP_NODISCARD_WHEN_NO_EXCEPTIONS VULKAN_HPP_INLINE
-    typename ResultValueType<VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA>::type
-    Device::modifyMemoryRangeFUCHSIA( VULKAN_HPP_NAMESPACE::MemoryOpFlagsFUCHSIA       op,
-                                      const VULKAN_HPP_NAMESPACE::MemoryRangeFUCHSIA & memoryRange,
-                                      Dispatch const &                                 d ) const
-  {
-    VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA opResult;
-    Result                                      result = static_cast<Result>(
-      d.vkModifyMemoryRangesFUCHSIA( m_device,
-                                     static_cast<VkMemoryOpFlagsFUCHSIA>( op ),
-                                     1,
-                                     reinterpret_cast<const VkMemoryRangeFUCHSIA *>( &memoryRange ),
-                                     reinterpret_cast<VkMemoryOpResultFUCHSIA *>( &opResult ) ) );
-    return createResultValue( result, opResult, VULKAN_HPP_NAMESPACE_STRING "::Device::modifyMemoryRangeFUCHSIA" );
-  }
-
-#  endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
-#endif   /*VK_USE_PLATFORM_FUCHSIA*/
-
-#if defined( VK_USE_PLATFORM_FUCHSIA )
   //=== VK_FUCHSIA_external_memory ===
 
   template <typename Dispatch>
@@ -20037,42 +19953,6 @@ namespace VULKAN_HPP_NAMESPACE
     return sparseMemoryRequirements;
   }
 #endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
-
-#if defined( VK_USE_PLATFORM_FUCHSIA )
-  //=== VK_FUCHSIA_compact_image ===
-
-#  ifdef VULKAN_HPP_DISABLE_ENHANCED_MODE
-  template <typename Dispatch>
-  VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE Result
-    Device::trimCompactImageMemoryFUCHSIA( VULKAN_HPP_NAMESPACE::Image        image,
-                                           VULKAN_HPP_NAMESPACE::DeviceMemory memory,
-                                           VULKAN_HPP_NAMESPACE::DeviceSize   memoryOffset,
-                                           Dispatch const &                   d ) const VULKAN_HPP_NOEXCEPT
-  {
-    VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    return static_cast<Result>( d.vkTrimCompactImageDeviceMemoryFUCHSIA( m_device,
-                                                                         static_cast<VkImage>( image ),
-                                                                         static_cast<VkDeviceMemory>( memory ),
-                                                                         static_cast<VkDeviceSize>( memoryOffset ) ) );
-  }
-#  else
-  template <typename Dispatch>
-  VULKAN_HPP_INLINE typename ResultValueType<void>::type
-    Device::trimCompactImageMemoryFUCHSIA( VULKAN_HPP_NAMESPACE::Image image,
-                                           VULKAN_HPP_NAMESPACE::DeviceMemory memory,
-                                           VULKAN_HPP_NAMESPACE::DeviceSize memoryOffset,
-                                           Dispatch const & d ) const
-  {
-    VULKAN_HPP_ASSERT( d.getVkHeaderVersion() == VK_HEADER_VERSION );
-    Result result =
-      static_cast<Result>( d.vkTrimCompactImageDeviceMemoryFUCHSIA( m_device,
-                                                                    static_cast<VkImage>( image ),
-                                                                    static_cast<VkDeviceMemory>( memory ),
-                                                                    static_cast<VkDeviceSize>( memoryOffset ) ) );
-    return createResultValue( result, VULKAN_HPP_NAMESPACE_STRING "::Device::trimCompactImageMemoryFUCHSIA" );
-  }
-#  endif /*VULKAN_HPP_DISABLE_ENHANCED_MODE*/
-#endif   /*VK_USE_PLATFORM_FUCHSIA*/
 
 }  // namespace VULKAN_HPP_NAMESPACE
 #endif

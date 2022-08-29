@@ -1090,12 +1090,6 @@ namespace VULKAN_HPP_NAMESPACE
 #  endif /*VK_USE_PLATFORM_FUCHSIA*/
 
 #  if defined( VK_USE_PLATFORM_FUCHSIA )
-        //=== VK_FUCHSIA_compact_image ===
-        vkTrimCompactImageDeviceMemoryFUCHSIA = PFN_vkTrimCompactImageDeviceMemoryFUCHSIA(
-          vkGetDeviceProcAddr( device, "vkTrimCompactImageDeviceMemoryFUCHSIA" ) );
-#  endif /*VK_USE_PLATFORM_FUCHSIA*/
-
-#  if defined( VK_USE_PLATFORM_FUCHSIA )
         //=== VK_FUCHSIA_external_memory ===
         vkGetMemoryZirconHandleFUCHSIA =
           PFN_vkGetMemoryZirconHandleFUCHSIA( vkGetDeviceProcAddr( device, "vkGetMemoryZirconHandleFUCHSIA" ) );
@@ -1109,12 +1103,6 @@ namespace VULKAN_HPP_NAMESPACE
           vkGetDeviceProcAddr( device, "vkImportSemaphoreZirconHandleFUCHSIA" ) );
         vkGetSemaphoreZirconHandleFUCHSIA =
           PFN_vkGetSemaphoreZirconHandleFUCHSIA( vkGetDeviceProcAddr( device, "vkGetSemaphoreZirconHandleFUCHSIA" ) );
-#  endif /*VK_USE_PLATFORM_FUCHSIA*/
-
-#  if defined( VK_USE_PLATFORM_FUCHSIA )
-        //=== VK_FUCHSIA_memory_control ===
-        vkModifyMemoryRangesFUCHSIA =
-          PFN_vkModifyMemoryRangesFUCHSIA( vkGetDeviceProcAddr( device, "vkModifyMemoryRangesFUCHSIA" ) );
 #  endif /*VK_USE_PLATFORM_FUCHSIA*/
 
         //=== VK_GOOGLE_display_timing ===
@@ -1898,13 +1886,6 @@ namespace VULKAN_HPP_NAMESPACE
 #  endif /*VK_USE_PLATFORM_FUCHSIA*/
 
 #  if defined( VK_USE_PLATFORM_FUCHSIA )
-      //=== VK_FUCHSIA_compact_image ===
-      PFN_vkTrimCompactImageDeviceMemoryFUCHSIA vkTrimCompactImageDeviceMemoryFUCHSIA = 0;
-#  else
-      PFN_dummy vkTrimCompactImageDeviceMemoryFUCHSIA_placeholder             = 0;
-#  endif /*VK_USE_PLATFORM_FUCHSIA*/
-
-#  if defined( VK_USE_PLATFORM_FUCHSIA )
       //=== VK_FUCHSIA_external_memory ===
       PFN_vkGetMemoryZirconHandleFUCHSIA           vkGetMemoryZirconHandleFUCHSIA           = 0;
       PFN_vkGetMemoryZirconHandlePropertiesFUCHSIA vkGetMemoryZirconHandlePropertiesFUCHSIA = 0;
@@ -1920,13 +1901,6 @@ namespace VULKAN_HPP_NAMESPACE
 #  else
       PFN_dummy vkImportSemaphoreZirconHandleFUCHSIA_placeholder              = 0;
       PFN_dummy vkGetSemaphoreZirconHandleFUCHSIA_placeholder                 = 0;
-#  endif /*VK_USE_PLATFORM_FUCHSIA*/
-
-#  if defined( VK_USE_PLATFORM_FUCHSIA )
-      //=== VK_FUCHSIA_memory_control ===
-      PFN_vkModifyMemoryRangesFUCHSIA vkModifyMemoryRangesFUCHSIA = 0;
-#  else
-      PFN_dummy vkModifyMemoryRangesFUCHSIA_placeholder                       = 0;
 #  endif /*VK_USE_PLATFORM_FUCHSIA*/
 
       //=== VK_GOOGLE_display_timing ===
@@ -3773,18 +3747,6 @@ namespace VULKAN_HPP_NAMESPACE
                                                                                         pipelineCache,
         VULKAN_HPP_NAMESPACE::RayTracingPipelineCreateInfoKHR const &                   createInfo,
         VULKAN_HPP_NAMESPACE::Optional<const VULKAN_HPP_NAMESPACE::AllocationCallbacks> allocator = nullptr ) const;
-
-#  if defined( VK_USE_PLATFORM_FUCHSIA )
-      //=== VK_FUCHSIA_memory_control ===
-
-      VULKAN_HPP_NODISCARD std::vector<VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA> modifyMemoryRangesFUCHSIA(
-        VULKAN_HPP_NAMESPACE::MemoryOpFlagsFUCHSIA                         op,
-        ArrayProxy<const VULKAN_HPP_NAMESPACE::MemoryRangeFUCHSIA> const & memoryRanges ) const;
-
-      VULKAN_HPP_NODISCARD VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA
-                           modifyMemoryRangeFUCHSIA( VULKAN_HPP_NAMESPACE::MemoryOpFlagsFUCHSIA       op,
-                                                     const VULKAN_HPP_NAMESPACE::MemoryRangeFUCHSIA & memoryRange ) const;
-#  endif /*VK_USE_PLATFORM_FUCHSIA*/
 
 #  if defined( VK_USE_PLATFORM_FUCHSIA )
       //=== VK_FUCHSIA_external_memory ===
@@ -7024,13 +6986,6 @@ namespace VULKAN_HPP_NAMESPACE
 
       VULKAN_HPP_NODISCARD VULKAN_HPP_NAMESPACE::ImageDrmFormatModifierPropertiesEXT
                            getDrmFormatModifierPropertiesEXT() const;
-
-#  if defined( VK_USE_PLATFORM_FUCHSIA )
-      //=== VK_FUCHSIA_compact_image ===
-
-      void trimCompactMemoryFUCHSIA( VULKAN_HPP_NAMESPACE::DeviceMemory memory,
-                                     VULKAN_HPP_NAMESPACE::DeviceSize   memoryOffset ) const;
-#  endif /*VK_USE_PLATFORM_FUCHSIA*/
 
     private:
       VULKAN_HPP_NAMESPACE::Device                                              m_device     = {};
@@ -17144,51 +17099,6 @@ namespace VULKAN_HPP_NAMESPACE
     }
 
 #  if defined( VK_USE_PLATFORM_FUCHSIA )
-    //=== VK_FUCHSIA_memory_control ===
-
-    VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE std::vector<VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA>
-                                           Device::modifyMemoryRangesFUCHSIA(
-        VULKAN_HPP_NAMESPACE::MemoryOpFlagsFUCHSIA                         op,
-        ArrayProxy<const VULKAN_HPP_NAMESPACE::MemoryRangeFUCHSIA> const & memoryRanges ) const
-    {
-      VULKAN_HPP_ASSERT(
-        getDispatcher()->vkModifyMemoryRangesFUCHSIA &&
-        "Function <vkModifyMemoryRangesFUCHSIA> needs extension <VK_FUCHSIA_memory_control> enabled!" );
-
-      std::vector<VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA> opResults( memoryRanges.size() );
-      Result result = static_cast<Result>( getDispatcher()->vkModifyMemoryRangesFUCHSIA(
-        static_cast<VkDevice>( m_device ),
-        static_cast<VkMemoryOpFlagsFUCHSIA>( op ),
-        memoryRanges.size(),
-        reinterpret_cast<const VkMemoryRangeFUCHSIA *>( memoryRanges.data() ),
-        reinterpret_cast<VkMemoryOpResultFUCHSIA *>( opResults.data() ) ) );
-      if ( result != VULKAN_HPP_NAMESPACE::Result::eSuccess )
-      {
-        throwResultException( result, VULKAN_HPP_NAMESPACE_STRING "::Device::modifyMemoryRangesFUCHSIA" );
-      }
-      return opResults;
-    }
-
-    VULKAN_HPP_NODISCARD VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA
-                         Device::modifyMemoryRangeFUCHSIA( VULKAN_HPP_NAMESPACE::MemoryOpFlagsFUCHSIA       op,
-                                        const VULKAN_HPP_NAMESPACE::MemoryRangeFUCHSIA & memoryRange ) const
-    {
-      VULKAN_HPP_NAMESPACE::MemoryOpResultFUCHSIA opResult;
-      Result                                      result = static_cast<Result>(
-        getDispatcher()->vkModifyMemoryRangesFUCHSIA( static_cast<VkDevice>( m_device ),
-                                                      static_cast<VkMemoryOpFlagsFUCHSIA>( op ),
-                                                      1,
-                                                      reinterpret_cast<const VkMemoryRangeFUCHSIA *>( &memoryRange ),
-                                                      reinterpret_cast<VkMemoryOpResultFUCHSIA *>( &opResult ) ) );
-      if ( result != VULKAN_HPP_NAMESPACE::Result::eSuccess )
-      {
-        throwResultException( result, VULKAN_HPP_NAMESPACE_STRING "::Device::modifyMemoryRangeFUCHSIA" );
-      }
-      return opResult;
-    }
-#  endif /*VK_USE_PLATFORM_FUCHSIA*/
-
-#  if defined( VK_USE_PLATFORM_FUCHSIA )
     //=== VK_FUCHSIA_external_memory ===
 
     VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE zx_handle_t Device::getMemoryZirconHandleFUCHSIA(
@@ -17651,28 +17561,6 @@ namespace VULKAN_HPP_NAMESPACE
       VULKAN_HPP_ASSERT( sparseMemoryRequirementCount == sparseMemoryRequirements.size() );
       return sparseMemoryRequirements;
     }
-
-#  if defined( VK_USE_PLATFORM_FUCHSIA )
-    //=== VK_FUCHSIA_compact_image ===
-
-    VULKAN_HPP_INLINE void Image::trimCompactMemoryFUCHSIA( VULKAN_HPP_NAMESPACE::DeviceMemory memory,
-                                                            VULKAN_HPP_NAMESPACE::DeviceSize   memoryOffset ) const
-    {
-      VULKAN_HPP_ASSERT(
-        getDispatcher()->vkTrimCompactImageDeviceMemoryFUCHSIA &&
-        "Function <vkTrimCompactImageDeviceMemoryFUCHSIA> needs extension <VK_FUCHSIA_compact_image> enabled!" );
-
-      VULKAN_HPP_NAMESPACE::Result result = static_cast<VULKAN_HPP_NAMESPACE::Result>(
-        getDispatcher()->vkTrimCompactImageDeviceMemoryFUCHSIA( static_cast<VkDevice>( m_device ),
-                                                                static_cast<VkImage>( m_image ),
-                                                                static_cast<VkDeviceMemory>( memory ),
-                                                                static_cast<VkDeviceSize>( memoryOffset ) ) );
-      if ( result != VULKAN_HPP_NAMESPACE::Result::eSuccess )
-      {
-        throwResultException( result, VULKAN_HPP_NAMESPACE_STRING "::Image::trimCompactMemoryFUCHSIA" );
-      }
-    }
-#  endif /*VK_USE_PLATFORM_FUCHSIA*/
 
 #endif
   }  // namespace VULKAN_HPP_RAII_NAMESPACE
