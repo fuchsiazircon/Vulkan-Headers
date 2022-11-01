@@ -46,10 +46,6 @@ config("vulkan_headers_config") {
   }
 }
 
-config("no_nodiscard_warnings") {
-  defines = [ "VULKAN_HPP_NO_NODISCARD_WARNINGS" ]
-}
-
 # Vulkan headers only, no compiled sources.
 source_set("vulkan_headers") {
   sources = [
@@ -64,7 +60,6 @@ source_set("vulkan_headers") {
   ]
   public_configs = [
     ":vulkan_headers_config",
-    ":no_nodiscard_warnings",
   ]
   if (defined(vulkan_use_wayland) && vulkan_use_wayland) {
     public_deps = [ "//third_party/wayland:client" ]
