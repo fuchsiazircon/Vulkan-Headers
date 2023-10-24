@@ -17,7 +17,12 @@ import("//build_overrides/vulkan_headers.gni")
 
 config("vulkan_headers_config") {
   include_dirs = [ "include" ]
-  cflags = [ "-Wno-defaulted-function-deleted" ]
+  cflags = [
+    # TODO(fxbug.dev/135166): Remove -Wno-unknown-warning-option after the next Clang roll.
+    "-Wno-unknown-warning-option",
+    "-Wno-bitfield-conversion",
+    "-Wno-defaulted-function-deleted",
+  ]
   defines = []
 
   if (is_win) {
@@ -56,7 +61,9 @@ source_set("vulkan_headers") {
     "include/vulkan/vulkan.h",
     "include/vulkan/vulkan.hpp",
     "include/vulkan/vulkan_core.h",
+    "include/vulkan/vulkan_enum.hpp",
     "include/vulkan/vulkan_screen.h",
+    "include/vulkan/vulkan_structs.hpp",
   ]
   public_configs = [
     ":vulkan_headers_config",
