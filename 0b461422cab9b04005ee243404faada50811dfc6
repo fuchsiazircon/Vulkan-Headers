@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ae7e079_6d6b6ac3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2024-01-26T22:41:20Z",
+      "side": 1,
+      "message": "Discussed with @cstout@google.com: bypassing CQ because there\u0027s a merge upstream in progress causing it to fail here.",
+      "revId": "0b461422cab9b04005ee243404faada50811dfc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
