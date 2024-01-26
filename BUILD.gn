@@ -18,7 +18,7 @@ import("//build_overrides/vulkan_headers.gni")
 config("vulkan_headers_config") {
   include_dirs = [ "include" ]
   cflags = [
-    # TODO(fxbug.dev/135166): Remove -Wno-unknown-warning-option after the next Clang roll.
+    # TODO(fxbug.dev/42084851): Remove -Wno-unknown-warning-option after the next Clang roll.
     "-Wno-unknown-warning-option",
     "-Wno-bitfield-conversion",
     "-Wno-defaulted-function-deleted",
