@@ -16,6 +16,29 @@
       "message": "@cstout@google.com PTAL?",
       "revId": "b6daddfe6b3e3b2ac998d6093719a867eda08c84",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b163b9fa_10889bc2",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-12T21:35:00Z",
+      "side": 1,
+      "message": "This error flag is introduced by the latest version of vulkan.hpp. We\u0027ll need to upstream this cflags change.",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "b6daddfe6b3e3b2ac998d6093719a867eda08c84",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
