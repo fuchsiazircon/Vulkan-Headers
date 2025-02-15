@@ -39,6 +39,30 @@
       },
       "revId": "b6daddfe6b3e3b2ac998d6093719a867eda08c84",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "549156ab_d876e3e2",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-02-15T06:28:45Z",
+      "side": 1,
+      "message": "Uploaded https://github.com/KhronosGroup/Vulkan-Hpp/pull/2073 to resolve this issue on the upstream.",
+      "parentUuid": "b163b9fa_10889bc2",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "b6daddfe6b3e3b2ac998d6093719a867eda08c84",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
